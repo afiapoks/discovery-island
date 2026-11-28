@@ -1,27 +1,30 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   guideQuestions,
+  passages,
+  activities,
+  worlds,
   sources,
   topics,
   type ActivityId,
   type ReadingLevel,
   type TopicId,
+  type WorldId,
 } from "./content/library";
 import { answerFromLibrary, maxQuestionLength } from "./guide/libraryGuide";
-import {
-  EarthArt,
-  MoonArt,
-  RocketArt,
-  SunArt,
-} from "./components/Illustrations";
+import SpaceScene from "./components/SpaceScene";
+import WorldScene from "./components/WorldScene";
+import IslandHome from "./components/IslandHome";
+import NatureLab from "./components/NatureLab";
+import BodyLab from "./components/BodyLab";
 import Experiments from "./components/Experiments";
 import Quiz from "./components/Quiz";
 
-type View = "explore" | "try" | "ask" | "play";
-const topicIds: TopicId[] = ["earth", "moon", "sun"];
+type View = "home" | "explore" | "try" | "ask" | "play";
 
 export default function App() {
-  const [view, setView] = useState<View>("explore");
+  const [view, setView] = useState<View>("home");
+  const [world, setWorld] = useState<WorldId>("space");
   const [topicId, setTopicId] = useState<TopicId>("earth");
   const [activity, setActivity] = useState<ActivityId>("day-night");
   const [level, setLevel] = useState<ReadingLevel>("short");
@@ -29,21 +32,47 @@ export default function App() {
   const [question, setQuestion] = useState("");
   const [asked, setAsked] = useState<string | null>(null);
   const answerHeading = useRef<HTMLHeadingElement>(null);
+  const mainContent = useRef<HTMLElement>(null);
   const topic = topics[topicId];
+  const topicIds = worlds[world].topicIds;
   const answer = asked === null ? null : answerFromLibrary(asked, level);
+  const guideWorld =
+    passages.find((passage) => passage.id === answer?.passageId)?.world ??
+    world;
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    if (view !== "ask") mainContent.current?.focus({ preventScroll: true });
+  }, [view, world]);
   useEffect(() => {
     // A selected suggestion disappears from the list. Keep keyboard focus on
     // its result rather than letting it fall back to the page body.
     if (view === "ask" && asked !== null) answerHeading.current?.focus();
   }, [asked, view]);
-  const tryActivity = (id: ActivityId) => {
+  const tryActivity = (id: ActivityId, preferredTopic?: TopicId) => {
+    const destination = activities[id].world;
+    setWorld(destination);
+    const activityTopic =
+      worlds[destination].topicIds.find(
+        (topic) => topics[topic].activity === id,
+      ) ?? worlds[destination].topicIds[0];
+    setTopicId(
+      preferredTopic ??
+        (topics[topicId].activity === id ? topicId : activityTopic),
+    );
     setActivity(id);
     setView("try");
   };
   const pickTopic = (id: TopicId) => {
+    setWorld(topics[id].world);
     setTopicId(id);
+    setActivity(topics[id].activity);
     setVisited((list) => (list.includes(id) ? list : [...list, id]));
   };
+  const openTopic = (id: TopicId) => {
+    pickTopic(id);
+    setView("explore");
+  };
+  const openWorld = (id: WorldId) => openTopic(worlds[id].topicIds[0]);
   const ask = (text: string) => {
     setQuestion(text);
     setAsked(text);
@@ -61,7 +90,7 @@ export default function App() {
       <header className="site-header">
         <button
           className="brand"
-          onClick={() => setView("explore")}
+          onClick={() => setView("home")}
           aria-label="Discovery Island home"
         >
           <span className="brand-symbol" aria-hidden="true">
@@ -79,7 +108,7 @@ export default function App() {
               onClick={() => setView(item)}
             >
               {item === "try" ? (
-                "Try a lab"
+                "Activities"
               ) : item === "ask" ? (
                 <>
                   <span className="desktop-label">Ask a question</span>
@@ -94,118 +123,69 @@ export default function App() {
           ))}
         </nav>
         <span className="world-badge">
-          <span aria-hidden="true">◌</span> SPACE WORLD
+          <span aria-hidden="true">◌</span>{" "}
+          {view === "home" ? "THREE WORLDS" : worlds[world].name.toUpperCase()}
         </span>
       </header>
-      <main id="main-content">
+      <main id="main-content" ref={mainContent} tabIndex={-1}>
+        {view === "home" && (
+          <IslandHome
+            visited={visited}
+            onWorld={openWorld}
+            onTopic={openTopic}
+          />
+        )}
+        {view !== "home" && (
+          <div className="world-navigation">
+            <button className="text-button" onClick={() => setView("home")}>
+              ← Island map
+            </button>
+            <div role="group" aria-label="Choose a world">
+              {(Object.keys(worlds) as WorldId[]).map((id) => (
+                <button
+                  key={id}
+                  aria-pressed={world === id}
+                  onClick={() => openWorld(id)}
+                >
+                  {worlds[id].name}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
         {view === "explore" && (
           <section aria-labelledby="explore-title">
             <div className="intro">
               <div>
-                <p className="eyebrow">A little curiosity, a whole world</p>
+                <p className="eyebrow">{worlds[world].tag}</p>
                 <h1 id="explore-title">
-                  Ready for a little <span>space adventure?</span>
+                  {world === "space" ? (
+                    <>
+                      Ready for a little <span>space adventure?</span>
+                    </>
+                  ) : world === "animals" ? (
+                    <>
+                      Every little life <span>has a story.</span>
+                    </>
+                  ) : (
+                    <>
+                      A whole world <span>inside you.</span>
+                    </>
+                  )}
                 </h1>
               </div>
-              <p>
-                Follow what makes you wonder.
-                <br /> Pick a world, try an idea, discover why.
-              </p>
+              <p>{worlds[world].description}</p>
             </div>
             <div className="explorer-grid">
-              <div
-                className="space-scene"
-                aria-label="Explore Earth, Moon, and Sun"
-              >
-                <div className="scene-heading">
-                  <span className="scene-number">01</span>
-                  <span>THE SPACE NEIGHBORHOOD</span>
-                </div>
-                <svg
-                  className="scene-decoration"
-                  viewBox="0 0 720 450"
-                  aria-hidden="true"
-                >
-                  <ellipse
-                    cx="350"
-                    cy="230"
-                    rx="250"
-                    ry="130"
-                    transform="rotate(-19 350 230)"
-                    fill="none"
-                    stroke="#8c96b7"
-                    strokeDasharray="4 9"
-                    opacity=".35"
-                  />
-                  {[
-                    [60, 90],
-                    [110, 270],
-                    [205, 58],
-                    [315, 105],
-                    [420, 46],
-                    [502, 303],
-                    [640, 247],
-                    [630, 65],
-                    [360, 350],
-                    [75, 380],
-                    [220, 330],
-                    [600, 390],
-                    [478, 177],
-                  ].map(([x, y], i) => (
-                    <g
-                      key={i}
-                      transform={`translate(${x} ${y})`}
-                      fill="#e8dbc0"
-                      opacity={i % 2 ? ".4" : ".85"}
-                    >
-                      {i % 3 ? (
-                        <circle r="2" />
-                      ) : (
-                        <path d="M0-5l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" />
-                      )}
-                    </g>
-                  ))}
-                </svg>
-                <button
-                  className={`planet earth ${topicId === "earth" ? "active" : ""}`}
-                  aria-pressed={topicId === "earth"}
-                  onClick={() => pickTopic("earth")}
-                >
-                  <EarthArt size={200} />
-                  <span className="planet-name">
-                    Earth <span aria-hidden="true">↗</span>
-                  </span>
-                </button>
-                <button
-                  className={`planet moon ${topicId === "moon" ? "active" : ""}`}
-                  aria-pressed={topicId === "moon"}
-                  onClick={() => pickTopic("moon")}
-                >
-                  <MoonArt size={92} />
-                  <span className="planet-name">
-                    Moon <span aria-hidden="true">↗</span>
-                  </span>
-                </button>
-                <button
-                  className={`planet sun ${topicId === "sun" ? "active" : ""}`}
-                  aria-pressed={topicId === "sun"}
-                  onClick={() => pickTopic("sun")}
-                >
-                  <SunArt size={125} />
-                  <span className="planet-name">
-                    Sun <span aria-hidden="true">↗</span>
-                  </span>
-                </button>
-                <div className="rocket">
-                  <RocketArt />
-                </div>
-                <p className="scene-invitation">
-                  Go on. Choose something that makes you curious.
-                </p>
-                <span className="scene-scale">
-                  A picture to explore. Not to scale.
-                </span>
-              </div>
+              {world === "space" ? (
+                <SpaceScene topicId={topicId} onTopic={pickTopic} />
+              ) : (
+                <WorldScene
+                  world={world}
+                  topicId={topicId}
+                  onTopic={pickTopic}
+                />
+              )}
               <aside
                 className="discovery-panel"
                 aria-labelledby="discovery-title"
@@ -240,11 +220,13 @@ export default function App() {
                 </div>
                 <button
                   className="button primary full"
-                  onClick={() => tryActivity(topic.activity)}
+                  onClick={() => tryActivity(topic.activity, topicId)}
                 >
-                  {topic.activity === "day-night"
-                    ? "Make day turn into night"
-                    : "Discover the Moon’s phases"}{" "}
+                  {world !== "space"
+                    ? activities[topic.activity].name
+                    : topic.activity === "day-night"
+                      ? "Make day turn into night"
+                      : "Discover the Moon’s phases"}{" "}
                   →
                 </button>
                 <button
@@ -271,6 +253,16 @@ export default function App() {
                     NASA: reflected moonlight ↗
                   </a>
                 )}
+                <div className="topic-detour">
+                  <p className="eyebrow">Follow your curiosity</p>
+                  <button
+                    className="text-button"
+                    onClick={() => openTopic(topic.related)}
+                  >
+                    Discover {topics[topic.related].name}{" "}
+                    <span>· {worlds[topics[topic.related].world].name}</span> ↗
+                  </button>
+                </div>
               </aside>
             </div>
             <div className="explorer-bottom">
@@ -290,7 +282,7 @@ export default function App() {
               <p>
                 Visit all three neighbors.
                 <br />
-                Then try a little experiment.
+                Then try a little activity.
               </p>
               <button
                 className="button secondary"
@@ -301,14 +293,31 @@ export default function App() {
             </div>
           </section>
         )}
-        {view === "try" && (
+        {view === "try" && world === "space" && (
           <Experiments
             activity={activity}
-            onChange={setActivity}
+            onChange={tryActivity}
             onPlay={() => setView("play")}
           />
         )}
-        {view === "play" && <Quiz onTry={tryActivity} />}
+        {view === "try" && world === "animals" && (
+          <NatureLab
+            activity={activity}
+            onChange={tryActivity}
+            onPlay={() => setView("play")}
+          />
+        )}
+        {view === "try" && world === "body" && (
+          <BodyLab
+            key={topicId}
+            start={topicId}
+            level={level}
+            onPlay={() => setView("play")}
+          />
+        )}
+        {view === "play" && (
+          <Quiz key={world} world={world} onTry={tryActivity} />
+        )}
         {view === "ask" && (
           <section className="guide-page" aria-labelledby="guide-title">
             <div className="guide-intro">
@@ -319,16 +328,16 @@ export default function App() {
                 Library guide · Prepared answers
               </span>
               <p className="small-note">
-                These answers come from our small Space library. This guide is
-                not live AI.
+                These answers come from our Space, Animals, and Human Body
+                library. This guide is not live AI.
               </p>
             </div>
             <div className="guide-card">
               <form onSubmit={submit}>
-                <label htmlFor="space-question">Your Space question</label>
+                <label htmlFor="discovery-question">Your question</label>
                 <div className="question-row">
                   <input
-                    id="space-question"
+                    id="discovery-question"
                     value={question}
                     maxLength={maxQuestionLength}
                     placeholder="Why does the Moon change shape?"
@@ -387,9 +396,18 @@ export default function App() {
                   {answer.activityId && (
                     <button
                       className="button secondary"
-                      onClick={() => tryActivity(answer.activityId!)}
+                      onClick={() => {
+                        const relatedTopic = (
+                          Object.keys(topics) as TopicId[]
+                        ).find(
+                          (id) =>
+                            answer.sourceIds.includes(topics[id].source) &&
+                            topics[id].activity === answer.activityId,
+                        );
+                        tryActivity(answer.activityId!, relatedTopic);
+                      }}
                     >
-                      Try it in the Space lab →
+                      Try a related activity →
                     </button>
                   )}
                 </div>
@@ -402,6 +420,11 @@ export default function App() {
               <div className="suggested-questions">
                 {guideQuestions
                   .filter((item) => item.passageId !== answer?.passageId)
+                  .filter(
+                    (item) =>
+                      passages.find((passage) => passage.id === item.passageId)
+                        ?.world === guideWorld,
+                  )
                   .map((item) => (
                     <button
                       key={item.passageId}

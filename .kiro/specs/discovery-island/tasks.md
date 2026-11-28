@@ -28,11 +28,20 @@ task per authorized Kiro session.
   - Add checked questions, explanations, retry, and links to the two activities.
   - Verify a complete explorer-to-experiment-to-game interaction.
 
+- [x] 5a. Broaden the encyclopedia as Afia requested on November 28.
+  - Codex added a home map, local topic search, and connected Space, Animals,
+    and Human Body scenes with nine topics and six activities.
+  - Added butterfly/frog cycles, pollen transfer, a body-team tour, per-world
+    quizzes, source-linked guide passages, and cross-world discoveries.
+  - Verified new subjects, source/activity destinations, search, quiz scores,
+    keyboard focus, and narrow/desktop layout. Actual checks are in the build log.
+
 - [ ] 6. Implement live AI behind the existing checked library guide.
   - Codex implemented the prepared fallback, reading levels, source links, input
     bounds, and source/activity allowlist validation. No provider is configured.
   - Codex also prepared a context-bound response validator and the connection
     contract in docs/AI-GUIDE.md. Endpoint, transport, and live behavior are pending.
+  - The reference library now covers all three worlds, not only Space.
   - Choose a provider and budget before activating live inference.
   - Add the server endpoint, bounded requests, source/activity validation,
     chosen reading level, timeout handling, and a labeled curated fallback.

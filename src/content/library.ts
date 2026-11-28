@@ -1,11 +1,81 @@
-export type TopicId = "earth" | "moon" | "sun";
-export type ActivityId = "day-night" | "moon-phases";
+export type WorldId = "space" | "animals" | "body";
+export type TopicId =
+  | "earth"
+  | "moon"
+  | "sun"
+  | "butterfly"
+  | "frog"
+  | "bee"
+  | "heart"
+  | "lungs"
+  | "brain";
+export type ActivityId =
+  | "day-night"
+  | "moon-phases"
+  | "butterfly-cycle"
+  | "frog-cycle"
+  | "pollination"
+  | "body-tour";
 export type ReadingLevel = "short" | "detail";
 export type SourceId =
   | "earth-facts"
   | "day-night"
   | "moon-phases"
-  | "sun-facts";
+  | "sun-facts"
+  | "butterflies"
+  | "frogs"
+  | "pollinators"
+  | "heart"
+  | "lungs"
+  | "brain";
+
+export const worlds: Record<
+  WorldId,
+  {
+    name: string;
+    tag: string;
+    description: string;
+    topicIds: TopicId[];
+    activities: ActivityId[];
+    color: string;
+  }
+> = {
+  space: {
+    name: "Space",
+    tag: "The observatory",
+    color: "#dce6fa",
+    description: "Follow the sunlight. Meet our neighbors. Move the Moon.",
+    topicIds: ["earth", "moon", "sun"],
+    activities: ["day-night", "moon-phases"],
+  },
+  animals: {
+    name: "Animals",
+    tag: "The living meadow",
+    color: "#dfead1",
+    description:
+      "Watch tiny lives change and discover a flower's little helpers.",
+    topicIds: ["butterfly", "frog", "bee"],
+    activities: ["butterfly-cycle", "frog-cycle", "pollination"],
+  },
+  body: {
+    name: "Human Body",
+    tag: "Inside you",
+    color: "#f4ded6",
+    description: "Meet the parts that help you breathe, move, and wonder.",
+    topicIds: ["heart", "lungs", "brain"],
+    activities: ["body-tour"],
+  },
+};
+
+export const activities: Record<ActivityId, { name: string; world: WorldId }> =
+  {
+    "day-night": { name: "Day & night", world: "space" },
+    "moon-phases": { name: "Moon phases", world: "space" },
+    "butterfly-cycle": { name: "Butterfly life cycle", world: "animals" },
+    "frog-cycle": { name: "Frog life cycle", world: "animals" },
+    pollination: { name: "A bee's flower trail", world: "animals" },
+    "body-tour": { name: "The body team", world: "body" },
+  };
 
 export const sources: Record<
   SourceId,
@@ -31,6 +101,36 @@ export const sources: Record<
     url: "https://science.nasa.gov/sun/facts/",
     checked: "2026-11-25",
   },
+  butterflies: {
+    title: "Florida Museum: Butterfly life cycles",
+    url: "https://www.floridamuseum.ufl.edu/discover-butterflies/faq/",
+    checked: "2026-11-28",
+  },
+  frogs: {
+    title: "Australian Museum: Frog life cycle",
+    url: "https://australian.museum/learn/teachers/learning/frog-life-cycle/",
+    checked: "2026-11-28",
+  },
+  pollinators: {
+    title: "Illinois DNR: Pollinators",
+    url: "https://dnr.illinois.gov/education/pollinatormain.html",
+    checked: "2026-11-28",
+  },
+  heart: {
+    title: "NIH: How the heart works",
+    url: "https://www.nhlbi.nih.gov/health/heart",
+    checked: "2026-11-28",
+  },
+  lungs: {
+    title: "NIH: How the lungs work",
+    url: "https://www.nhlbi.nih.gov/health/lungs",
+    checked: "2026-11-28",
+  },
+  brain: {
+    title: "NIH: Get to know your brain",
+    url: "https://www.nimh.nih.gov/news/media/2023/get-to-know-your-brain",
+    checked: "2026-11-28",
+  },
 };
 
 export const topics: Record<
@@ -44,9 +144,13 @@ export const topics: Record<
     question: string;
     source: SourceId;
     activity: ActivityId;
+    world: WorldId;
+    related: TopicId;
   }
 > = {
   earth: {
+    world: "space",
+    related: "butterfly",
     name: "Earth",
     tag: "Our spinning home",
     title: "Your world is always turning.",
@@ -59,6 +163,8 @@ export const topics: Record<
     activity: "day-night",
   },
   moon: {
+    world: "space",
+    related: "earth",
     name: "Moon",
     tag: "A changing view",
     title: "One Moon. So many shapes.",
@@ -71,6 +177,8 @@ export const topics: Record<
     activity: "moon-phases",
   },
   sun: {
+    world: "space",
+    related: "bee",
     name: "Sun",
     tag: "Our nearest star",
     title: "Meet the light behind it all.",
@@ -82,11 +190,96 @@ export const topics: Record<
     source: "sun-facts",
     activity: "moon-phases",
   },
+  butterfly: {
+    name: "Butterfly",
+    world: "animals",
+    related: "sun",
+    tag: "A life in four chapters",
+    title: "A caterpillar's next chapter.",
+    short:
+      "A butterfly begins as an egg. It hatches into a caterpillar, changes inside a chrysalis, and emerges as an adult butterfly.",
+    detail:
+      "These four stages are egg, larva, pupa, and adult. The caterpillar is the larva; the chrysalis is the pupa. This big change in body form is called metamorphosis.",
+    question: "How does a caterpillar become a butterfly?",
+    source: "butterflies",
+    activity: "butterfly-cycle",
+  },
+  frog: {
+    name: "Frog",
+    world: "animals",
+    related: "lungs",
+    tag: "From swimming to hopping",
+    title: "A tadpole is a beginning.",
+    short:
+      "Many frogs start as eggs in water. A tadpole hatches, grows legs, and becomes a young frog as its tail is absorbed.",
+    detail:
+      "In a typical frog life cycle, a tadpole swims with a tail and breathes through gills. As it changes, legs and lungs develop. Adult frogs can exchange gases through lungs and moist skin. Some species skip a free-swimming tadpole stage.",
+    question: "How does a tadpole become a frog?",
+    source: "frogs",
+    activity: "frog-cycle",
+  },
+  bee: {
+    name: "Bee",
+    world: "animals",
+    related: "butterfly",
+    tag: "A flower's little visitor",
+    title: "A tiny trip can help a plant.",
+    short:
+      "When a bee visits flowers for food, pollen can stick to it. Carrying pollen to the right part of another flower can help the plant make seeds.",
+    detail:
+      "Pollination moves pollen to a flower's receiving part, called the stigma. Bees can carry it while collecting nectar or pollen. For many plants, the receiving flower must be the same species. Pollination comes before fertilization and seed formation.",
+    question: "How do bees help flowers?",
+    source: "pollinators",
+    activity: "pollination",
+  },
+  heart: {
+    name: "Heart",
+    world: "body",
+    related: "lungs",
+    tag: "A busy pump",
+    title: "A little pump. A big job.",
+    short:
+      "Your heart pumps blood around your body. Blood carries oxygen and nutrients to the parts that need them.",
+    detail:
+      "Your heart works with a network of blood vessels. Blood delivers oxygen and nutrients and carries carbon dioxide back toward the lungs. Valves in the heart help keep blood moving in the right direction.",
+    question: "What does the heart do?",
+    source: "heart",
+    activity: "body-tour",
+  },
+  lungs: {
+    name: "Lungs",
+    world: "body",
+    related: "frog",
+    tag: "Air meets your body",
+    title: "Every breath has a journey.",
+    short:
+      "When you breathe in, air enters your lungs. Oxygen moves from that air into your blood. Carbon dioxide moves the other way, so you can breathe it out.",
+    detail:
+      "This swap is called gas exchange. Blood carries oxygen from the lungs to cells around your body and returns carbon dioxide to be breathed out. The lungs, breathing muscles, and brain work together to make this possible.",
+    question: "What do the lungs do?",
+    source: "lungs",
+    activity: "body-tour",
+  },
+  brain: {
+    name: "Brain",
+    world: "body",
+    related: "moon",
+    tag: "Lots of parts, working together",
+    title: "Behind every little wonder.",
+    short:
+      "Your brain helps you learn, understand sights and sounds, and coordinate movement. Different parts do different jobs together.",
+    detail:
+      "Some brain regions help with thinking and problem-solving. Others process vision or sound, or coordinate balance. The brain stem helps control basic functions such as breathing and heart rate.",
+    question: "What does the brain do?",
+    source: "brain",
+    activity: "body-tour",
+  },
 };
 
 export const passages = [
   {
     id: "earth-rotation",
+    world: "space",
     title: "Why we have day and night",
     sourceIds: ["day-night", "earth-facts"],
     activityId: "day-night",
@@ -95,6 +288,7 @@ export const passages = [
   },
   {
     id: "moon-view",
+    world: "space",
     title: "Why the Moon seems to change shape",
     sourceIds: ["moon-phases"],
     activityId: "moon-phases",
@@ -103,6 +297,7 @@ export const passages = [
   },
   {
     id: "reflected-light",
+    world: "space",
     title: "Where moonlight comes from",
     sourceIds: ["moon-phases", "sun-facts"],
     activityId: "moon-phases",
@@ -113,6 +308,7 @@ export const passages = [
   },
   {
     id: "earth-year",
+    world: "space",
     title: "A day and a year are different journeys",
     sourceIds: ["earth-facts"],
     activityId: "day-night",
@@ -120,6 +316,60 @@ export const passages = [
       "Earth spins to give us day and night. Earth also travels around the Sun. One trip around the Sun takes about one year.",
     detail:
       "Rotation means spinning around an axis. Orbiting means traveling around another object. Earth does both: daily rotation changes our view of sunlight, while an orbit around the Sun takes about 365 days.",
+  },
+  {
+    id: "butterfly-change",
+    world: "animals",
+    title: topics.butterfly.title,
+    sourceIds: ["butterflies"],
+    activityId: "butterfly-cycle",
+    short: topics.butterfly.short,
+    detail: topics.butterfly.detail,
+  },
+  {
+    id: "frog-change",
+    world: "animals",
+    title: topics.frog.title,
+    sourceIds: ["frogs"],
+    activityId: "frog-cycle",
+    short: topics.frog.short,
+    detail: topics.frog.detail,
+  },
+  {
+    id: "pollen-trail",
+    world: "animals",
+    title: topics.bee.title,
+    sourceIds: ["pollinators"],
+    activityId: "pollination",
+    short: topics.bee.short,
+    detail: topics.bee.detail,
+  },
+  {
+    id: "heart-pump",
+    world: "body",
+    title: topics.heart.title,
+    sourceIds: ["heart"],
+    activityId: "body-tour",
+    short: topics.heart.short,
+    detail: topics.heart.detail,
+  },
+  {
+    id: "lung-exchange",
+    world: "body",
+    title: topics.lungs.title,
+    sourceIds: ["lungs"],
+    activityId: "body-tour",
+    short: topics.lungs.short,
+    detail: topics.lungs.detail,
+  },
+  {
+    id: "brain-team",
+    world: "body",
+    title: topics.brain.title,
+    sourceIds: ["brain"],
+    activityId: "body-tour",
+    short: topics.brain.short,
+    detail: topics.brain.detail,
   },
 ] as const;
 
@@ -130,15 +380,23 @@ export const guideQuestions: { passageId: PassageId; question: string }[] = [
   { passageId: "moon-view", question: topics.moon.question },
   { passageId: "reflected-light", question: "Where does moonlight come from?" },
   { passageId: "earth-year", question: "Why does Earth have a year?" },
+  { passageId: "butterfly-change", question: topics.butterfly.question },
+  { passageId: "frog-change", question: topics.frog.question },
+  { passageId: "pollen-trail", question: topics.bee.question },
+  { passageId: "heart-pump", question: topics.heart.question },
+  { passageId: "lung-exchange", question: topics.lungs.question },
+  { passageId: "brain-team", question: topics.brain.question },
 ];
 
-export const quizQuestions: {
+export type QuizQuestion = {
   question: string;
   options: string[];
   correct: number;
   explanation: string;
   activity: ActivityId;
-}[] = [
+};
+
+export const quizQuestions: QuizQuestion[] = [
   {
     question: "What makes your part of Earth change from day to night?",
     options: [
@@ -176,3 +434,76 @@ export const quizQuestions: {
     activity: "moon-phases",
   },
 ];
+
+export const worldQuizzes: Record<WorldId, QuizQuestion[]> = {
+  space: quizQuestions,
+  animals: [
+    {
+      question: "What comes after a caterpillar in a butterfly's life cycle?",
+      options: ["A chrysalis", "A tadpole", "Another egg"],
+      correct: 0,
+      explanation:
+        "The caterpillar becomes a pupa, called a chrysalis. The adult butterfly emerges later.",
+      activity: "butterfly-cycle",
+    },
+    {
+      question: "What happens to a tadpole's tail as it becomes a frog?",
+      options: [
+        "It becomes wings.",
+        "Its body absorbs the tail.",
+        "It grows forever.",
+      ],
+      correct: 1,
+      explanation:
+        "The tail is gradually absorbed while the young frog develops legs. This is a typical cycle; frog species vary.",
+      activity: "frog-cycle",
+    },
+    {
+      question: "What can a bee carry between flowers to help pollination?",
+      options: ["Sunlight", "Tiny seeds", "Pollen"],
+      correct: 2,
+      explanation:
+        "Pollen can travel on a bee to a flower's receiving part. Many plants need pollen from their own species.",
+      activity: "pollination",
+    },
+  ],
+  body: [
+    {
+      question: "What is the heart's main job?",
+      options: ["Pump blood", "Fill the lungs with air", "Store every sound"],
+      correct: 0,
+      explanation:
+        "The heart pumps blood. Blood carries oxygen and nutrients to body parts.",
+      activity: "body-tour",
+    },
+    {
+      question: "Where does oxygen go after moving out of air in your lungs?",
+      options: ["Into your hair", "Into your blood", "Back into a flower"],
+      correct: 1,
+      explanation:
+        "Oxygen moves into blood, which carries it through the body. Carbon dioxide moves toward the lungs to be breathed out.",
+      activity: "body-tour",
+    },
+    {
+      question:
+        "Which body part helps coordinate balance and process sights and sounds?",
+      options: ["Only the heart", "Only the lungs", "The brain"],
+      correct: 2,
+      explanation:
+        "Different regions of the brain work on balance, vision, sound, and other jobs.",
+      activity: "body-tour",
+    },
+  ],
+};
+
+/** Search bundled topics locally, without sending a child's search anywhere. */
+export function searchTopics(query: string): TopicId[] {
+  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (!terms.length) return [];
+  return (Object.keys(topics) as TopicId[]).filter((id) => {
+    const topic = topics[id];
+    const words =
+      `${topic.name} ${worlds[topic.world].name} ${topic.tag} ${topic.short} ${topic.detail}`.toLowerCase();
+    return terms.every((term) => words.includes(term));
+  });
+}

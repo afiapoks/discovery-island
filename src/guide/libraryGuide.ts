@@ -1,5 +1,6 @@
 import {
   passages,
+  activities,
   sources,
   type ActivityId,
   type PassageId,
@@ -24,7 +25,7 @@ function unsupportedAnswer(): GuideAnswer {
     title: "Let’s explore what’s in our library.",
     supported: false,
     sourceIds: [],
-    text: "I have prepared answers about day and night, Moon phases, moonlight, and Earth’s year. I don’t have a checked answer for that question yet. Try one of the questions below.",
+    text: "Our library has prepared answers about Space, animal life cycles, pollination, and the heart, lungs, and brain. I don’t have a checked answer for that question yet. Try one of the questions below.",
   };
 }
 
@@ -60,6 +61,35 @@ const questionPatterns: Record<PassageId, RegExp[]> = {
     /^what is the difference between a day and a year$/,
     /^(explain|tell me about) (earth's orbit|a day and a year)$/,
   ],
+  "butterfly-change": [
+    /^how does a caterpillar (become|turn into) a butterfly$/,
+    /^(what (are|is)|explain|tell me about) (the )?butterfly('s)? life cycle$/,
+    /^what happens (inside a chrysalis|after the caterpillar stage)$/,
+  ],
+  "frog-change": [
+    /^how does a tadpole (become|turn into) a frog$/,
+    /^(what (are|is)|explain|tell me about) (the )?frog('s)? life cycle$/,
+    /^what happens to a tadpole's tail$/,
+  ],
+  "pollen-trail": [
+    /^how do bees (help flowers|pollinate flowers)$/,
+    /^(what is|explain|tell me about) pollination$/,
+    /^what do bees carry between flowers$/,
+  ],
+  "heart-pump": [
+    /^(what does|how does) (the |my |your )?heart (do|work)$/,
+    /^(what is|explain|tell me about) (the )?heart('s job)?$/,
+    /^why does (the |my )?heart beat$/,
+  ],
+  "lung-exchange": [
+    /^(what do|how do) (the |my |your )?lungs (do|work)$/,
+    /^(what is|explain|tell me about) (the )?lungs(' job)?$/,
+    /^how does oxygen (get|move) into (the |my )?blood$/,
+  ],
+  "brain-team": [
+    /^(what does|how does) (the |my |your )?brain (do|work)$/,
+    /^(what is|explain|tell me about) (the )?brain('s job)?$/,
+  ],
 };
 
 /** Validate references before the UI turns them into links. Reuse for future AI. */
@@ -70,9 +100,7 @@ export function validReferences(
   return (
     sourceIds.length > 0 &&
     sourceIds.every((id) => Object.hasOwn(sources, id)) &&
-    (activityId === undefined ||
-      activityId === "day-night" ||
-      activityId === "moon-phases")
+    (activityId === undefined || Object.hasOwn(activities, activityId))
   );
 }
 

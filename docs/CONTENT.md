@@ -3,8 +3,8 @@
 ## Original work
 
 All illustrations, SVG paths, interface text, explanations, and quiz wording in
-this prototype were created for Discovery Island with Codex on November 25, 2026.
-No Encarta code, articles, images, installers, or NASA media assets are included.
+this prototype were created for Discovery Island with Codex on November 25 and 28, 2026.
+No Encarta code, articles, images, installers, museum media, or NIH/NASA media assets are included.
 System fonts are used. There are no downloaded fonts or stock images to license.
 Facts are summarized in our own words; linked source websites retain their rights.
 
@@ -39,10 +39,38 @@ Moon phases use an ideal circular orbit and a northern Earth-view inset. The
 orbit overview does not simulate eclipses or orbital tilt. All sizes and distances
 are illustrative, not to scale. These limits are stated next to the controls.
 
-The current guide returns prepared explanations from a small library. A keyword
-match indicates a related explanation, not proof that any arbitrary question has
+The current guide returns prepared explanations from a small library. A question
+pattern indicates a related explanation, not proof that any arbitrary question has
 been answered. Unsupported questions have a scope message. Source links alone
 are not proof of correctness, and the future AI guide needs factual review too.
+
+## November 28 expansion checks
+
+Reviewer: Codex, not a human factual reviewer. Live source pages were inspected.
+New explanations, quizzes, and drawings are original summaries and SVG shapes.
+
+- `butterflies`: https://www.floridamuseum.ufl.edu/discover-butterflies/faq/
+  Checked life-cycle order and the chrysalis/pupa distinction. No fixed stage durations are asserted.
+- `frogs`: https://australian.museum/learn/teachers/learning/frog-life-cycle/
+  Checked typical stages, tail absorption, respiration, and species exceptions.
+- `pollinators`: https://dnr.illinois.gov/education/pollinatormain.html
+  Checked bee-carried pollen, receiving flower structures, and same-species transfer.
+- `heart`: https://www.nhlbi.nih.gov/health/heart
+  Checked the pump's job, oxygen/nutrient transport, carbon dioxide, and valves.
+- `lungs`: https://www.nhlbi.nih.gov/health/lungs
+  Checked oxygen/carbon-dioxide exchange and the brain's role in breathing.
+- `brain`: https://www.nimh.nih.gov/news/media/2023/get-to-know-your-brain
+  Checked regional roles in thinking, senses, coordination, and basic functions.
+
+An attempted NINDS Brain Basics page returned 403 and is not used as a source.
+The Smithsonian butterfly resource was inspected as background; Florida Museum
+is the linked source for the life-cycle activity.
+
+The life-cycle controls advance stages, not elapsed time. An adult's next step
+means a new generation, not the same animal reverting to an egg. Frog diagrams
+show a typical cycle, with species exceptions stated. The flower trail illustrates
+pollen transfer before later fertilization and seeds. The body tour illustrates
+organ jobs, not exact anatomical positions or a physiological simulation.
 
 ## Encarta inspiration
 

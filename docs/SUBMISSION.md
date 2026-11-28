@@ -8,11 +8,12 @@ Hard deadline: December 4, 2026, 4 PM Central / 2 PM Pacific.
 ## Draft description
 
 Discovery Island reimagines the discontinued Encarta Kids discovery experience
-as a visual browser learning world. Children explore Space, investigate day/night
-and Moon phases, and play a learning game. A source-grounded AI guide connects
+as an illustrated island with Space, Animals, and Human Body. Children browse a
+topic index, follow connections, investigate activities, and play subject quizzes.
+A source-grounded AI guide is planned to connect
 their questions to explanations at a chosen reading level and checked activities.
 
-Current status: the visual world, experiments, quiz, and prepared library guide
+Current status: three worlds, nine topics, six activities, three quizzes, and a prepared library guide
 work locally. The source-grounded live AI guide, meaningful Kiro development, and
 public deployment are still pending. Revise the description to match the final
 app before submitting; do not present the current library guide as live AI.
@@ -33,8 +34,9 @@ app before submitting; do not present the current library guide as live AI.
 
 ## Demo path
 
-Show the Space world, click a topic, ask a supported question, open its related
-experiment, adjust the controls, and answer a game question. Explain the Encarta
+Start on the island map. Open Animals, click Butterfly, ask its supported question,
+open the life cycle, move its stage control, and answer a quiz question. Briefly
+show the other two worlds and a cross-world link such as Frog to Lungs. Explain the Encarta
 connection and the modern addition using what the demo actually demonstrates.
 
 ## Student bonus

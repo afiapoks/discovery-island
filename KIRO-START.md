@@ -3,6 +3,9 @@
 This prompt is prepared for a future authorized Kiro session. It has not been run.
 Afia authorized Codex to implement the first local prototype while awaiting the
 grant. Do not recreate the scaffold or call Codex's changes your own work.
+Afia broadened the app on November 28. Start from the current three-world
+encyclopedia, shared catalog, and ten guide passages, not the former Space-only
+scaffold. The additional worlds and activities were also implemented by Codex.
 
 ## Before spending credits
 

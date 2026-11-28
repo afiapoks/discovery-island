@@ -38,7 +38,9 @@ button {
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
-.guide-answer h3:focus-visible {
+.guide-answer h3:focus-visible,
+.quiz-card h3:focus-visible,
+.quiz-feedback h4:focus-visible {
   outline: 3px solid #c77d46;
   outline-offset: 5px;
 }
@@ -1129,6 +1131,597 @@ input[type="range"] {
   }
   .stamps span {
     padding: 6px 10px;
+  }
+}
+.world-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.world-navigation > div {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.world-navigation > div button {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 10px 15px;
+  background: transparent;
+  font-size: 12px;
+}
+.world-navigation > div button[aria-pressed="true"] {
+  background: #e8eddd;
+  border-color: #c9d3b5;
+}
+.island-map {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  aspect-ratio: 960/440;
+  min-height: 210px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #e6eff0;
+}
+.island-picture {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.map-stop {
+  min-height: 44px;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  transform: translateX(-50%);
+  border: 1px solid #fff5db;
+  padding: 12px 17px;
+  border-radius: 17px;
+  background: #fff9e9;
+  box-shadow: 0 6px 0 #5b785324;
+  font-weight: 600;
+  font-size: 14px;
+}
+.map-stop:hover {
+  background: #fff0c9;
+}
+.map-space {
+  left: 21%;
+  top: 66%;
+}
+.map-animals {
+  left: 53%;
+  top: 57%;
+}
+.map-body {
+  left: 79%;
+  top: 75%;
+}
+.map-number {
+  color: #8b967b;
+  font-size: 10px;
+}
+.map-note {
+  position: absolute;
+  bottom: 12px;
+  left: 22px;
+  font-size: 11px;
+  color: #456267;
+}
+.world-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin: 25px 0 45px;
+}
+.world-card {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 22px;
+  background: #fffdf6;
+  text-align: left;
+}
+.world-card:hover {
+  border-color: #b6bea2;
+  background: #fff9ec;
+}
+.world-card-art {
+  display: flex;
+  width: 100%;
+  height: 114px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  margin-bottom: 20px;
+}
+.world-card .eyebrow {
+  display: block;
+  font-size: 9px;
+}
+.world-card h2 {
+  display: flex;
+  justify-content: space-between;
+  font-size: 28px;
+  margin: 9px 0;
+}
+.world-card h2 span {
+  font-family: system-ui;
+  font-size: 19px;
+}
+.world-card p {
+  font-size: 12px;
+  color: #687168;
+}
+.world-progress {
+  display: block;
+  font-size: 11px;
+  margin-top: 17px;
+  color: #697750;
+}
+.topic-index {
+  border-top: 1px solid var(--line);
+  padding: 30px 0;
+}
+.index-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+.index-heading h2 {
+  margin-top: 10px;
+  font-size: 30px;
+}
+.index-search {
+  min-width: 230px;
+}
+.index-search label {
+  display: block;
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+.index-search input {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #d8ddca;
+  background: #fffdf6;
+  border-radius: 12px;
+  font-size: 12px;
+  color: var(--navy);
+}
+.index-count {
+  font-size: 11px;
+  color: #717b6c;
+  margin: 20px 0 14px;
+}
+.index-topics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.index-topics button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 14px;
+  background: #fffdf6;
+  font-size: 13px;
+  min-width: 0;
+}
+.index-topics button:hover {
+  background: #f1f3e8;
+}
+.index-topics svg {
+  flex-shrink: 0;
+}
+.index-topics small {
+  display: block;
+  font-size: 10px;
+  color: #808777;
+  margin-top: 5px;
+}
+.index-arrow {
+  margin-left: auto;
+  color: #78846b;
+}
+.new-world-scene {
+  position: relative;
+  min-height: 440px;
+  border-radius: 26px;
+  overflow: hidden;
+}
+.scene-animals {
+  background: #e8efd7;
+}
+.scene-body {
+  background: #f6e7dd;
+}
+.world-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.specimen-grid {
+  position: relative;
+  padding: 135px 24px 95px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 12px;
+}
+.specimen {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  border: 0;
+  padding: 12px 2px;
+  background: none;
+  border-radius: 25px;
+}
+.specimen.active {
+  background: #fff9e2aa;
+}
+.specimen:hover {
+  background: #fff9e2;
+}
+.specimen svg {
+  width: 100%;
+  max-width: 130px;
+  height: auto;
+}
+.specimen > span {
+  font-size: 13px;
+  border-radius: 16px;
+  padding: 7px 12px;
+  background: #fffaf0;
+}
+.topic-detour {
+  padding-top: 20px;
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.topic-detour .eyebrow {
+  font-size: 9px;
+}
+.topic-detour .text-button {
+  font-size: 12px;
+  line-height: 1.6;
+}
+.topic-detour .text-button span {
+  font-size: 10px;
+  color: #78806b;
+}
+.nature-grid .experiment-board,
+.body-board {
+  background: #eef1e3;
+  color: var(--navy);
+  border: 1px solid #dde3cf;
+}
+.nature-grid .board-label,
+.body-board .board-label {
+  color: #647157;
+}
+.cycle-drawing {
+  height: 245px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.cycle-drawing svg {
+  max-width: 100%;
+}
+.cycle-stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.cycle-stages button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 5px;
+  font-size: 11px;
+  border-radius: 13px;
+  border: 1px solid #d7dfc9;
+  background: #fbfcf3;
+}
+.cycle-stages button[aria-pressed="true"] {
+  background: #d4dfb6;
+  border-color: #a4b880;
+}
+.cycle-stages button span {
+  color: #6a7a57;
+  font-size: 9px;
+}
+.cycle-slider-label {
+  display: block;
+  font-size: 11px;
+  margin: 20px 0 7px;
+}
+.nature-grid input[type="range"] {
+  accent-color: #6b8959;
+}
+.nature-tabs {
+  flex-wrap: wrap;
+}
+.nature-tabs button {
+  white-space: normal;
+  min-height: 44px;
+}
+.lab-quiz {
+  margin-top: 24px;
+}
+.experiment-notes [role="status"] p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+.experiment-notes .source-link {
+  display: block;
+  margin-top: 20px;
+}
+.pollination-picture {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.pollination-picture text {
+  font: 12px system-ui;
+  fill: #465949;
+}
+.body-team {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 22px;
+}
+.body-team button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  border: 1px solid #d8ddcd;
+  border-radius: 16px;
+  padding: 8px 4px;
+  background: #fffaf1;
+  font-size: 12px;
+}
+.body-team button[aria-pressed="true"] {
+  background: #ebd9d0;
+  border-color: #c7988e;
+}
+.body-team svg {
+  width: 100%;
+  max-width: 95px;
+  height: auto;
+}
+.body-feature-art {
+  display: flex;
+  justify-content: center;
+  padding: 22px 0;
+}
+.body-board {
+  background: #f3e7df;
+  border-color: #e5d2c8;
+}
+.body-connection {
+  border-left: 3px solid #d7a38c;
+  padding-left: 15px;
+  margin-top: 22px;
+}
+.body-connection .eyebrow {
+  font-size: 9px;
+}
+.body-connection > p:last-child {
+  font-size: 12px;
+  margin-top: 10px;
+}
+@media (max-width: 950px) {
+  .world-cards {
+    gap: 12px;
+  }
+  .world-card {
+    padding: 17px;
+  }
+  .world-card h2 {
+    font-size: 24px;
+  }
+  .index-topics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .specimen-grid {
+    padding-inline: 14px;
+    gap: 8px;
+  }
+  .specimen > span {
+    font-size: 11px;
+    padding: 7px 9px;
+  }
+  .nature-tabs button {
+    font-size: 10px;
+  }
+  .map-stop {
+    font-size: 12px;
+    padding: 10px 12px;
+    gap: 6px;
+  }
+}
+@media (max-width: 700px) {
+  .world-cards {
+    grid-template-columns: 1fr;
+    margin-bottom: 30px;
+  }
+  .world-card {
+    display: grid;
+    grid-template-columns: 95px 1fr;
+    column-gap: 18px;
+    padding: 18px;
+  }
+  .world-card-art {
+    grid-row: 1/5;
+    height: 100%;
+    min-height: 118px;
+    margin: 0;
+  }
+  .world-card-art svg {
+    width: 85px;
+    height: 85px;
+  }
+  .world-card h2 {
+    margin-top: 7px;
+  }
+  .world-progress {
+    margin-top: 10px;
+    font-size: 10px;
+  }
+  .index-heading {
+    display: block;
+  }
+  .index-search {
+    margin-top: 23px;
+    min-width: 0;
+  }
+  .index-topics {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .index-topics button {
+    padding: 10px 8px;
+    gap: 7px;
+    font-size: 12px;
+  }
+  .index-topics svg {
+    width: 34px;
+    height: 34px;
+  }
+  .index-arrow {
+    display: none;
+  }
+  .index-topics small {
+    font-size: 9px;
+  }
+  .world-navigation {
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .world-navigation > div button {
+    padding: 9px 12px;
+    font-size: 11px;
+  }
+  .island-map {
+    min-height: 220px;
+    border-radius: 20px;
+  }
+  .map-stop {
+    max-width: 100px;
+    padding: 10px;
+    font-size: 10px;
+    gap: 5px;
+  }
+  .map-number {
+    display: none;
+  }
+  .map-body {
+    top: 70%;
+  }
+  .map-space {
+    top: 67%;
+  }
+  .map-animals {
+    top: 53%;
+  }
+  .map-note {
+    left: 15px;
+    font-size: 9px;
+    bottom: 10px;
+  }
+  .new-world-scene {
+    min-height: 350px;
+  }
+  .specimen-grid {
+    padding: 112px 12px 90px;
+  }
+  .specimen {
+    gap: 12px;
+  }
+  .specimen > span {
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+  .cycle-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nature-tabs {
+    gap: 3px;
+  }
+  .section-top .nature-tabs {
+    display: flex;
+  }
+  .nature-tabs button {
+    flex: 1;
+    padding: 9px 7px;
+    min-width: 0;
+  }
+  .nature-grid,
+  .body-lab-grid {
+    grid-template-columns: 1fr;
+  }
+  .body-team button {
+    font-size: 11px;
+  }
+}
+@media (max-width: 370px) {
+  .site-header nav {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+  }
+  .site-header nav button {
+    font-size: 11px;
+    padding: 10px 12px;
+  }
+  .world-card {
+    grid-template-columns: 78px 1fr;
+    gap: 12px;
+  }
+  .world-card-art svg {
+    width: 72px;
+    height: 72px;
+  }
+  .world-card h2 {
+    font-size: 24px;
+  }
+  .world-navigation > div {
+    width: 100%;
+  }
+  .world-navigation > div button {
+    flex: 1;
+    padding: 9px 8px;
+  }
+  .map-stop {
+    font-size: 9px;
+    padding: 9px 7px;
+    gap: 3px;
+  }
+  .map-body {
+    left: 80%;
+  }
+  .specimen > span {
+    font-size: 10px;
+    padding: 7px 6px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

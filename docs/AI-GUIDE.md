@@ -3,6 +3,9 @@
 Status: interface and response validator prepared with Codex on November 28.
 There is no live endpoint, model provider, network request, or API key yet. The
 current screen still uses `answerFromLibrary` and says Prepared answers.
+The November 28 expansion provides ten passages across Space, Animals, and Human
+Body. Activity destinations now come from the shared catalog, covering six
+activities. Retrieve relevant passages rather than sending all content by default.
 
 ## Why the guide needs a server
 

@@ -2,14 +2,44 @@
 
 ## Start with the screen
 
-`src/App.tsx` chooses which screen to show: Explore, Try a lab, Ask, or Play.
+`src/App.tsx` chooses the world and screen: Island home, Explore, Activities, Ask, or Play.
 React's `useState` remembers small pieces of information, such as the selected
 planet and reading level. When you click a button, we update that value and React
 redraws the relevant part of the screen. We do not rebuild the entire app by hand.
 
 The experiments and quiz have their own components because their controls and
 state belong together. There is no need for a complicated navigation library
-for four screens in this first version.
+for these small screens in this first version.
+
+## How the encyclopedia grew
+
+Afia requested broader subjects on November 28. `src/content/library.ts` now
+holds a catalog: worlds, their topic IDs, the activities they link to, source
+metadata, passages, and each world's quiz. A world ID is a stable name such as
+`animals`; it is not the text displayed on a button. TypeScript checks these names
+so a typo cannot quietly create a broken destination.
+
+`IslandHome.tsx` draws the home map and local topic index. `searchTopics` checks
+the words in our bundled explanations. Searching for “oxygen” can find Heart
+and Lungs without making a web request. A related-topic link uses the same catalog
+to take you from Frog to Lungs or Butterfly to Sun.
+
+`SpaceScene.tsx` keeps the existing Space drawing. `WorldScene.tsx` renders the
+new subject scenes using original pictures in `TopicArt.tsx`. Facts stay in the
+catalog instead of being copied into each screen. Each world's quiz uses the
+same Quiz component with different questions, so its feedback and score logic
+only need one implementation. Focus moves to feedback and the next question
+to keep keyboard users in the game.
+
+`NatureLab.tsx` displays a life-cycle stage selected by a slider or button. The
+ordered stages and their limits live in `src/content/lifeCycles.ts`. They are
+not a timer or a claim that every species develops at the same speed. The pollen
+trail tracks three discrete steps: a visit, pollen carried, and pollen delivered.
+
+`BodyLab.tsx` changes the selected team member and reuses that topic's original
+explanation. This is an interactive body tour, not a simulated real human body.
+The discovery passport counts topics visited in this page; it is not a child
+account or a stored personal profile.
 
 ## Keep the science separate from the picture
 

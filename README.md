@@ -3,7 +3,7 @@
 An Encarta Kids-inspired learning world where children explore illustrated scenes,
 ask questions, and discover scientific ideas through experiments and games.
 
-**Status: working local Space prototype, built with Codex. Live AI, actual Kiro development, and public deployment are still pending.**
+**Status: working local prototype with three connected worlds, built with Codex. Live AI, actual Kiro development, and public deployment are still pending.**
 Discovery Island is a working name. This is a new, independent project for
 [Kiroween 2026](https://kiroween.devpost.com/) in the **Resurrection** category.
 
@@ -19,13 +19,19 @@ question to an explanation at their chosen reading level and an activity they
 can try. The illustrated scenes and games revive Encarta's approach; they are
 not presented as new inventions.
 
-## First version: Space
+## Explore three worlds
 
-- Explore one illustrated scene with clickable Earth, Moon, and Sun.
-- Rotate Earth to investigate day and night.
-- Move the Moon around Earth to investigate Moon phases.
-- Complete one short learning game with explanations for each answer.
-- Ask a guide a Space question, see its sources, and open a related activity.
+- Start on an original illustrated island map and browse a searchable topic index.
+- Space: Earth, Moon, and Sun, with day/night and Moon-phase experiments.
+- Animals: butterflies, frogs, and bees, with life-cycle controls and a flower trail.
+- Human Body: heart, lungs, and brain, with an interactive tour of their connected jobs.
+- Follow related topics between worlds, collect visits in the discovery passport,
+  and play each world's three-question quiz with helpful explanations.
+- Ask a prepared guide about these subjects, see its sources, and open an activity.
+
+Afia broadened the original Space-only scope on November 28 to better revive
+Encarta Kids' experience of exploring connected knowledge. The current sample has
+nine topics and six activities. It is not a full encyclopedia yet.
 
 The activities will be built and checked ahead of time. AI will select from those
 activities instead of generating executable code or new simulations.
@@ -40,10 +46,10 @@ actual Kiro usage for the submission. Actual Kiro work and review results will b
 [docs/BUILD-LOG.md](docs/BUILD-LOG.md).
 
 The prototype uses React, TypeScript, Vite, and original SVG/CSS illustrations.
-It includes both experiments, a three-question quiz, and a clearly labeled
+It includes two Space experiments, animal activities, a body tour, three quizzes, and a clearly labeled
 **Library guide** with prepared explanations at two reading levels. That guide
 matches supported questions to bundled passages. It is not a live AI model.
-It handles common phrasing for those topics and offers other questions after
+It handles common phrasing for the bundled topics and offers other questions after
 each explanation. The [future AI connection notes](docs/AI-GUIDE.md) and response
 validator are prepared; a live endpoint and client connection are still pending.
 

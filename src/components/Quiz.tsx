@@ -1,11 +1,34 @@
-import { useState } from "react";
-import { quizQuestions, type ActivityId } from "../content/library";
+import { useEffect, useRef, useState } from "react";
+import {
+  worldQuizzes,
+  worlds,
+  type WorldId,
+  type ActivityId,
+} from "../content/library";
 
-export default function Quiz({ onTry }: { onTry: (id: ActivityId) => void }) {
+export default function Quiz({
+  world,
+  onTry,
+}: {
+  world: WorldId;
+  onTry: (id: ActivityId) => void;
+}) {
+  const quizQuestions = worldQuizzes[world];
   const [index, setIndex] = useState(0);
   const [choice, setChoice] = useState<number | null>(null);
   const [score, setScore] = useState(0);
   const [complete, setComplete] = useState(false);
+  const questionHeading = useRef<HTMLHeadingElement>(null);
+  const feedbackHeading = useRef<HTMLHeadingElement>(null);
+  const completionHeading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const target = complete
+      ? completionHeading
+      : choice === null
+        ? questionHeading
+        : feedbackHeading;
+    target.current?.focus();
+  }, [choice, index, complete]);
   const question = quizQuestions[index];
   const restart = () => {
     setIndex(0);
@@ -20,7 +43,7 @@ export default function Quiz({ onTry }: { onTry: (id: ActivityId) => void }) {
   };
   return (
     <section className="quiz-page" aria-labelledby="quiz-title">
-      <p className="eyebrow">Curiosity checkpoint</p>
+      <p className="eyebrow">{worlds[world].name} · Curiosity checkpoint</p>
       <h2 id="quiz-title">Little questions. Big discoveries.</h2>
       <p>No timer. No pressure. Let’s see what you noticed.</p>
       <div className="quiz-card">
@@ -29,10 +52,12 @@ export default function Quiz({ onTry }: { onTry: (id: ActivityId) => void }) {
             <span className="completion-star" aria-hidden="true">
               ✦
             </span>
-            <h3>You explored, tested, and learned.</h3>
+            <h3 ref={completionHeading} tabIndex={-1}>
+              You explored, tested, and learned.
+            </h3>
             <p>
-              You got {score} of 3 on this trip. Every explanation is a chance
-              to discover something.
+              You got {score} of {quizQuestions.length} on this trip. Every
+              explanation is a chance to discover something.
             </p>
             <button className="button primary" onClick={restart}>
               Play again →
@@ -40,8 +65,12 @@ export default function Quiz({ onTry }: { onTry: (id: ActivityId) => void }) {
           </div>
         ) : (
           <>
-            <p className="eyebrow">Question {index + 1} of 3</p>
-            <h3>{question.question}</h3>
+            <p className="eyebrow">
+              Question {index + 1} of {quizQuestions.length}
+            </p>
+            <h3 ref={questionHeading} tabIndex={-1}>
+              {question.question}
+            </h3>
             <div className="quiz-options">
               {question.options.map((option, i) => (
                 <button
@@ -70,7 +99,7 @@ export default function Quiz({ onTry }: { onTry: (id: ActivityId) => void }) {
             </div>
             {choice !== null && (
               <div className="quiz-feedback" role="status">
-                <h4>
+                <h4 ref={feedbackHeading} tabIndex={-1}>
                   {choice === question.correct
                     ? "You noticed it!"
                     : "Good try. Let’s look a little closer."}
@@ -86,14 +115,17 @@ export default function Quiz({ onTry }: { onTry: (id: ActivityId) => void }) {
                   <button
                     className="button primary"
                     onClick={() => {
-                      if (index === 2) setComplete(true);
+                      if (index === quizQuestions.length - 1) setComplete(true);
                       else {
                         setIndex((i) => i + 1);
                         setChoice(null);
                       }
                     }}
                   >
-                    {index === 2 ? "See my discoveries" : "Next question"} →
+                    {index === quizQuestions.length - 1
+                      ? "See my discoveries"
+                      : "Next question"}{" "}
+                    →
                   </button>
                 </div>
               </div>

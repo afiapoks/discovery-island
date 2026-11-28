@@ -5,7 +5,9 @@ implementation before its next authorized task.
 
 ## Experience
 
-Open directly into a welcoming Space scene. Three objects invite discovery.
+Open into an illustrated island map with Space, Animals, and Human Body.
+A local index searches all nine topics, and related-topic links lead between
+worlds. This reflects Afia's November 28 expansion of the original Space-only scope.
 A compact discovery panel shows a child's selected topic without covering the
 whole world. An Explore / Try / Ask / Play structure makes the next action clear.
 Use short explanations, strong contrast, and optional decorative motion.
@@ -18,6 +20,9 @@ The guide and game link into these same activities instead of duplicating them.
 
 - src/App.tsx: the app shell, explorer, guide UI, and navigation state.
 - src/components/: original illustrations, the experiments, and the quiz.
+- src/components/IslandHome.tsx: home map and local encyclopedia search.
+- src/components/NatureLab.tsx and BodyLab.tsx: new subject activities.
+- src/content/lifeCycles.ts: ordered stages and limits for both animal cycles.
 - src/science/: pure geometry and illumination calculations, with documented units.
 - src/content/: checked, original explanation text and source metadata.
 - src/guide/: prepared library matcher, reference checks, and future response validator.
@@ -30,7 +35,9 @@ the choice before adding layers. Do not add an abstraction for only one caller.
 ## State and science
 
 Keep selection, activity position, reading level, and game progress as separate
-state. Derive visual illumination from one calculation rather than keeping
+state. The catalog records each activity's world so guide/quiz links switch to
+the correct subject. A shared Quiz receives that world's question set.
+Derive visual illumination from one calculation rather than keeping
 contradictory copies in component state. Document viewpoint, angle conventions,
 and the starting geometry for both experiments before coding the formulas.
 

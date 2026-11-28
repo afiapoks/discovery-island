@@ -89,3 +89,54 @@ interrupted checks explicit. Add a brief explanation of the important code choic
   screenshot outside the repository. No full accessibility audit is claimed.
 - Kiro actions on this work: none. Kiro credits used: zero. No inference calls,
   provider configuration, deployment, or submission were performed.
+
+## November 28, 2026: three-world encyclopedia expansion
+
+- Tool: Codex. Afia explicitly requested broader subjects to better mimic Encarta
+  Kids. This superseded the former Space-only scope in the product steering file.
+- Expanded the shared catalog to three worlds, nine topics, six activities, ten
+  guide passages, and a separate three-question quiz for each world.
+- Added IslandHome.tsx with an original illustrated map and local topic search.
+  Added WorldScene.tsx and TopicArt.tsx for original animal/body illustrations.
+  Moved the existing Space picture into SpaceScene.tsx; science helpers unchanged.
+- Added NatureLab.tsx and lifeCycles.ts: selectable butterfly and typical frog
+  stages, slider, next stage/generation, reset, and a three-step pollen trail.
+- Added BodyLab.tsx: selectable brain/lungs/heart, source-linked explanations,
+  connected jobs, next team member, reset, and a quiz link.
+- App.tsx now coordinates the world, topic, and activity. Guide and quiz activity
+  links switch to the appropriate world. Related topics lead between worlds;
+  the passport retains topic visits only in the current page's memory.
+- Quiz.tsx shares score/feedback logic across subject question sets and focuses
+  feedback, next question, and completion headings for keyboard navigation.
+- Expanded library matching and source/activity validation to the new subjects.
+  Search runs against bundled topic explanations without external requests.
+- Inspected live Florida Museum, Australian Museum, Illinois DNR, NHLBI, and
+  NIMH sources. An attempted NINDS page returned 403; used the checked NIMH page
+  instead. Source claims and diagram limits are documented in CONTENT.md.
+  These were Codex checks, not a human factual review.
+- First type check failed on a missing JSX fragment closure in the new world
+  heading. Fixed the closure. Final type check and production build passed.
+- Used pinned Prettier 3.6.2 through npm for formatting. No runtime dependency
+  or package-lock change was introduced for it.
+- Final `npm test`: 20 passed in three files. New checks cover concept search,
+  unsupported queries, animal/body guide destinations, and context-bound citations.
+  Existing Moon geometry and prepared-guide regressions continue to pass.
+- Final `npm run build`: passed, including type check. JavaScript output is
+  278.54 kB minified / 85.72 kB gzip. No slow-laptop performance benchmark is claimed.
+- Browser checks passed: all three worlds, butterfly stage selection/keyboard
+  slider/next generation, frog young-stage/reset, pollen pickup and delivery,
+  body team selection and next member, Animals quiz 2-of-3/restart, Human Body
+  quiz 3-of-3, keyboard quiz focus, local oxygen search/opening Lungs, Lungs-to-Frog
+  cross-world link, frog reading levels, and a brain guide answer opening Brain
+  in the body tour. Space day/night, Full Moon, and the Space quiz entry passed.
+- Narrow layout checks measured a 291px document viewport when 320px was
+  requested. Found a map aspect-ratio/min-height overflow (480px map width),
+  added explicit width bounds, and verified document/content width both 291px.
+  Home, body tour, animal controls, and Space all fit the narrow viewport.
+- Desktop check measured 1163px viewport/content width with three equal-width
+  world cards on one row. Restored the normal viewport, kept the home preview,
+  and saved an actual screenshot outside Git. No full accessibility audit is claimed.
+- Revised README, CODE-GUIDE, submission draft, AI connection notes, Kiro prompt,
+  and specs/steering to match the expanded implementation and honest provenance.
+- Kiro use on this expansion: none. Kiro credits spent: zero. No live inference,
+  provider configuration, public deployment, or hackathon submission was performed.

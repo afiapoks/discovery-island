@@ -1,6 +1,8 @@
 # Requirements
 
-Status: Codex built the first local prototype on November 25. Live AI, actual Kiro
+Status: Codex built the first local prototype on November 25. Afia authorized
+three connected worlds instead of the original Space-only scope on November 28.
+Live AI, actual Kiro
 development, human factual review, deployment, and submission are still pending.
 
 ## 1. Visual discovery
@@ -8,6 +10,10 @@ development, human factual review, deployment, and submission are still pending.
 As a child, I want to explore a picture and choose what interests me.
 
 - The first world shows Earth, Moon, and Sun in an original illustrated Space scene.
+- The home map opens Space, Animals, and Human Body. Each has three illustrated
+  topic hotspots, source-linked explanations, and connected activities.
+- A bundled searchable index opens topics across all three worlds without network
+  calls. Related-topic links cross worlds; the passport tracks visited topics in memory.
 - Each object has a named, focusable hotspot that works with touch and keyboard.
 - Selecting an object opens a short explanation, a source link, and related activity.
 - The scene and its explanation remain usable on a small screen and a slow laptop.
@@ -38,14 +44,14 @@ As a child, I want to move the Moon and see how its visible illuminated part cha
 
 As a child, I want to use what I learned and understand an incorrect answer.
 
-- One short game contains three checked questions about the two experiments.
+- Each world has its own three-question game with source-grounded explanations.
 - Every answer receives a friendly explanation rather than just a score.
 - Relevant activity links let a child investigate an answer and try again.
 - The game is accessible by keyboard and can be restarted without an account.
 
 ## 5. Source-grounded guide
 
-As a child, I want to ask a Space question and receive help that I can investigate.
+As a child, I want to ask a question about an available subject and investigate it.
 
 - The guide uses a small reviewed reference library and a selected reading level.
 - Responses show source links and may suggest one of the existing activities.
@@ -57,6 +63,17 @@ As a child, I want to ask a Space question and receive help that I can investiga
 - Provider credentials stay server-side. Requests have limits and timeouts.
 - No child account or persistent question history is required.
 - Human review includes factual spot checks; citations alone do not prove correctness.
+
+## 5a. Animals and Human Body
+
+- Butterfly and typical frog life cycles have selectable stages, a slider, and
+  reset. A new generation is distinguished from one animal returning to an egg.
+- Frog content acknowledges species that skip a free-swimming tadpole stage.
+- The flower activity shows pollen pickup and transfer between same-species flowers.
+  Pollination is distinguished from later fertilization and seed formation.
+- The body tour lets a child select brain, lungs, and heart and explains how their
+  jobs connect. It illustrates functions without claiming exact anatomical drawings.
+- All new activity routes work from topics, guide responses, and their world quiz.
 
 ## 6. Delivery
 
