@@ -57,3 +57,35 @@ interrupted checks explicit. Add a brief explanation of the important code choic
   for this work; left the original folder intact. The clone started at d7c1c0b.
 - Kiro work on Discovery Island: none yet. Kiro credits used for this work: zero.
   Paid inference, public deployment, and final submission: not performed.
+
+## November 28, 2026: resumed guide work
+
+- Tool: Codex. Afia resumed Discovery Island after completing credit verification.
+- Confirmed the existing development server responds at 127.0.0.1:5180 and
+  reopened the prototype. This is still a local URL, not a public deployment.
+- Updated src/guide/libraryGuide.ts to recognize whole question patterns rather
+  than isolated keywords. Added common phrasing, including the quiz's moonlight
+  question. Unrelated night, orbit, and full-name questions now get a scope message.
+- Updated src/content/library.ts and src/App.tsx with shared passage IDs and
+  suggested questions that lead to other discoveries after an answer.
+- Added answer-heading focus after a new question and its visible focus style
+  in src/styles.css. Changing reading level leaves focus on that control.
+- Prepared validateGuideResponse and docs/AI-GUIDE.md for a future connection.
+  The validator bounds text, requires a passage from the supplied context, and
+  derives title, citations, and activity from our library. It checks structure
+  and references, not factual correctness. It is not connected to a live model.
+- Updated CODE-GUIDE.md, KIRO-START.md, README, and the spec to explain the code,
+  the planned connection, and work still pending. Task 6 remains unchecked.
+- Added meaningful regressions and malformed-output/context-citation checks in
+  tests/guide.test.ts. Final `npm test`: 16 passed in two files.
+- Final `npm run build`: type check and production build passed.
+- Browser checks passed: typed moonlight question, both reading levels, an
+  unsupported sleep question, suggested Moon-phase question, and link to its lab.
+  Keyboard activation moves focus to the answer heading; switching reading
+  level keeps focus on that control. An initial stale click after hot reload was
+  resolved by refreshing the accessibility state before continuing.
+- Inspected the guide at 320px; document width and viewport width were both
+  320px. Restored the normal viewport and kept the preview available. Saved a
+  screenshot outside the repository. No full accessibility audit is claimed.
+- Kiro actions on this work: none. Kiro credits used: zero. No inference calls,
+  provider configuration, deployment, or submission were performed.

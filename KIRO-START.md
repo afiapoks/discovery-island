@@ -7,7 +7,7 @@ grant. Do not recreate the scaffold or call Codex's changes your own work.
 ## Before spending credits
 
 Confirm Afia's requested next task and the actual available Kiro balance.
-Read README.md, docs/CODE-GUIDE.md, docs/BUILD-LOG.md, .kiro/steering/*.md, and
+Read README.md, docs/CODE-GUIDE.md, docs/AI-GUIDE.md, docs/BUILD-LOG.md, .kiro/steering/*.md, and
 .kiro/specs/discovery-island/*.md. Inspect the existing app before changing it.
 Choose the inference provider, hosting approach, and spending limit with Afia
 before any paid model calls. Development credits do not pay for deployed AI use.
@@ -22,6 +22,9 @@ After Afia chooses a provider and budget, implement task 6: a server-side endpoi
 with bounded input/context, a timeout, structured response validation, verified
 source IDs and allowlisted activity IDs, an explicit fallback, and no persistent
 child question history. Keep credentials out of the client and repository.
+Reuse the existing response validator and planned request/response contract in
+docs/AI-GUIDE.md. These were prepared by Codex; no endpoint or client transport
+has been implemented and no live model requests have been made.
 
 Use one agent on the authorized task only. No unattended loops or subagents.
 Run meaningful checks, explain the main code choices, and record actual Kiro work

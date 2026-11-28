@@ -20,7 +20,7 @@ The guide and game link into these same activities instead of duplicating them.
 - src/components/: original illustrations, the experiments, and the quiz.
 - src/science/: pure geometry and illumination calculations, with documented units.
 - src/content/: checked, original explanation text and source metadata.
-- src/guide/: prepared library matcher and source/activity reference validation.
+- src/guide/: prepared library matcher, reference checks, and future response validator.
 - api/guide.ts: a future server endpoint, adapted to the chosen deployment host.
 - tests/: meaningful science, guide validation, and key interaction checks.
 
@@ -48,6 +48,9 @@ The server retrieves relevant checked passages, sends a bounded context plus a
 reading-level instruction to the selected model, and validates the structured
 answer. Only supported source IDs and existing activity IDs reach the client.
 The AI response is untrusted text, rendered without executing HTML or code.
+The planned request/response contract is in docs/AI-GUIDE.md. The prepared
+validator derives links from a known passage in the supplied context; it does
+not independently verify the model's factual claims. No live endpoint exists yet.
 
 No provider is configured at setup. Add the live guide only after choosing the
 provider and budget. Bundle a curated guide with a clear fallback label for local

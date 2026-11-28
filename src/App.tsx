@@ -1,12 +1,13 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
+  guideQuestions,
   sources,
   topics,
   type ActivityId,
   type ReadingLevel,
   type TopicId,
 } from "./content/library";
-import { answerFromLibrary } from "./guide/libraryGuide";
+import { answerFromLibrary, maxQuestionLength } from "./guide/libraryGuide";
 import {
   EarthArt,
   MoonArt,
@@ -18,12 +19,6 @@ import Quiz from "./components/Quiz";
 
 type View = "explore" | "try" | "ask" | "play";
 const topicIds: TopicId[] = ["earth", "moon", "sun"];
-const questions = [
-  "Why does nighttime happen?",
-  "Why does the Moon change shape?",
-  "Does the Moon make its own light?",
-  "Why does Earth have a year?",
-];
 
 export default function App() {
   const [view, setView] = useState<View>("explore");
@@ -33,8 +28,14 @@ export default function App() {
   const [visited, setVisited] = useState<TopicId[]>([]);
   const [question, setQuestion] = useState("");
   const [asked, setAsked] = useState<string | null>(null);
+  const answerHeading = useRef<HTMLHeadingElement>(null);
   const topic = topics[topicId];
   const answer = asked === null ? null : answerFromLibrary(asked, level);
+  useEffect(() => {
+    // A selected suggestion disappears from the list. Keep keyboard focus on
+    // its result rather than letting it fall back to the page body.
+    if (view === "ask" && asked !== null) answerHeading.current?.focus();
+  }, [asked, view]);
   const tryActivity = (id: ActivityId) => {
     setActivity(id);
     setView("try");
@@ -329,7 +330,7 @@ export default function App() {
                   <input
                     id="space-question"
                     value={question}
-                    maxLength={300}
+                    maxLength={maxQuestionLength}
                     placeholder="Why does the Moon change shape?"
                     onChange={(e) => setQuestion(e.target.value)}
                   />
@@ -366,7 +367,9 @@ export default function App() {
                       ? "Related library explanation"
                       : "Outside our checked library"}
                   </p>
-                  <h3>{answer.title}</h3>
+                  <h3 ref={answerHeading} tabIndex={-1}>
+                    {answer.title}
+                  </h3>
                   <p>{answer.text}</p>
                   <div className="guide-sources">
                     {answer.sourceIds.map((id) => (
@@ -392,15 +395,22 @@ export default function App() {
                 </div>
               )}
               <p className="eyebrow question-prompt">
-                Or follow one of these questions
+                {answer?.supported
+                  ? "Keep exploring"
+                  : "Or follow one of these questions"}
               </p>
               <div className="suggested-questions">
-                {questions.map((text) => (
-                  <button key={text} onClick={() => ask(text)}>
-                    {text}
-                    <span aria-hidden="true">↗</span>
-                  </button>
-                ))}
+                {guideQuestions
+                  .filter((item) => item.passageId !== answer?.passageId)
+                  .map((item) => (
+                    <button
+                      key={item.passageId}
+                      onClick={() => ask(item.question)}
+                    >
+                      {item.question}
+                      <span aria-hidden="true">↗</span>
+                    </button>
+                  ))}
               </div>
             </div>
           </section>

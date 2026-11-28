@@ -46,10 +46,27 @@ checks and the limits of the simplified diagrams.
 prepared passage from our library. It does not call an AI model or search the web.
 That is why the screen says Library guide and Prepared answers.
 
+It now matches whole question patterns instead of isolated words. “Why is it
+dark at night?” is about our library; “Why can't I sleep at night?” is not. A
+shared word cannot establish that two questions need the same explanation.
+Capitalization, common ending punctuation, and curly apostrophes are normalized
+first, so those small typing differences do not change the result. This remains
+a small, conservative matcher and will not understand every possible phrasing.
+
+Each matched answer has a passage ID. The suggested question list uses that ID
+to leave out the question we just answered and offer other discoveries instead.
+After a new question, a React effect focuses the answer heading. That runs after
+the screen updates, so the heading exists. It keeps keyboard users at the result
+when the suggestion they selected disappears from the list. Changing reading
+level leaves focus on that control.
+
 Unknown topics get an honest scope message. Source and activity IDs are checked
-against our known list before they become links. A future AI endpoint can reuse
-this check, but will also need server-side request limits, a timeout, output
-validation, and factual review. That live endpoint is not implemented yet.
+against our known list before they become links. `validateGuideResponse` is a
+prepared boundary for future AI output: it checks the answer's shape and length
+and requires a real passage from the model's supplied context. Our own library
+provides the title, links, and activity. Knowing a citation exists does not prove
+the model's claim is true. The endpoint, timeout, provider, and factual review
+still need work. See AI-GUIDE.md for the planned connection.
 
 Questions stay in the current page's memory and disappear when it reloads.
 There are no accounts, stored question histories, API keys, or inference charges.

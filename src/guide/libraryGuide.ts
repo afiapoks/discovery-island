@@ -2,6 +2,7 @@ import {
   passages,
   sources,
   type ActivityId,
+  type PassageId,
   type ReadingLevel,
   type SourceId,
 } from "../content/library";
@@ -12,6 +13,53 @@ export type GuideAnswer = {
   sourceIds: SourceId[];
   activityId?: ActivityId;
   supported: boolean;
+  passageId?: PassageId;
+};
+
+export const maxQuestionLength = 300;
+export const maxAnswerLength = 1400;
+
+function unsupportedAnswer(): GuideAnswer {
+  return {
+    title: "Let’s explore what’s in our library.",
+    supported: false,
+    sourceIds: [],
+    text: "I have prepared answers about day and night, Moon phases, moonlight, and Earth’s year. I don’t have a checked answer for that question yet. Try one of the questions below.",
+  };
+}
+
+// Match whole question shapes. A word like “night” alone cannot tell us
+// whether someone is asking about Earth's rotation, sleep, or something else.
+const questionPatterns: Record<PassageId, RegExp[]> = {
+  "earth-rotation": [
+    /^(why|how) does (night|nighttime|daytime) (happen|occur|start)$/,
+    /^(why|how) do we (have|get) (day and night|night and day|daytime|nighttime)$/,
+    /^what (causes|makes) (day and night|night and day|nighttime|daytime)$/,
+    /^why (is it|does it get) dark at night$/,
+    /^(why|how) does (the )?earth('s rotation)? (cause|make|give us) (day and night|night and day)$/,
+    /^(explain|tell me about) (day and night|night and day|earth's rotation)$/,
+  ],
+  "moon-view": [
+    /^(why|how) does (the )?moon (change (its )?(shape|shapes)|have (different )?phases)$/,
+    /^why do we (usually )?see different moon (phases|shapes)$/,
+    /^why is (the )?moon (full|a crescent|a quarter moon)$/,
+    /^(what (are|causes)|explain|tell me about) (the )?moon('s)? phases$/,
+    /^does earth's shadow (cause moon phases|cover the moon every night)$/,
+  ],
+  "reflected-light": [
+    /^where does (the )?moonlight come from$/,
+    /^(what is|explain|tell me about) moonlight$/,
+    /^(why|how) does (the )?moon (shine|glow)$/,
+    /^why is (the )?moon bright$/,
+    /^does (the )?moon (make|produce|have) (its )?(own )?light$/,
+    /^how does (the )?moon reflect (sunlight|light from (the )?sun)$/,
+  ],
+  "earth-year": [
+    /^why does (the )?earth have a year$/,
+    /^how long does (the )?earth take to (orbit|go around|travel around) (the )?sun$/,
+    /^what is the difference between a day and a year$/,
+    /^(explain|tell me about) (earth's orbit|a day and a year)$/,
+  ],
 };
 
 /** Validate references before the UI turns them into links. Reuse for future AI. */
@@ -33,46 +81,64 @@ export function answerFromLibrary(
   question: string,
   level: ReadingLevel,
 ): GuideAnswer {
-  const text = question.trim().toLowerCase();
-  const unsupported = (): GuideAnswer => ({
-    title: "Let’s explore what’s in our library.",
-    supported: false,
-    sourceIds: [],
-    text: "I have prepared answers about day and night, Moon phases, moonlight, and Earth’s year. I don’t have a checked answer for that question yet. Try one of the questions below.",
-  });
-  if (!text || text.length > 300) return unsupported();
-  let id: (typeof passages)[number]["id"] | undefined;
-  // Require a question about one of the supported ideas, not just “Moon”.
-  if (
-    /\bmoon(?:light)?\b/.test(text) &&
-    /\b(light|shine|glow|reflect|bright)\b/.test(text) &&
-    !/\b(phase|shape|full|quarter|crescent|shadow)\b/.test(text)
-  )
-    id = "reflected-light";
-  else if (
-    /\bmoon\b/.test(text) &&
-    /\b(phase|phases|shape|shapes|full|quarter|crescent|shadow)\b/.test(text)
-  )
-    id = "moon-view";
-  else if (
-    /\bearth\b/.test(text) &&
-    /\b(year|orbit|orbits|around)\b/.test(text)
-  )
-    id = "earth-year";
-  else if (
-    /\b(night|nighttime|daytime)\b/.test(text) ||
-    (/\bearth\b/.test(text) &&
-      /\b(spin|spins|turn|turns|rotate|rotation|day)\b/.test(text))
-  )
-    id = "earth-rotation";
-  if (!id) return unsupported();
-  const entry = passages.find((p) => p.id === id)!;
-  if (!validReferences(entry.sourceIds, entry.activityId)) return unsupported();
+  const input = question.trim();
+  if (!input || input.length > maxQuestionLength) return unsupportedAnswer();
+  const text = input
+    .toLowerCase()
+    .replace(/[’‘]/g, "'")
+    .replace(/[?!.]+$/g, "")
+    .replace(/\s+/g, " ")
+    .replace(/^please /, "")
+    .trim();
+  const entry = passages.find((p) =>
+    questionPatterns[p.id].some((pattern) => pattern.test(text)),
+  );
+  if (!entry || !validReferences(entry.sourceIds, entry.activityId))
+    return unsupportedAnswer();
   return {
     title: entry.title,
     text: entry[level],
     sourceIds: [...entry.sourceIds],
     activityId: entry.activityId,
+    supported: true,
+    passageId: entry.id,
+  };
+}
+
+/** Future server boundary. This checks structure and citations, not truth. */
+export function validateGuideResponse(
+  response: unknown,
+  contextIds: readonly PassageId[],
+): GuideAnswer | undefined {
+  if (!response || typeof response !== "object" || Array.isArray(response))
+    return undefined;
+  if (!Object.hasOwn(response, "supported") || !("supported" in response))
+    return undefined;
+  if (response.supported === false) return unsupportedAnswer();
+  if (
+    response.supported !== true ||
+    !Object.hasOwn(response, "passageId") ||
+    !Object.hasOwn(response, "text") ||
+    !("passageId" in response) ||
+    !("text" in response) ||
+    typeof response.passageId !== "string" ||
+    typeof response.text !== "string" ||
+    !response.text.trim() ||
+    response.text.length > maxAnswerLength
+  )
+    return undefined;
+  const entry = passages.find(
+    (p) => p.id === response.passageId && contextIds.includes(p.id),
+  );
+  if (!entry || !validReferences(entry.sourceIds, entry.activityId))
+    return undefined;
+  // URLs, titles, and activities come from our content, never model output.
+  return {
+    title: entry.title,
+    text: response.text.trim(),
+    sourceIds: [...entry.sourceIds],
+    activityId: entry.activityId,
+    passageId: entry.id,
     supported: true,
   };
 }

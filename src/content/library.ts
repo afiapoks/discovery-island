@@ -123,6 +123,15 @@ export const passages = [
   },
 ] as const;
 
+export type PassageId = (typeof passages)[number]["id"];
+
+export const guideQuestions: { passageId: PassageId; question: string }[] = [
+  { passageId: "earth-rotation", question: topics.earth.question },
+  { passageId: "moon-view", question: topics.moon.question },
+  { passageId: "reflected-light", question: "Where does moonlight come from?" },
+  { passageId: "earth-year", question: "Why does Earth have a year?" },
+];
+
 export const quizQuestions: {
   question: string;
   options: string[];

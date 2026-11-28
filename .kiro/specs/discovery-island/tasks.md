@@ -31,6 +31,8 @@ task per authorized Kiro session.
 - [ ] 6. Implement live AI behind the existing checked library guide.
   - Codex implemented the prepared fallback, reading levels, source links, input
     bounds, and source/activity allowlist validation. No provider is configured.
+  - Codex also prepared a context-bound response validator and the connection
+    contract in docs/AI-GUIDE.md. Endpoint, transport, and live behavior are pending.
   - Choose a provider and budget before activating live inference.
   - Add the server endpoint, bounded requests, source/activity validation,
     chosen reading level, timeout handling, and a labeled curated fallback.

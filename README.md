@@ -43,6 +43,9 @@ The prototype uses React, TypeScript, Vite, and original SVG/CSS illustrations.
 It includes both experiments, a three-question quiz, and a clearly labeled
 **Library guide** with prepared explanations at two reading levels. That guide
 matches supported questions to bundled passages. It is not a live AI model.
+It handles common phrasing for those topics and offers other questions after
+each explanation. The [future AI connection notes](docs/AI-GUIDE.md) and response
+validator are prepared; a live endpoint and client connection are still pending.
 
 ## Run it locally
 
