@@ -30,10 +30,13 @@ export default function Experiments({
   activity,
   onChange,
   onPlay,
+  missionMode = false,
 }: {
   activity: ActivityId;
   onChange: (id: ActivityId) => void;
   onPlay: () => void;
+  /** Earth mission: keep to day and night and continue to the mission check. */
+  missionMode?: boolean;
 }) {
   const [earthAngle, setEarthAngle] = useState(0);
   const [moonAngle, setMoonAngle] = useState(90);
@@ -55,20 +58,22 @@ export default function Experiments({
           <p className="eyebrow">The little Space lab</p>
           <h2 id="activity-title">Move it. Notice what changes.</h2>
         </div>
-        <div className="segmented" aria-label="Choose an experiment">
-          <button
-            aria-pressed={earthMode}
-            onClick={() => onChange("day-night")}
-          >
-            Day & night
-          </button>
-          <button
-            aria-pressed={!earthMode}
-            onClick={() => onChange("moon-phases")}
-          >
-            Moon phases
-          </button>
-        </div>
+        {!missionMode && (
+          <div className="segmented" aria-label="Choose an experiment">
+            <button
+              aria-pressed={earthMode}
+              onClick={() => onChange("day-night")}
+            >
+              Day & night
+            </button>
+            <button
+              aria-pressed={!earthMode}
+              onClick={() => onChange("moon-phases")}
+            >
+              Moon phases
+            </button>
+          </div>
+        )}
       </div>
       <div className="experiment-grid">
         <div className="experiment-board">
@@ -259,7 +264,7 @@ export default function Experiments({
               Reset experiment
             </button>
             <button className="button primary" onClick={onPlay}>
-              Try the quiz →
+              {missionMode ? "Continue to the check" : "Try the quiz"} →
             </button>
           </div>
         </div>

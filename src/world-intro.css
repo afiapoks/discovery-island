@@ -1,0 +1,320 @@
+/* World entrances. Every rule here starts with .world-intro. */
+.world-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-areas:
+    "head figure"
+    "panel figure";
+  grid-template-rows: auto auto;
+  align-content: center;
+  column-gap: 32px;
+  row-gap: 0;
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 8px 0 24px;
+}
+.world-intro-head {
+  grid-area: head;
+  align-self: end;
+}
+.world-intro-panel {
+  grid-area: panel;
+  align-self: start;
+}
+.world-intro-figure {
+  grid-area: figure;
+  align-self: center;
+}
+.world-intro h1 {
+  font-size: clamp(30px, 4.4vw, 46px);
+  line-height: 1.08;
+  margin: 4px 0 14px;
+  color: #3d4444;
+}
+.world-intro h1:focus-visible,
+.world-intro button:focus-visible {
+  outline: 4px solid #1f7f86;
+  outline-offset: 3px;
+}
+.world-intro-caption {
+  font-size: 18px;
+  line-height: 1.5;
+  color: #4d5555;
+  margin: 0;
+}
+.world-intro-question {
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  background: #fff3e0;
+  border: 2px solid #f0cda8;
+  border-radius: 18px;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #3d4444;
+}
+.world-intro-question span {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #913b10;
+}
+.world-intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.world-intro-actions .button {
+  min-height: 48px;
+  min-width: 48px;
+}
+.world-intro-motion[aria-disabled="true"] {
+  cursor: default;
+  color: #5c6666;
+  background: #f1ece1;
+}
+.world-intro-figure {
+  margin: 0;
+}
+.world-intro-figure > div {
+  border-radius: 24px;
+  overflow: hidden;
+  border: 3px solid #ebe2d3;
+  background: #fffdf8;
+  line-height: 0;
+}
+.world-intro-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.world-intro-figure figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #5c6666;
+}
+
+/* Motion. Only transform and opacity change. Each animation is one of these
+   keyframes, so pausing or removing them affects every moving part at once. */
+.world-intro [class^="wi-"],
+.world-intro [class*=" wi-"] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.world-intro .wi-globe-pop {
+  transform-box: view-box;
+  transform-origin: 200px 150px;
+  animation: wi-pop 0.9s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+.world-intro .wi-turn {
+  transform-box: view-box;
+  animation: wi-roll 24s linear infinite;
+}
+.world-intro .wi-turn-clouds {
+  transform-box: view-box;
+  animation: wi-roll 15s linear infinite;
+}
+.world-intro .wi-star {
+  animation: wi-twinkle 5s ease-in-out infinite alternate;
+}
+.world-intro .wi-sunlight {
+  animation: wi-glow 6s ease-in-out infinite alternate;
+}
+.world-intro .wi-bob {
+  animation: wi-bob 3.6s ease-in-out infinite alternate;
+}
+.world-intro .wi-pad {
+  animation: wi-bob 5s ease-in-out infinite alternate;
+}
+.world-intro .wi-sway {
+  transform-origin: 50% 100%;
+  animation: wi-sway 4.5s ease-in-out infinite alternate;
+}
+.world-intro .wi-ripple {
+  animation: wi-ripple 5s ease-out infinite;
+}
+.world-intro .wi-ripple-late {
+  animation-delay: 2.5s;
+}
+.world-intro .wi-flutter {
+  animation:
+    wi-drift-a 11s ease-in-out infinite alternate,
+    wi-wings 0.9s ease-in-out infinite alternate;
+}
+.world-intro .wi-buzz {
+  animation:
+    wi-drift-b 8s ease-in-out infinite alternate,
+    wi-bob 1.4s ease-in-out infinite alternate;
+}
+.world-intro .wi-breathe {
+  animation: wi-breathe 4.5s ease-in-out infinite alternate;
+}
+.world-intro .wi-beat {
+  animation: wi-beat 1.2s ease-in-out infinite;
+}
+.world-intro .wi-think {
+  animation: wi-breathe 6s ease-in-out infinite alternate;
+}
+.world-intro .wi-signal {
+  animation: wi-signal 2.6s linear infinite;
+}
+@keyframes wi-pop {
+  from {
+    transform: scale(0.55);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes wi-roll {
+  to {
+    transform: translateX(-200px);
+  }
+}
+@keyframes wi-twinkle {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes wi-glow {
+  from {
+    opacity: 0.75;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes wi-bob {
+  to {
+    transform: translateY(-4px);
+  }
+}
+@keyframes wi-sway {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+@keyframes wi-ripple {
+  from {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+@keyframes wi-drift-a {
+  0% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 90px 16px;
+  }
+  100% {
+    translate: 180px -10px;
+  }
+}
+@keyframes wi-drift-b {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: -110px 40px;
+  }
+}
+@keyframes wi-wings {
+  from {
+    scale: 1 1;
+  }
+  to {
+    scale: 0.78 1;
+  }
+}
+@keyframes wi-breathe {
+  from {
+    transform: scale(0.97);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+@keyframes wi-beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.12);
+  }
+  45% {
+    transform: scale(1.03);
+  }
+}
+@keyframes wi-signal {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--wi-dx), var(--wi-dy));
+    opacity: 0;
+  }
+}
+
+.world-intro.is-paused *,
+.world-intro.is-paused *::before,
+.world-intro.is-paused *::after {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .world-intro *,
+  .world-intro *::before,
+  .world-intro *::after {
+    animation: none !important;
+  }
+  .world-intro .wi-signal {
+    opacity: 0.9;
+  }
+}
+
+@media (max-width: 860px) {
+  .world-intro {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "head"
+      "figure"
+      "panel";
+    row-gap: 16px;
+  }
+}
+@media (max-width: 700px) {
+  .world-intro {
+    padding-bottom: 20px;
+  }
+  .world-intro-caption {
+    font-size: 16px;
+  }
+  .world-intro-question {
+    font-size: 17px;
+  }
+  .world-intro-actions .button {
+    flex: 1 1 100%;
+  }
+}

@@ -1,5 +1,169 @@
 # Build log
 
+## November 29, 2026: Earth mission (Kiro session)
+
+- Tool: Kiro (one agent, one task at a time, no delegation). Afia requested one
+  guided Earth mission and authorized implementation. The coordinating Codex agent
+  reviewed the plan and selected a single knowledge-check question within that
+  scope. This log does not claim Afia personally read the exact spec files.
+- Kiro actions: read the repository and docs; wrote the spec in
+  .kiro/specs/earth-mission/ (requirements, design, tasks); then implemented tasks
+  1, 2, 3, and 5. Earlier Codex work on the app is not claimed here.
+- Files added: src/content/earthMission.ts, src/components/EarthMission.tsx,
+  tests/earthMission.test.ts. Files changed: src/learning/progress.ts,
+  src/components/Experiments.tsx, src/App.tsx, src/components/DiscoveryCollection.tsx,
+  src/components/LearningTrail.tsx, src/learning-ui.css, tests/progress.test.ts,
+  and the spec/task and doc files. No package.json or lockfile change.
+  Prettier ran through npx for formatting only; it was not added as a dependency.
+- Behavior: Earth's topic page has "Start the Earth mission". The mission reads
+  `topics.earth` at the chosen level, reuses the existing day/night `Experiments`
+  component (new optional `missionMode` hides the Moon switch), shows an optional
+  observation prompt, then asks one check question. Wrong answers show their own hint
+  and allow retry. A correct answer calls `completeTopic`, which adds `earth` to the
+  new `completed` field once. Collection and the trail show it separately from visits
+  and world checkpoints.
+- Replay detail: EarthMission copies "was Earth already complete?" into state when
+  it opens. The live progress prop turns true right after the first correct answer,
+  so without that copy the first success would wrongly say "Already in your
+  Collection". Now the first success says new discovery, and a later replay says
+  already collected.
+- Saved data: `completed` is stored in the existing progress key. Parsing keeps only
+  known mission topics (today, earth), removes duplicates, and treats missing or
+  non-list data as empty. Valid visits and zero quiz scores still restore.
+- Checks run by Kiro: baseline `npm test` 25 passed; final `npm test` 33 passed in
+  six files (new tests: award once, replay returns same object, non-mission topics
+  ignored, visits/completions/scores kept separate, mixed invalid IDs filtered,
+  non-list data, content shape and no em dash); `npm run typecheck` passed;
+  `npm run build` passed (JavaScript 303.79 kB minified / 91.98 kB gzip).
+- NOT run by Kiro: any browser check. Topic-to-activity-to-check flow, wrong answer
+  and retry in the UI, first-award versus replay message, reload restoration, Collection
+  display, keyboard focus, 320px layout, and reduced motion are untested by Kiro. The
+  replay-message logic has no automated test because the project has no component
+  test setup and none was added. Codex is to do the browser checks; task 4 stays pending.
+- Credits: dashboard at session start showed 0/4000 Kiroween bonus and 23.85/50 Free
+  credits used. The Kiro CLI UI showed 4.38 credits for the final implementation
+  turn and 9.72 for the session at the end of implementation (CLI figures, reported
+  by the coordinating agent, not a dashboard reading). Dashboard end totals: pending.
+- No commit, push, deployment, external model call, account, or paid service.
+
+### Review fixes after preliminary Codex browser QA (Kiro)
+
+- Preliminary browser evidence, attributed to the coordinating Codex agent, not Kiro:
+  the mission renders; both reading levels work; initial and next-step headings get
+  focus; Moon controls are hidden; Midnight changes to Night; there is one
+  orbit-slider; Try, Check, and Collection fit a 320px width with no horizontal
+  overflow; a wrong answer shows a hint and Collection stays at 0 completed; wrong
+  then correct shows "New discovery" and one Earth mission badge, keeping earlier
+  visited topics and a Space score of 2/3. Kiro did not observe these results.
+- Code review found three problems and Kiro fixed them:
+  1. My new `.mission-card` CSS also matched the learning trail's existing sidebar
+     card. All new mission-card selectors, including the narrow-screen ones, are now
+     under `.earth-mission`, so the accepted trail design is unaffected.
+  2. After a wrong answer, "Look at the activity again", then "Continue to the
+     check", focus went to the old feedback. Step changes and answers are now two
+     separate effects: a step change focuses that step's heading, and an answer
+     (counted, so repeating the same wrong choice still counts) focuses its feedback.
+     The award-once logic is unchanged.
+  3. The year hint asked about duration, but the activity has no time scale. It now
+     says: "A trip around the Sun takes about a year. Turn Earth in the activity and
+     notice how your place moves between the bright and dark sides." A test checks it.
+- After the fixes: `npm test` 34 passed in six files; `npm run typecheck` and
+  `npm run build` passed (JavaScript 303.85 kB minified / 91.99 kB gzip).
+- Docs now say the coordinating Codex agent selected the single question, and that
+  progress has three fields (visited, completed, checkpoints), not three lists.
+- Still pending (task 4): final reload and replay checks, other-world checks, and the
+  rest of the browser pass. The focus fix in item 2 has not been checked in a browser.
+
+
+### Final coordinating review and verification (Codex)
+
+- Kiro ran locally through its official CLI, signed into Afia's existing account.
+  The first non-interactive launch could not approve commands or save the plan.
+  Codex stopped it, confirmed no source changes, and resumed it interactively.
+  One model stream stalled during implementation; Kiro continued in the same
+  session. No failed attempt is counted as an app implementation or successful check.
+- Codex browser checks passed: Read/Try/Check, both reading levels, Midnight/Night,
+  keyboard slider, two wrong-option hints, no completion after a wrong answer,
+  retry, first success showing a new discovery, exactly one Collection badge,
+  saved completion after reload, and replay showing already collected. Earlier
+  visits and the saved Space 2/3 score were preserved.
+- After Kiro's focus fix, returning from the activity to Check focuses the Check
+  heading. Selecting the same wrong answer again focuses feedback. Source links,
+  a single orbit-slider, the revised year hint, and exits from each step work.
+- Try, Check, and Collection measured document/viewport widths of 320/320. The
+  trail fit at 850px and desktop width; its original sidebar styling was restored.
+  Animals -> Butterfly -> Caterpillar, Human Body guide -> Lungs body tour,
+  and Space quiz entry passed. Temporary viewport overrides were reset.
+- Codex made one further application review fix in App.tsx: the generic main
+  focus effect now leaves mission focus to EarthMission. React development mode
+  can repeat child effects, so the initial heading needed checking in production.
+  The built production preview confirmed focus on the Read H2. This small fix is
+  attributed to Codex; the mission implementation and earlier fixes remain Kiro work.
+- Codex removed the extra test that asserted the hint's exact wording. Text can
+  improve without breaking completion logic; the actual revised hint was checked
+  in the browser. Kiro's earlier 34-test result above remains a historical record.
+- Final independent checks: 33 tests in six files passed; the type check and
+  production build passed. After the App focus fix the production build passed
+  again (JavaScript 303.87 kB minified / 91.99 kB gzip). Git whitespace check passed.
+- Reduced-motion CSS was inspected; the mission introduces no animation. Invalid
+  progress is covered by unit tests. Direct browser corruption, a blocked-storage
+  browser run, a full assistive-technology audit, and a slow-laptop benchmark were
+  not run. These are limits of verification, not claims of completed checks.
+- Kiro CLI at session end reported 1.20 credits for the review-fix turn and 10.93
+  for the session. The refreshed dashboard showed 11.46/4000 bonus credits used
+  and 23.85/50 Free credits used. These are distinct reported estimates, not an
+  invented reconciliation. The local CLI session was ended and remains resumable.
+- Codex updated current README, code guide, kickoff status, task statuses, and
+  submission notes. Source and these docs remain uncommitted. No deployment or
+  hackathon submission was performed. The development preview remains open.
+
+## November 29, 2026: accepted UI, welcome, and local learner profile
+
+- Tool: Codex. Afia requested a working integration, chose an orange Encarta-inspired
+  palette, then explicitly chose a browser-local learner profile for entry.
+- Added LearningTrail.tsx, DiscoveryCollection.tsx, DiscoveryIcon.tsx,
+  learning-ui.css, and navigation integration in App.tsx. Adapted our original
+  lesson-path mockup. The complete Figma-generated App.tsx/CSS were not retrieved
+  or imported. Figma's build claim was not treated as our verification.
+- Added WelcomePage.tsx, welcome-ui.css, and learning/profile.ts. Entry is
+  Welcome -> nickname/avatar/reading preference -> learning trail. Returning
+  visitors also see Welcome. The profile can be edited from the learning area.
+- This is one profile in this browser, not password authentication or a cross-device
+  account. Browser storage holds only profile preferences, visited topic IDs, and
+  finished-world best scores. Questions remain in page memory and are not stored.
+- Added learning/progress.ts with validation of stored IDs and bounded quiz scores.
+  Visits and quiz finishes are distinct; neither is presented as topic mastery.
+  Quiz.tsx reports the world and score after its final feedback step. Replays keep
+  the best score without increasing the completed-world count.
+- Existing encyclopedia scenes, source links, reading levels, related topics,
+  science calculations, sliders, guide, and quizzes remain connected.
+- Read-only Codex review checked navigation, shared activity IDs, progress,
+  hooks/entry gating, profile validation, and storage limits. No Kiro agent ran.
+- Final `npm test`: 25 passed in five files. Added malformed/stale stored progress,
+  distinct topics sharing an activity, valid zero-score completion, bounded scores,
+  malformed profile, allowed avatar, nickname bounds, and field-filtering checks.
+- Final `npm run build`: type check and production build passed. JavaScript output
+  is 297.65 kB minified / 90.56 kB gzip. No new runtime dependencies were added.
+  No slow-laptop benchmark or full accessibility audit is claimed.
+- Browser checks: welcome/profile/entry, blank nickname disabled, avatar selection,
+  returning profile after reload, saved 2-of-3 Space checkpoint in Collection,
+  Earth topic to day/night and Midnight, Moon phases to Full Moon, Animals trail
+  to Butterfly and Egg -> Caterpillar, and guide-to-Lungs body activity passed.
+  Quiz feedback, next question, and completion headings received focus.
+- Layout checks measured content/viewport widths of 320/320 for returning Welcome,
+  profile, and trail; four avatar buttons and all five navigation actions fit.
+  At 850/850, the Space activity's diagram and explanation fit beside the sidebar.
+  The desktop trail measured 1280/1280. Saved actual welcome/trail screenshots
+  outside the repository and restored the normal preview viewport.
+- Some early browser clicks encountered changed page state. Fresh DOM observations
+  and semantic controls completed the recorded flows. No failed attempt was
+  counted as a successful check. Temporary preview testing did not publish an app.
+- Updated README, CODE-GUIDE, submission draft, specs, and product steering to match
+  this version. Prepared KIRO-START.md for a proposed first guided Earth mission.
+  That prompt and its planned feature have not been run or implemented in Kiro.
+- Kiro work on these changes: none. Kiro development credits used: zero. No live
+  inference, provider configuration, public deployment, or submission was performed.
+
 ## November 24, 2026: repository setup
 
 - Tool: Codex.
@@ -140,3 +304,89 @@ interrupted checks explicit. Add a brief explanation of the important code choic
   and specs/steering to match the expanded implementation and honest provenance.
 - Kiro use on this expansion: none. Kiro credits spent: zero. No live inference,
   provider configuration, public deployment, or hackathon submission was performed.
+
+## World intros (Kiro, one agent, December 1, 2026)
+
+- Tool: Kiro CLI. Task: world-entrance feature requested by Afia. Kiro wrote the
+  spec in `.kiro/specs/world-intros/`. The coordinating Codex agent reviewed that
+  plan, then Kiro implemented it.
+- Files changed by Kiro: `.kiro/specs/world-intros/{requirements,design,tasks}.md`,
+  `src/components/WorldIntro.tsx` (new), `src/world-intro.css` (new),
+  `src/App.tsx` (intro view, `enteredApp` ref, `openWorld` shows the intro,
+  focus exception, Learn stays highlighted), `src/main.tsx` (CSS import),
+  `docs/BUILD-LOG.md`, `docs/CODE-GUIDE.md`. Existing uncommitted work was kept.
+- Behavior: first profile entry in a page session shows Space's intro; later
+  profile edits go to the trail. `openWorld` (top bar, island map, world cards)
+  shows the intro. Enter world and Skip intro both go to the LearningTrail and
+  record no visit, mission, or score. Pause/Play is a button; if the device asks
+  for reduced motion, the scene is still and the button says motion is off. The
+  preference is watched with a media-query change event.
+- No new test was added, because the only new logic is one routing flag.
+- Checks run once at the end: `npm test` (6 files, 33 tests passed), `npm run build`
+  (type check and production build passed). A text search found no timers,
+  animation frames, SVG `animate` elements, or em dashes in the new files.
+- NOT run by Kiro: any browser check, 320px layout, keyboard and focus walk-through,
+  reduced-motion toggle while open, Pause/Play, the real route checks (first entry,
+  profile edit, replay, direct topic and guide links), visual review of the three
+  scenes, and any accessibility audit. These belong to the coordinating Codex agent.
+- Kiro credits: not visible in this session. No commit, push, deployment, sound,
+  or API call.
+
+### World intros: review fixes (Kiro, same day)
+
+- The coordinating Codex agent observed in a real 513px side-panel preview that
+  the scene sat below the heading, caption, question, and three buttons, mostly
+  hidden by the bottom navigation. Kiro did not observe this; it is the reviewer's finding.
+- Fixes by Kiro in `src/components/WorldIntro.tsx` and `src/world-intro.css`:
+  1. DOM is now heading and caption, then the scene, then the question and buttons.
+     Narrow layouts follow that order. Desktop keeps two columns using grid areas
+     (text on the left, scene spanning both rows on the right). The scene has no
+     focusable parts, so keyboard order stays heading, Enter, Skip, Pause/Play.
+  2. `wi-pop` now starts at opacity 1 with scale 0.55, so the globe is visible in
+     every frame, including when Pause freezes it.
+  3. Space caption is now: "Watch Earth turn in the sunlight. A place moves between
+     the bright and dark sides as Earth spins."
+- Confirmed the "World intros" section exists in `docs/CODE-GUIDE.md`.
+- Checks after these fixes: `npm test` and `npm run build` (results below).
+- Kiro ran no browser check. The 513px and 320px layouts, desktop two-column view,
+  and the paused globe frame still need the coordinating Codex agent's browser review.
+
+### World intros: final review and browser checks (Codex, December 1)
+
+- Kiro's final command after the review fixes passed `npm test` (33 tests in six
+  files) and `npm run build` (type check and production bundle). Codex reviewed
+  the final source and the feature diff against the saved pre-feature copy.
+  `git diff --check` passed. No unrelated edits were removed.
+- Fresh page entry still shows Welcome, then the existing local learner profile,
+  then Space's intro. Editing the same profile during a visit returns to the
+  trail. The saved nickname, avatar, and reading preference were preserved.
+- Verified the three actual scenes at 1200px, 513px, and 320px. At 320px all three
+  had document width equal to viewport width, art before the question/actions,
+  and controls at least 48px high. The Space controls cleared the fixed bottom
+  navigation. Desktop used the two-column layout. Restored the normal viewport.
+- Space's continent strip visibly moved. Pausing immediately after opening
+  Space kept the globe visible at opacity 1. All animated Space elements were
+  paused, and Play resumed them. All five animated Body elements paused.
+  Switching from paused Body to Animals started the new scene normally.
+- Keyboard focus reached the intro heading, then Enter, Skip, and Pause in
+  order. Enter and Skip opened the appropriate trail immediately. The world
+  button replayed an intro from another view, including the current world's tour.
+- Collection's Butterfly link opened Butterfly directly. A supported Lungs
+  guide answer opened the body activity with Lungs selected, without an intro
+  or a reset to Heart. The existing prepared guide rejected one unsupported
+  paraphrase and answered its canonical Lungs question; no live AI is claimed.
+- Saved progress remained three visited topics, one completed Earth mission,
+  and one finished Space checkpoint with best score 2/3. Opening or skipping
+  introductions added no visits, completions, or quiz scores.
+- Reduced-motion CSS and the live preference listener were source-reviewed;
+  an operating-system reduced-motion toggle was not exercised. No full
+  accessibility audit, human factual review, or slow-laptop benchmark is claimed.
+- Updated README, submission draft, content attribution, code guide, and task
+  status to reflect the feature and these checks. Saved actual screenshots
+  outside Git and left the preview at Welcome. No sound, commit, push, public
+  deployment, or submission was performed.
+- Actual Kiro session: `sess_de3ffc12-972e-4cd5-90bf-2c79e8780837`.
+  Observed CLI `/usage`: this session 6.36 credits; Kiroween bonus usage changed
+  from 11.46/4000 to 17.82/4000, with free-plan usage 0/50 on December 1. These
+  are the CLI's estimates, not a reconciled billing statement. The session ended
+  normally after implementation and review.

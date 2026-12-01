@@ -1,0 +1,1117 @@
+/* A light, playful shell around the existing encyclopedia and science labs. */
+:root {
+  font-family: "Avenir Next", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  color: #414747;
+  background: #fff9ed;
+  --line: #ebe2d3;
+  --learning-accent: #bc5419;
+  --learning-accent-dark: #913b10;
+  --learning-muted: #687575;
+}
+.discovery-app {
+  display: grid;
+  grid-template-columns: 218px minmax(0, 1fr);
+  max-width: 1500px;
+  min-height: 100vh;
+  margin: auto;
+}
+.discovery-app h1,
+.discovery-app h2,
+.discovery-app h3 {
+  font-family: inherit;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.discovery-app h1 {
+  font-size: clamp(28px, 3vw, 39px);
+}
+.discovery-app h2 {
+  font-size: 26px;
+}
+.discovery-app h3 {
+  font-size: 23px;
+}
+.discovery-app .eyebrow {
+  color: #687575;
+  letter-spacing: 0.09em;
+  font-weight: 800;
+}
+.discovery-app :is(button, a, input, h3, h4):focus-visible {
+  outline: 3px solid #277c96;
+  outline-offset: 5px;
+}
+.learning-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 550px;
+  border-right: 2px solid var(--line);
+  padding: 37px 19px 26px;
+  display: flex;
+  flex-direction: column;
+}
+.learning-sidebar .brand {
+  color: var(--learning-accent);
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -1.7px;
+  padding-left: 10px;
+}
+.learning-sidebar .brand-second {
+  font-size: 32px;
+  font-weight: 900;
+}
+.brand-dot {
+  color: #428d91;
+}
+.learning-sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 48px;
+}
+.learning-sidebar nav button {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  min-height: 54px;
+  padding: 13px 14px;
+  border: 2px solid transparent;
+  border-radius: 15px;
+  background: #fffdf8;
+  color: #687575;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+.learning-sidebar nav svg {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  color: #519296;
+}
+.learning-sidebar nav button:hover {
+  background: #fff4e4;
+}
+.learning-sidebar nav button[aria-current] {
+  border-color: #efc197;
+  background: #fff0dc;
+  color: #a54714;
+}
+.learning-sidebar nav button[aria-current] svg {
+  color: #bc5419;
+}
+.sidebar-note {
+  margin-top: auto;
+  padding-left: 12px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #7b8585;
+}
+.discovery-content {
+  min-width: 0;
+}
+.learning-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 26px 34px;
+  min-height: 99px;
+  border-bottom: 2px solid var(--line);
+}
+.learning-worlds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.learning-worlds button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 2px solid var(--line);
+  border-radius: 13px;
+  padding: 10px 14px;
+  min-height: 44px;
+  background: #fffdf8;
+  color: #657474;
+  font-size: 13px;
+  font-weight: 800;
+}
+.learning-worlds svg {
+  width: 22px;
+  height: 22px;
+}
+.learning-worlds button:hover {
+  border-color: #a3cfe2;
+}
+.learning-worlds button[aria-pressed="true"] {
+  background: #edf8ff;
+  border-color: #9bceec;
+  color: #24749a;
+}
+.learning-total {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 0;
+  background: transparent;
+  padding: 9px 0 9px 9px;
+  color: #92611b;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.learning-total svg {
+  color: #c49135;
+}
+.discovery-app main {
+  max-width: none;
+  min-height: calc(100vh - 190px);
+  margin: 0;
+  padding: 30px 34px 0;
+}
+.discovery-app main:focus {
+  outline: none;
+}
+.learning-trail {
+  display: grid;
+  grid-template-columns: minmax(0, 620px) 248px;
+  justify-content: center;
+  align-items: start;
+  gap: 38px;
+  margin: 0 auto;
+  max-width: 950px;
+}
+.trail-column {
+  min-width: 0;
+}
+.trail-intro {
+  margin: 2px 0 25px;
+}
+.trail-intro .eyebrow {
+  margin-bottom: 9px;
+  font-size: 10px;
+}
+.trail-intro h1 {
+  font-size: clamp(27px, 2.7vw, 34px);
+}
+.trail-intro > p:last-child {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--learning-muted);
+}
+.trail-unit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 22px 25px;
+  border-radius: 18px;
+  background: #bb5319;
+  border-bottom: 5px solid #923c10;
+  color: white;
+}
+.trail-unit p {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+.trail-unit h2 {
+  font-size: 23px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.trail-unit > svg {
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+}
+.unit-animals {
+  background: #287c7a;
+  border-color: #1c5b5b;
+}
+.unit-body {
+  background: #356b9d;
+  border-color: #264f77;
+}
+.trail-stops {
+  list-style: none;
+  padding: 0;
+  margin: 48px 0 0;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 35px;
+}
+.trail-stop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 200px;
+}
+.stop-0 {
+  margin-right: 85px;
+}
+.stop-1 {
+  margin-left: 88px;
+}
+.stop-2 {
+  margin-left: 8px;
+}
+.trail-node {
+  width: 94px;
+  height: 89px;
+  border: 3px solid #dfe5e2;
+  border-bottom: 9px solid #ccd5d0;
+  border-radius: 50%;
+  background: #f5f7f5;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  position: relative;
+  transition:
+    transform 0.12s ease,
+    background 0.12s ease;
+}
+.trail-node:hover {
+  transform: translateY(-3px);
+  background: #fff2db;
+  border-color: #efbf8b;
+  border-bottom-color: #d59a5d;
+}
+.trail-node:active {
+  transform: translateY(4px);
+}
+.trail-node.node-next {
+  border-color: #e5984b;
+  border-bottom-color: #b36525;
+  background: #fff3e0;
+}
+.trail-node.node-visited {
+  background: #fff0dc;
+  border-color: #edb77e;
+  border-bottom-color: #cc8c4a;
+}
+.node-check {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: -7px;
+  top: -7px;
+  width: 29px;
+  height: 29px;
+  background: #bc5419;
+  color: white;
+  border: 3px solid white;
+  border-radius: 50%;
+}
+.node-check svg {
+  width: 18px;
+  height: 18px;
+}
+.start-marker {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  padding: 7px 12px;
+  border: 2px solid #f0cda8;
+  border-radius: 12px;
+  background: white;
+  color: #b15d22;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.start-marker::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: calc(50% - 4px);
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  border-bottom: 2px solid #f0cda8;
+  border-right: 2px solid #f0cda8;
+  background: white;
+}
+.stop-name {
+  font-size: 14px;
+  font-weight: 800;
+  text-align: center;
+}
+.stop-status {
+  margin-top: -5px;
+  font-size: 11px;
+  color: var(--learning-muted);
+  text-align: center;
+}
+.checkpoint-node {
+  background: #fbf4e0;
+  border-color: #edd6a8;
+  border-bottom-color: #d5b567;
+  color: #a47520;
+}
+.checkpoint-node > svg {
+  width: 36px;
+  height: 36px;
+}
+.checkpoint-node.node-visited {
+  color: #bc5419;
+}
+.trail-footnote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-top: 2px solid var(--line);
+  padding: 23px 5px;
+  margin-top: 28px;
+  font-size: 12px;
+  color: #687575;
+  text-align: center;
+}
+.trail-footnote svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.trail-aside {
+  padding-top: 113px;
+}
+.mission-card {
+  border: 2px solid var(--line);
+  border-radius: 19px;
+  padding: 22px;
+}
+.mission-card h2 {
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+.mission-card > p {
+  margin-top: 10px;
+  color: var(--learning-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.mission-stars {
+  display: flex;
+  gap: 12px;
+  margin: 23px 0 19px;
+}
+.mission-stars > span {
+  display: grid;
+  place-items: center;
+  width: 47px;
+  height: 47px;
+  border-radius: 50%;
+  background: #f1eae0;
+  color: #bab0a2;
+}
+.mission-stars > span.earned {
+  color: #bc5419;
+  background: #fff0dc;
+}
+.mission-stars svg {
+  width: 26px;
+  height: 26px;
+}
+.mission-card progress {
+  display: block;
+  appearance: none;
+  border: 0;
+  width: 100%;
+  height: 10px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #edf0ee;
+}
+.mission-card progress::-webkit-progress-bar {
+  background: #edf0ee;
+}
+.mission-card progress::-webkit-progress-value {
+  background: #e68f3a;
+  border-radius: 10px;
+}
+.mission-card progress::-moz-progress-bar {
+  background: #e68f3a;
+  border-radius: 10px;
+}
+.mission-card .mission-count {
+  font-weight: 800;
+  font-size: 11px;
+}
+.mission-card .text-button {
+  color: #a8561e;
+  font-weight: 800;
+  font-size: 11px;
+  padding-bottom: 0;
+}
+.buddy-note {
+  padding: 25px 8px 22px;
+  text-align: center;
+}
+.explorer-buddy {
+  display: block;
+  width: 152px;
+  height: 152px;
+}
+.buddy-note .explorer-buddy {
+  margin: 0 auto 13px;
+  transform: rotate(5deg);
+}
+.buddy-note h2 {
+  font-size: 21px;
+}
+.buddy-note p {
+  color: var(--learning-muted);
+  font-size: 13px;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+.trail-tip {
+  display: flex;
+  gap: 12px;
+  border-top: 2px solid var(--line);
+  padding-top: 20px;
+  color: #398b8e;
+}
+.trail-tip svg {
+  flex-shrink: 0;
+}
+.trail-tip p {
+  font-size: 11px;
+  color: var(--learning-muted);
+}
+.trail-tip strong {
+  font-weight: 700;
+}
+.discovery-app .world-navigation {
+  padding: 0 0 23px;
+  margin: 0;
+  border-bottom: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+.discovery-app .world-navigation .text-button {
+  font-size: 13px;
+  font-weight: 800;
+  padding: 0;
+  color: #a95a21;
+}
+.discovery-app .intro > p {
+  color: #687575;
+}
+.discovery-app .discovery-panel {
+  border: 2px solid var(--line);
+  background: #fffdf8;
+  border-radius: 23px;
+}
+.discovery-app .button {
+  border-radius: 15px;
+  font-weight: 800;
+  font-size: 13px;
+  border-width: 2px;
+  border-bottom-width: 5px;
+  min-height: 48px;
+  padding: 12px 18px;
+}
+.discovery-app .button.primary {
+  background: var(--learning-accent);
+  border-color: var(--learning-accent);
+  border-bottom-color: var(--learning-accent-dark);
+  color: white;
+}
+.discovery-app .button.primary:hover {
+  background: #a94812;
+  border-color: #a94812;
+  border-bottom-color: #84330d;
+}
+.discovery-app .button.secondary {
+  border-color: #dce3df;
+  border-bottom-color: #c6d0ca;
+  background: #fffdf8;
+  color: #8b632b;
+}
+.discovery-app .button.secondary:hover {
+  background: #fff3e0;
+}
+.discovery-app .text-button {
+  font-size: 13px;
+}
+.discovery-app .source-link {
+  color: #626f6d;
+  font-size: 11px;
+}
+.discovery-app .quiz-card,
+.discovery-app .guide-card {
+  background: #fffdf8;
+  border: 2px solid var(--line);
+  border-radius: 23px;
+}
+.discovery-app .quiz-page > p:not(.eyebrow) {
+  color: #687575;
+}
+.discovery-app .quiz-options button {
+  border: 2px solid #e0e5e2;
+  border-bottom-width: 5px;
+  background: #fffdf8;
+  min-height: 67px;
+  font-size: 15px;
+  border-radius: 16px;
+}
+.discovery-app .quiz-options button.correct {
+  background: #edf7ef;
+  border-color: #9ac59c;
+  color: #356b39;
+}
+.discovery-app .quiz-options button.selected {
+  background: #fff4df;
+  border-color: #dfbd7a;
+}
+.discovery-app .quiz-complete .button {
+  margin: 7px;
+}
+.discovery-app .segmented {
+  background: #f6f0e4;
+}
+.discovery-app .segmented button[aria-pressed="true"] {
+  background: #fffdf8;
+  color: #a4501a;
+}
+.discovery-app .lab-quiz,
+.discovery-app .experiment-notes {
+  border-color: var(--line);
+}
+.discovery-app .world-card,
+.discovery-app .index-topics button {
+  border: 2px solid var(--line);
+  background: #fffdf8;
+}
+.discovery-app .world-card:hover,
+.discovery-app .index-topics button:hover {
+  border-color: #e6b882;
+  background: #fff6e8;
+}
+.discovery-app footer {
+  margin: 0 34px;
+  max-width: none;
+  padding: 22px 0 26px;
+  border-top: 2px solid var(--line);
+  color: #687575;
+  font-size: 11px;
+}
+.discovery-collection {
+  padding: 15px 0 45px;
+}
+.discovery-collection > p:not(.eyebrow) {
+  color: var(--learning-muted);
+  font-size: 14px;
+  margin-top: 12px;
+  max-width: 640px;
+}
+.collection-summary {
+  display: flex;
+  gap: 26px;
+  flex-wrap: wrap;
+  margin: 28px 0;
+  font-size: 13px;
+  color: #687575;
+}
+.collection-summary strong {
+  font-size: 23px;
+  color: #bc5419;
+  margin-right: 6px;
+}
+.checkpoint-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+.checkpoint-badges > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 18px;
+  border: 2px solid #edc899;
+  border-radius: 15px;
+  background: #fff5e4;
+  color: #946022;
+  font-weight: 800;
+  font-size: 13px;
+}
+.checkpoint-badges small {
+  display: block;
+  font-size: 11px;
+  margin-top: 4px;
+  font-weight: 500;
+}
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.discovery-keepsake {
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  padding: 23px;
+  min-width: 0;
+}
+.keepsake-heading {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-bottom: 17px;
+}
+.keepsake-heading svg {
+  flex-shrink: 0;
+}
+.keepsake-heading .eyebrow {
+  font-size: 10px;
+  margin-bottom: 5px;
+}
+.keepsake-heading h2 {
+  font-size: 25px;
+}
+.discovery-keepsake > p {
+  font-size: 14px;
+  color: #687575;
+}
+.discovery-keepsake .text-button {
+  display: block;
+  padding: 17px 0 10px;
+  font-weight: 800;
+}
+.collection-welcome {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  border: 2px solid var(--line);
+  border-radius: 23px;
+  padding: 32px;
+  max-width: 750px;
+}
+.collection-welcome .explorer-buddy {
+  width: 160px;
+  flex-shrink: 0;
+}
+.collection-welcome h2 {
+  font-size: 26px;
+}
+.collection-welcome p {
+  font-size: 14px;
+  color: var(--learning-muted);
+  margin: 12px 0 22px;
+}
+@media (max-width: 1150px) {
+  .discovery-app {
+    grid-template-columns: 184px minmax(0, 1fr);
+  }
+  .learning-sidebar {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .learning-sidebar .brand,
+  .learning-sidebar .brand-second {
+    font-size: 28px;
+  }
+  .learning-sidebar nav button {
+    gap: 10px;
+    padding-left: 10px;
+    font-size: 12px;
+  }
+  .learning-topbar {
+    padding-left: 26px;
+    padding-right: 26px;
+  }
+  .learning-trail {
+    grid-template-columns: minmax(0, 1fr) 215px;
+    gap: 27px;
+  }
+  .discovery-app main {
+    padding-left: 26px;
+    padding-right: 26px;
+  }
+  .discovery-app .explorer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .discovery-app .guide-page {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .discovery-app .guide-intro h2 {
+    max-width: none;
+  }
+}
+@media (max-width: 950px) {
+  .learning-trail {
+    display: block;
+    max-width: 570px;
+  }
+  .trail-aside {
+    display: none;
+  }
+  .learning-topbar {
+    flex-wrap: wrap;
+  }
+  .learning-total {
+    padding-left: 0;
+  }
+  .learning-worlds button {
+    font-size: 12px;
+    padding: 9px 12px;
+  }
+  .discovery-app .intro {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .discovery-app .world-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .discovery-app .world-card {
+    min-width: 0;
+  }
+  .collection-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .collection-welcome {
+    padding: 24px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (max-width: 700px) {
+  .discovery-app {
+    display: block;
+    padding-bottom: calc(78px + env(safe-area-inset-bottom));
+  }
+  .learning-sidebar {
+    position: static;
+    height: auto;
+    min-height: 0;
+    padding: 22px 20px 0;
+    border: 0;
+  }
+  .learning-sidebar .brand {
+    padding: 0;
+    font-size: 25px;
+    line-height: 1;
+  }
+  .learning-sidebar .brand-second {
+    display: inline;
+    font-size: 25px;
+    margin-left: 5px;
+  }
+  .learning-sidebar nav {
+    position: fixed;
+    z-index: 10;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin: 0;
+    gap: 0;
+    background: #fffdf8;
+    border-top: 2px solid var(--line);
+    padding: 9px 6px calc(9px + env(safe-area-inset-bottom));
+  }
+  .learning-sidebar nav button {
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 11px;
+    padding: 6px 2px;
+    border-radius: 12px;
+    min-height: 57px;
+  }
+  .learning-sidebar nav svg {
+    width: 23px;
+    height: 23px;
+  }
+  .sidebar-note {
+    display: none;
+  }
+  .learning-topbar {
+    padding: 20px;
+    gap: 12px;
+    min-height: 0;
+  }
+  .learning-worlds {
+    gap: 6px;
+    width: 100%;
+    flex-wrap: nowrap;
+  }
+  .learning-worlds button {
+    flex: 1;
+    font-size: 11px;
+    padding: 8px 5px;
+    gap: 5px;
+  }
+  .learning-worlds svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+  }
+  .learning-total {
+    font-size: 12px;
+    padding: 0;
+  }
+  .learning-total svg {
+    width: 20px;
+    height: 20px;
+  }
+  .discovery-app main {
+    padding: 25px 20px 0;
+    min-height: 500px;
+  }
+  .trail-intro {
+    margin: 0 0 22px;
+  }
+  .trail-intro h1 {
+    font-size: 28px;
+  }
+  .trail-intro > p:last-child {
+    font-size: 12px;
+  }
+  .trail-unit {
+    padding: 19px 18px;
+  }
+  .trail-unit h2 {
+    font-size: 22px;
+  }
+  .trail-unit p {
+    font-size: 10px;
+  }
+  .trail-unit > svg {
+    width: 30px;
+    height: 30px;
+  }
+  .trail-stops {
+    gap: 32px;
+  }
+  .stop-0 {
+    margin-right: 58px;
+  }
+  .stop-1 {
+    margin-left: 65px;
+  }
+  .stop-2 {
+    margin-left: 0;
+  }
+  .trail-node {
+    width: 88px;
+    height: 84px;
+  }
+  .stop-name {
+    font-size: 13px;
+  }
+  .trail-footnote {
+    font-size: 11px;
+  }
+  .discovery-app .world-navigation {
+    gap: 12px;
+    padding-bottom: 20px;
+  }
+  .discovery-app .world-navigation .text-button {
+    font-size: 12px;
+  }
+  .discovery-app .world-badge {
+    font-size: 9px;
+    letter-spacing: 0.02em;
+  }
+  .discovery-app .quiz-card,
+  .discovery-app .guide-card {
+    padding: 22px 17px;
+  }
+  .discovery-app .quiz-card h3 {
+    font-size: 24px;
+  }
+  .discovery-app .quiz-options button {
+    font-size: 13px;
+    padding: 13px 10px;
+  }
+  .discovery-app .quiz-complete .button {
+    width: 100%;
+    margin: 7px 0;
+  }
+  .discovery-app .button {
+    font-size: 12px;
+  }
+  .discovery-app footer {
+    margin: 0 20px;
+    padding: 20px 0;
+  }
+  .discovery-collection {
+    padding-top: 0;
+  }
+  .discovery-collection > p:not(.eyebrow) {
+    font-size: 13px;
+  }
+  .collection-summary {
+    gap: 20px;
+  }
+  .discovery-keepsake {
+    padding: 18px;
+  }
+  .keepsake-heading {
+    gap: 10px;
+  }
+  .keepsake-heading .eyebrow {
+    letter-spacing: 0.04em;
+  }
+  .discovery-keepsake > p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 370px) {
+  .learning-sidebar {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .learning-topbar {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .learning-worlds button {
+    font-size: 10px;
+    padding: 8px 4px;
+  }
+  .learning-sidebar nav button {
+    font-size: 10px;
+  }
+  .discovery-app main {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .trail-intro h1 {
+    font-size: 25px;
+  }
+  .trail-unit h2 {
+    font-size: 20px;
+  }
+  .discovery-app .world-navigation {
+    flex-wrap: wrap;
+  }
+  .discovery-app .world-badge {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trail-node {
+    transition: none;
+  }
+}
+
+/* Earth mission */
+.earth-mission {
+  padding: 15px 0 45px;
+  max-width: 980px;
+}
+.earth-mission h1 {
+  margin: 4px 0 18px;
+}
+.mission-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+}
+.mission-steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: #fffdf8;
+  color: var(--learning-muted);
+  font-weight: 800;
+  font-size: 13px;
+}
+.mission-steps li span {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #f6f0e4;
+  font-size: 11px;
+}
+.mission-steps li.current {
+  border-color: #e6b882;
+  background: #fff4df;
+  color: var(--learning-accent-dark);
+}
+.mission-steps li.current span {
+  background: var(--learning-accent);
+  color: #fff;
+}
+.earth-mission .mission-card {
+  background: #fffdf8;
+  border: 2px solid var(--line);
+  border-radius: 23px;
+  padding: 26px;
+  margin-bottom: 22px;
+  min-width: 0;
+}
+.earth-mission .mission-card h2:focus-visible,
+.earth-mission .mission-card h3:focus-visible {
+  outline: 3px solid var(--learning-accent);
+  outline-offset: 4px;
+}
+.earth-mission .mission-card .action-row {
+  margin-top: 20px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.earth-mission .mission-prompt p:not(.small-note) {
+  font-weight: 800;
+  color: var(--learning-accent-dark);
+}
+.earth-mission .mission-question {
+  font-size: 16px;
+  margin: 12px 0 0;
+}
+.earth-mission .mission-award {
+  font-weight: 800;
+  color: #356b39;
+}
+.earth-mission .mission-retry {
+  align-self: center;
+  color: var(--learning-muted);
+  font-size: 13px;
+}
+.completed-badge {
+  border-color: #9ac59c !important;
+  background: #edf7ef !important;
+  color: #356b39 !important;
+}
+@media (max-width: 480px) {
+  .mission-steps {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .earth-mission .mission-card {
+    padding: 18px;
+  }
+  .earth-mission .mission-card .button {
+    width: 100%;
+  }
+}

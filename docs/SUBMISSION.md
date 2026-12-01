@@ -5,7 +5,18 @@ Official rules: https://kiroween.devpost.com/rules
 Target submission: December 2, 2026.
 Hard deadline: December 4, 2026, 4 PM Central / 2 PM Pacific.
 
+Use [RULES-CHECKLIST.md](RULES-CHECKLIST.md) for the verified requirements,
+five judging criteria, and prize targets. Last checked November 29, 2026.
+
 ## Draft description
+
+Problem hypothesis: children ages 7 to 12 can encounter science facts without
+understanding the mechanism behind them. Discovery Island connects a short,
+source-backed explanation to a controllable activity and a check with specific
+feedback. In the Earth mission, a learner rotates Earth, observes their place
+moving into darkness, and distinguishes Earth's spin from a trip around the Sun.
+We have verified that the flow works, but have not tested its learning benefit
+with children. Describe the intended benefit without claiming measured improvement.
 
 Discovery Island reimagines the discontinued Encarta Kids discovery experience
 as an illustrated island with Space, Animals, and Human Body. Children browse a
@@ -13,17 +24,22 @@ topic index, follow connections, investigate activities, and play subject quizze
 A source-grounded AI guide is planned to connect
 their questions to explanations at a chosen reading level and checked activities.
 
-Current status: three worlds, nine topics, six activities, three quizzes, and a prepared library guide
-work locally. The source-grounded live AI guide, meaningful Kiro development, and
-public deployment are still pending. Revise the description to match the final
+Current status: three worlds, nine topics, six activities, three quizzes, a welcome
+page, a local learner profile, animated world entrances, a game-style trail, a
+discovery book, and a prepared library guide work locally. Kiro CLI implemented
+the three entrances and a guided Earth mission with source-backed reading, an
+activity, hints, and a saved completion badge. The
+source-grounded live AI guide and public deployment are still pending. Revise the description to match the final
 app before submitting; do not present the current library guide as live AI.
 
 ## Checklist
 
-- [ ] Working new application built during the official submission period.
-- [ ] Actual Kiro implementation recorded with honest Codex/Kiro attribution.
+- [x] Working local application started November 24, inside the official build window.
+- [x] Actual Kiro implementation recorded locally with honest Codex/Kiro attribution.
+  - Earth mission and world-intro source, specs, and build log are still uncommitted.
 - [x] Public GitHub repository with an identifiable open source license.
-- [x] Root .kiro directory and relevant specs/steering committed and visible.
+- [x] Root .kiro directory and baseline specs/steering committed and visible.
+  - Publish the new Earth mission and world-intro specs with the latest source before submitting.
 - [x] Prototype source, original assets, attribution, and verified local setup.
   - No provider environment variables are required for the prepared guide.
 - [ ] Working app URL that judges can open and test.
@@ -34,10 +50,13 @@ app before submitting; do not present the current library guide as live AI.
 
 ## Demo path
 
-Start on the island map. Open Animals, click Butterfly, ask its supported question,
-open the life cycle, move its stage control, and answer a quiz question. Briefly
-show the other two worlds and a cross-world link such as Frog to Lungs. Explain the Encarta
-connection and the modern addition using what the demo actually demonstrates.
+Start on Welcome, enter a demo nickname/avatar profile, and show the turning
+Earth entrance. Enter the Space trail and open Earth. Show Kiro's Read → Try →
+Check mission, a useful hint, and the saved Earth badge in Collection. Briefly
+show the Animals meadow and Body Team HQ entrances and a connected topic,
+such as Frog to Lungs. Explain the Encarta revival,
+the modern learning journey, and Kiro's actual contribution. Label the prepared
+Library guide accurately. Keep the final public YouTube video under three minutes.
 
 ## Student bonus
 

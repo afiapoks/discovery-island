@@ -2,8 +2,10 @@
 
 ## Original work
 
-All illustrations, SVG paths, interface text, explanations, and quiz wording in
-this prototype were created for Discovery Island with Codex on November 25 and 28, 2026.
+The prototype's illustrations, SVG paths, interface text, explanations, and quiz
+wording are original Discovery Island work. Codex created the initial content and
+UI on November 25, 28, and 29, 2026. Kiro added the Earth mission on November 29
+and the world entrances on December 1, with review by Codex.
 No Encarta code, articles, images, installers, museum media, or NIH/NASA media assets are included.
 System fonts are used. There are no downloaded fonts or stock images to license.
 Facts are summarized in our own words; linked source websites retain their rights.
@@ -71,6 +73,29 @@ means a new generation, not the same animal reverting to an egg. Frog diagrams
 show a typical cycle, with species exceptions stated. The flower trail illustrates
 pollen transfer before later fertilization and seeds. The body tour illustrates
 organ jobs, not exact anatomical positions or a physiological simulation.
+
+## November 29 Earth mission check
+
+Reviewer: Kiro (an AI assistant), not a human factual reviewer. The one mission
+question reuses claims already in `topics.earth` and the checked `day-night` and
+`earth-facts` notes above: Earth's spin carries a place away from the Sun, and a
+trip around the Sun takes about a year. No new facts or sources were added. The
+Sun-switching-off and finished-a-trip options are wrong on purpose and are
+corrected by hints. The same simplified-model limits apply.
+
+## December 1 world entrances
+
+Kiro created the entrance scenes with original SVG/CSS and reused the project's
+original animal and organ drawings. No new external assets or factual sources
+were added. The captions reuse the checked rotation, pollinator, and organ-job
+claims above. Codex reviewed the final captions and scene behavior.
+
+The entrance globe is a simplified side view with sunlight on the left. Moving
+continent shapes and fixed shading illustrate rotation; it is not a geographic
+model. This differs from the interactive day/night lab's top view, where sunlight
+is on the right. Both scenes label their diagrams as simplified. The meadow is an
+illustration, and Body Team HQ is a metaphor for organ jobs, not exact anatomy or
+a physiological simulation.
 
 ## Encarta inspiration
 

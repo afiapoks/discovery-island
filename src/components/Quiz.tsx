@@ -9,9 +9,13 @@ import {
 export default function Quiz({
   world,
   onTry,
+  onComplete,
+  onTrail,
 }: {
   world: WorldId;
   onTry: (id: ActivityId) => void;
+  onComplete: (world: WorldId, score: number) => void;
+  onTrail: () => void;
 }) {
   const quizQuestions = worldQuizzes[world];
   const [index, setIndex] = useState(0);
@@ -61,6 +65,9 @@ export default function Quiz({
             </p>
             <button className="button primary" onClick={restart}>
               Play again →
+            </button>
+            <button className="button secondary" onClick={onTrail}>
+              Back to my trail →
             </button>
           </div>
         ) : (
@@ -115,8 +122,10 @@ export default function Quiz({
                   <button
                     className="button primary"
                     onClick={() => {
-                      if (index === quizQuestions.length - 1) setComplete(true);
-                      else {
+                      if (index === quizQuestions.length - 1) {
+                        setComplete(true);
+                        onComplete(world, score);
+                      } else {
                         setIndex((i) => i + 1);
                         setChoice(null);
                       }

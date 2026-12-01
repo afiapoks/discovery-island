@@ -36,6 +36,24 @@ task per authorized Kiro session.
   - Verified new subjects, source/activity destinations, search, quiz scores,
     keyboard focus, and narrow/desktop layout. Actual checks are in the build log.
 
+- [x] 5b. Integrate the accepted UI and learner entry.
+  - Codex adapted our original lesson-path mockup, not the incomplete Figma export.
+  - Added the orange-and-cream welcome page, local nickname/avatar profile,
+    topic trail, discovery book, and saved visits/finished-world best scores.
+  - Existing encyclopedia, activities, reading levels, source links, and guide
+    remain connected. Build, 25 tests, and recorded browser checks passed.
+
+- [x] 5c. First Kiro task: one guided Earth mission.
+  - Prepare a small requirements/design/tasks spec for the proposed feature.
+  - Reuse Earth facts and the day/night activity, then add a source-grounded
+    Earth knowledge check and a genuine completed-topic discovery.
+  - Keep topic completion separate from visits and world quiz completion.
+  - Preserve approved UI and other worlds. Verify wrong answers, retries,
+    idempotent completion, saved progress, keyboard flow, and narrow layout.
+  - Kiro implemented the code and unit tests on November 29 (see build log and
+    .kiro/specs/earth-mission/). Codex reviewed the code, checked the browser flow,
+    and made the separately recorded production focus fix.
+
 - [ ] 6. Implement live AI behind the existing checked library guide.
   - Codex implemented the prepared fallback, reading levels, source links, input
     bounds, and source/activity allowlist validation. No provider is configured.

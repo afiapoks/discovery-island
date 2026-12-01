@@ -13,11 +13,22 @@ As a child, I want to explore a picture and choose what interests me.
 - The home map opens Space, Animals, and Human Body. Each has three illustrated
   topic hotspots, source-linked explanations, and connected activities.
 - A bundled searchable index opens topics across all three worlds without network
-  calls. Related-topic links cross worlds; the passport tracks visited topics in memory.
+  calls. Related-topic links cross worlds; the discovery book saves visited topic
+  IDs locally, separately from finished-world quiz scores.
 - Each object has a named, focusable hotspot that works with touch and keyboard.
 - Selecting an object opens a short explanation, a source link, and related activity.
 - The scene and its explanation remain usable on a small screen and a slow laptop.
 - Controls use plain labels and visible focus. Reduced motion pauses decoration.
+
+## 1a. Welcome and learner entry
+
+- Open the welcome page before the learning area, including for returning visitors.
+- Introduce the available worlds without exposing the full learning interface.
+- Require a nonblank nickname and allow a choice of avatar and reading preference.
+- The learner profile is local to this browser; no email or password is required.
+- Validate saved profile/progress data and keep working if storage is unavailable.
+- Preserve Afia's orange-and-cream visual direction and game-style topic trail.
+- Make all navigation actions available on narrow screens.
 
 ## 2. Day and night
 
@@ -48,6 +59,8 @@ As a child, I want to use what I learned and understand an incorrect answer.
 - Every answer receives a friendly explanation rather than just a score.
 - Relevant activity links let a child investigate an answer and try again.
 - The game is accessible by keyboard and can be restarted without an account.
+- Record a completed world checkpoint and its best score only after its final
+  feedback step. Count completion separately from correctness and topic visits.
 
 ## 5. Source-grounded guide
 

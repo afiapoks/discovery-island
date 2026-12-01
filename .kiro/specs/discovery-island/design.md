@@ -5,11 +5,14 @@ implementation before its next authorized task.
 
 ## Experience
 
-Open into an illustrated island map with Space, Animals, and Human Body.
+Open into an orange-and-cream welcome page. A local nickname/avatar profile
+precedes the learning area. This is one browser profile, not online authentication.
+The default learning area is a game-style topic trail with Space, Animals, and
+Human Body. The illustrated island map remains available through Explore.
 A local index searches all nine topics, and related-topic links lead between
 worlds. This reflects Afia's November 28 expansion of the original Space-only scope.
 A compact discovery panel shows a child's selected topic without covering the
-whole world. An Explore / Try / Ask / Play structure makes the next action clear.
+whole world. Learn / Explore / Activities / Ask / Collection makes navigation clear.
 Use short explanations, strong contrast, and optional decorative motion.
 
 Day/night and Moon phases open focused activity panels with a slider, a diagram,
@@ -21,6 +24,10 @@ The guide and game link into these same activities instead of duplicating them.
 - src/App.tsx: the app shell, explorer, guide UI, and navigation state.
 - src/components/: original illustrations, the experiments, and the quiz.
 - src/components/IslandHome.tsx: home map and local encyclopedia search.
+- src/components/WelcomePage.tsx: opening page and local learner profile.
+- src/components/LearningTrail.tsx and DiscoveryCollection.tsx: topic path and book.
+- src/learning/: validated browser-local profile and progress data.
+- src/learning-ui.css and welcome-ui.css: approved orange-and-cream UI.
 - src/components/NatureLab.tsx and BodyLab.tsx: new subject activities.
 - src/content/lifeCycles.ts: ordered stages and limits for both animal cycles.
 - src/science/: pure geometry and illumination calculations, with documented units.
@@ -37,6 +44,9 @@ the choice before adding layers. Do not add an abstraction for only one caller.
 Keep selection, activity position, reading level, and game progress as separate
 state. The catalog records each activity's world so guide/quiz links switch to
 the correct subject. A shared Quiz receives that world's question set.
+Local progress stores visited topic IDs and finished-quiz best scores separately.
+Shared activity IDs cannot stand in for topic completion. The welcome/profile
+gate changes UI entry, not access to a protected backend.
 Derive visual illumination from one calculation rather than keeping
 contradictory copies in component state. Document viewpoint, angle conventions,
 and the starting geometry for both experiments before coding the formulas.

@@ -1,38 +1,81 @@
-# Next Kiro session
+# First Kiro session with the current prototype
 
-This prompt is prepared for a future authorized Kiro session. It has not been run.
-Afia authorized Codex to implement the first local prototype while awaiting the
-grant. Do not recreate the scaffold or call Codex's changes your own work.
-Afia broadened the app on November 28. Start from the current three-world
-encyclopedia, shared catalog, and ten guide passages, not the former Space-only
-scaffold. The additional worlds and activities were also implemented by Codex.
+This kickoff was run in Kiro CLI on November 29. Kiro implemented the Earth
+mission; Codex reviewed it and checked the browser. See docs/BUILD-LOG.md for
+attribution and results. Keep the original prompt below as a record, rather
+than running the completed task again.
 
-## Before spending credits
+Afia accepted the current UI on November 29: an Encarta-inspired orange/cream
+welcome, a local nickname/avatar profile, and a game-style trail into Space,
+Animals, and Human Body. Codex implemented the existing app and this UI using our
+original mockup. The complete Figma-generated source was not retrieved or imported.
+Kiro should build on the current code and document its own contribution honestly.
 
-Confirm Afia's requested next task and the actual available Kiro balance.
-Read README.md, docs/CODE-GUIDE.md, docs/AI-GUIDE.md, docs/BUILD-LOG.md, .kiro/steering/*.md, and
-.kiro/specs/discovery-island/*.md. Inspect the existing app before changing it.
-Choose the inference provider, hosting approach, and spending limit with Afia
-before any paid model calls. Development credits do not pay for deployed AI use.
+## How we will work
 
-## Candidate next task
+1. Open the current working project folder in Kiro and inspect the local app.
+2. Check the available development credits before starting.
+3. Give Kiro one feature. Have it write a small spec: requirements (what the
+   learner should be able to do), design (how the code will work), and tasks
+   (small steps to implement it). Review that spec with Afia before implementation.
+4. Implement one reviewed task at a time, then run the app and the relevant checks.
+5. Explain the important code choices in beginner language. Record actual files,
+   results, and visible credit use in docs/BUILD-LOG.md before the next task.
 
-Make a meaningful Kiro contribution to the source-grounded guide. The existing
-library guide is a deterministic prepared fallback, not live AI. Do not relabel
-it as AI or claim the final hackathon requirement is met by having .kiro files.
+The pre-mission prototype passed 25 tests and a type-checked production build.
+After the mission and final review, 33 tests pass. The science helpers, guide
+validator, source catalog, and activities exist.
+Do not recreate the scaffold or replace the approved UI as part of the first task.
 
-After Afia chooses a provider and budget, implement task 6: a server-side endpoint
-with bounded input/context, a timeout, structured response validation, verified
-source IDs and allowlisted activity IDs, an explicit fallback, and no persistent
-child question history. Keep credentials out of the client and repository.
-Reuse the existing response validator and planned request/response contract in
-docs/AI-GUIDE.md. These were prepared by Codex; no endpoint or client transport
-has been implemented and no live model requests have been made.
+## Original Earth mission prompt
 
-Use one agent on the authorized task only. No unattended loops or subagents.
-Run meaningful checks, explain the main code choices, and record actual Kiro work
-and credit use in docs/BUILD-LOG.md. Stop and report after the task.
+I am Afia, a beginner building Discovery Island for Kiroween's Resurrection
+category. Start from this existing repository. Explain important code choices
+plainly and tell me why they are useful. Avoid em dashes.
 
-If provider/budget decisions remain open, the next authorized Kiro task can be a
-concrete improvement to the experiments, accessibility, or guide matching instead.
-A review alone must not be exaggerated as application implementation.
+Read README.md, docs/CODE-GUIDE.md, docs/CONTENT.md, docs/BUILD-LOG.md,
+.kiro/steering/*.md, and .kiro/specs/discovery-island/*.md. Inspect App.tsx,
+LearningTrail.tsx, DiscoveryCollection.tsx, Experiments.tsx, and the progress
+storage code. Preserve the orange-and-cream welcome, learner profile, game-style
+navigation, three worlds, original illustrations, and existing source links.
+
+Propose a small spec in .kiro/specs/earth-mission/ for ONE guided Earth mission:
+- Start from Earth on the learning trail.
+- Read the existing checked Earth explanation at the selected reading level.
+- Try the existing day/night activity with a simple observation prompt.
+- Answer a short Earth knowledge check grounded in the existing NASA-backed text.
+- A correct check records a completed Earth discovery and shows it in Collection.
+- Incorrect answers give a useful hint and allow retry. Revisiting or replaying
+  must not award the same discovery twice.
+- Keep completed-topic IDs separate from visited topics and finished-world quizzes.
+
+Show me the requirements, design, and small task list before implementation.
+After we review them, implement the approved Earth mission only. Reuse the
+existing activity instead of creating another simulation. Keep the other worlds
+working, including guide-to-activity links, reading levels, and keyboard focus.
+No new dependencies unless they are necessary and explained. No online accounts,
+external model calls, paid services, deployment, or unrelated redesign for this task.
+
+Check incorrect answers, retry, completion once, saved-progress restoration,
+invalid saved data, and the topic-to-activity-to-check flow. Run the existing tests,
+meaningful new tests, type check/build, and inspect narrow layouts. Report any
+unrun check honestly. Use one agent, one task at a time, with no unattended loops.
+Record this session's actual Kiro work and credit use when visible in the build log.
+Stop after the approved task and explain the result to me.
+
+## After the first feature
+
+Before planning the next feature, read [docs/RULES-CHECKLIST.md](docs/RULES-CHECKLIST.md)
+for the verified entry requirements and five equally weighted judging criteria.
+
+Review the working Earth mission and Kiro credit use with Afia. If the flow is
+useful, extend the same pattern to the other existing topics in small batches.
+Then prioritize the source-grounded AI guide, final testing, public app URL,
+under-three-minute demo, and the truthful Kiro usage write-up.
+
+The current Library guide is prepared content, not live AI. Before implementing
+paid model calls, choose a model provider, host, and spending limit with Afia.
+Use docs/AI-GUIDE.md and its prepared validator/contract as the starting point.
+Keep credentials on the server, bound requests, show verified source/activity
+links, handle timeouts, retain a clearly labeled fallback, and store no questions.
+The 4,000 Kiro credits fund development assistance, not deployed AI inference.

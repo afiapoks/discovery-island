@@ -2,7 +2,9 @@
 
 ## Start with the screen
 
-`src/App.tsx` chooses the world and screen: Island home, Explore, Activities, Ask, or Play.
+`src/App.tsx` first chooses Welcome, Learner profile, or the learning area.
+Inside the learning area, it chooses Learn, Island map, topic exploration,
+Activities, Ask, a world quiz, or Collection.
 React's `useState` remembers small pieces of information, such as the selected
 planet and reading level. When you click a button, we update that value and React
 redraws the relevant part of the screen. We do not rebuild the entire app by hand.
@@ -38,8 +40,50 @@ trail tracks three discrete steps: a visit, pollen carried, and pollen delivered
 
 `BodyLab.tsx` changes the selected team member and reuses that topic's original
 explanation. This is an interactive body tour, not a simulated real human body.
-The discovery passport counts topics visited in this page; it is not a child
-account or a stored personal profile.
+The discovery book counts visited topic IDs separately from finished-world
+quiz scores. Visiting a topic does not claim that the learner mastered it.
+
+## How the new opening and lesson path work
+
+`WelcomePage.tsx` introduces the three worlds, then asks for a nickname, avatar,
+and reading preference. Afia chose a local learner profile for the demo. It is
+not a password-protected account. `src/learning/profile.ts` checks stored data
+before restoring it, so an old or invalid profile cannot break the opening page.
+
+`LearningTrail.tsx` draws topic buttons from the same catalog as the encyclopedia.
+Clicking Earth opens the actual Earth explanation and its existing activity.
+The trail is a new route into the content, not a separate collection of mock pages.
+`DiscoveryCollection.tsx` keeps those visited topics and their checked source links.
+
+When the learner finishes the last quiz feedback, `Quiz.tsx` reports its world
+and score to App. App keeps the best score for that world, so playing again cannot
+inflate the number of finished checkpoints. Topic IDs stay separate from activity
+IDs because Moon and Sun share one activity and the body topics share another.
+
+`src/learning/progress.ts` validates stored topic IDs and quiz scores. Only the
+nickname/avatar/reading setting, topic visits, mission completions, and scores go into browser storage.
+If storage is blocked, the learning area still works for the current visit.
+The orange-and-cream shell is in `learning-ui.css`; the opening is in
+`welcome-ui.css`. Both reuse ordinary CSS and bundled SVG, without new dependencies.
+
+## The Earth mission and completed discoveries
+
+The Earth mission is a three-step path (Read, Try, Check) in `EarthMission.tsx`.
+It does not copy facts. It shows `topics.earth` and reuses the day/night
+`Experiments` component. A new optional prop, `missionMode`, hides the Moon switch
+and changes the last button, so there is still only one simulation to keep correct.
+
+Progress now has three separate fields: `visited` (you opened it), `completed` (you
+answered the mission check correctly), and `checkpoints` (world quiz scores). A visit
+is not mastery, so they must not be mixed. `completeTopic` in `progress.ts` adds a
+topic only if it has a mission and is not already there. When nothing changes it
+returns the same object, which is why replaying cannot award it twice.
+
+One small detail: after a correct answer, `completed` becomes true straight away. If
+the screen read that live value, the success message would instantly say "Already in
+your Collection". So `EarthMission` saves the starting value once with
+`useState(completed)` and uses that saved copy for the message. Hints and question
+wording are in `src/content/earthMission.ts`, not in the React code.
 
 ## Keep the science separate from the picture
 
@@ -99,7 +143,8 @@ the model's claim is true. The endpoint, timeout, provider, and factual review
 still need work. See AI-GUIDE.md for the planned connection.
 
 Questions stay in the current page's memory and disappear when it reloads.
-There are no accounts, stored question histories, API keys, or inference charges.
+The local learner profile does not store questions. There is no online account,
+stored question history, API key, or inference charge.
 
 ## Why use SVG and ordinary controls?
 
@@ -108,10 +153,27 @@ when the layout changes size. Plain buttons and sliders also give us keyboard
 access without building custom controls for every interaction. The illustrations
 are in `src/components/Illustrations.tsx`; their styling is in `src/styles.css`.
 
-## Where Kiro fits next
+## World intros
 
-Codex wrote this first prototype after Afia authorized coding while the grant was
-pending. No Kiro session or credits were used. Kiro still needs to make a meaningful,
-documented application contribution before the hackathon submission. The next
-prepared prompt in KIRO-START.md starts from the existing work and tells Kiro to
-record what it actually changes.
+`WorldIntro.tsx` draws one illustrated entrance for each world with SVG and CSS
+(`src/world-intro.css`). `App.tsx` shows it from `openWorld`, and once after the
+first profile entry. Other paths (search, Collection, guide links, quiz) do not
+call `openWorld`, so they keep their own destinations. The scenes only use CSS
+transform and opacity, a Pause/Play button, and a media-query listener for
+reduced motion. The page order is heading and caption, the scene, then the
+question and buttons, so phones see the picture first. Nothing here changes progress.
+
+## How Kiro contributed
+
+Codex wrote the first prototype and accepted UI while the grant was pending.
+Kiro CLI then wrote the Earth mission spec, implemented the Read, Try, Check flow,
+added honest completion progress, and fixed issues found in Codex review.
+Codex checked the app in the browser and excluded the mission from App's generic
+focus effect, so the mission's own heading focus also works in production.
+Kiro also wrote the world-intro spec and implemented the three animated entrances.
+Codex reviewed the code and tested the profile flow, scene controls, routes, and
+layouts. Kiro corrected the narrow-screen order and paused globe visibility
+after that review. The entrances use lightweight SVG/CSS so they need no 3D
+engine or downloaded scene assets.
+KIRO-START.md preserves the original prompt. BUILD-LOG.md separates each tool's
+actual work and checks.
