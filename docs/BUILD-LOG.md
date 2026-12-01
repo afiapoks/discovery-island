@@ -390,3 +390,93 @@ interrupted checks explicit. Add a brief explanation of the important code choic
   from 11.46/4000 to 17.82/4000, with free-plan usage 0/50 on December 1. These
   are the CLI's estimates, not a reconciled billing statement. The session ended
   normally after implementation and review.
+
+## December 1, 2026: Connected missions (Kiro session)
+
+- Tool: Kiro CLI, one agent, sequential work. Session
+  `sess_543a80a4-449d-44c5-a4eb-3fa62affb501`. Credits: not visible in this
+  session, so none are recorded. Branch `feature/connected-discovery-missions`
+  from 951871e. No commit, push, deploy, or sound was done in this turn.
+- Task: implement the reviewed brief: a mission per world, a prepared
+  scene-aware guide, supported intro questions, and a Frog, Lungs, Heart trail.
+- Spec: `.kiro/specs/connected-missions/` (requirements, design, tasks).
+- Files added: `src/learning/missions.ts`, `src/content/missions.ts`,
+  `src/content/connections.ts`, `src/components/Mission.tsx`,
+  `tests/missions.test.ts`, `tests/contextGuide.test.ts`.
+- Files changed: `App.tsx`, `Experiments.tsx`, `NatureLab.tsx`, `BodyLab.tsx`,
+  `WorldIntro.tsx`, `LearningTrail.tsx`, `DiscoveryCollection.tsx`,
+  `libraryGuide.ts`, `library.ts`, `progress.ts`, two CSS files, and docs.
+  `EarthMission.tsx` was replaced by the shared `Mission.tsx` (the Earth hints,
+  question, and explanation still come from `earthMission.ts`).
+- Checks run (before review fixes): `npm test` passed, 8 files and 57 tests (baseline was 33 in six
+  files). `npm run build` (type check, then production bundle) passed. A
+  temporary server-render smoke test confirmed the new screens render without
+  throwing, then was deleted. It is not a browser check.
+- Not run: any browser check. No browser tool was used, so drag and slider input,
+  focus movement, announcements, the retry flow in a real page, phone-width
+  layout, reduced motion, and production behavior are untested by Kiro and need
+  Codex or Afia review.
+- Design notes: wrong answers stay in Check with a hint; a correct answer moves to
+  a Discovery step. "Try again" remounts the activity and keeps the guess.
+  Intro questions use exact patterns, not keywords, so sleep and medical
+  questions stay unsupported. Lungs then Brain then Heart does not count.
+- Limits: no measured learning benefit, no full accessibility audit, no live AI,
+  no deployment.
+- Review corrections (Codex review, same day, local Kiro CLI session): Earth's
+  Check and award now need the scene to be at Night right now, so leaving Night
+  (Day, Sunrise, Sunset) relocks both until Night again, while past progress is
+  kept. Earth feedback describes the current state and says to turn back to
+  Night. The Lungs and Heart wording now says "In your body, the lungs move
+  oxygen into blood, and the heart pumps that blood to body parts." The retry
+  note says the guess is "kept for this attempt". Spec privacy wording and the
+  new docs' dates were corrected. The stale Night-then-Day test was replaced.
+- Checks after the corrections: `npm test` passed, 8 files and 59 tests.
+  `npm run build` passed. The temporary server-render test was not repeated.
+- Browser results: Codex reported that the three intro questions and the Earth
+  and Bee flows were checked. Final browser results are to be recorded
+  separately after QA finishes. Kiro ran no browser checks.
+
+## December 1, 2026: Connected missions final review (Codex)
+
+- Codex coordinated two independent source reviews and manually reviewed Kiro's
+  scoped reads and edits. Kiro implemented the missions, activity callbacks,
+  prepared guide, connections, specs, tests, and initial documentation. Kiro
+  applied the review corrections in the same local CLI session. No feature code
+  was produced in the attempted cloud session.
+- Codex fixed focus when a same-world topic link removes its clicked button,
+  then verified Lungs to Heart places focus on the new main content. Codex also
+  corrected a remaining content comment and stale code-guide descriptions.
+- Browser checks passed for welcome, the existing local profile, all three
+  intro questions, mission entries from intro/topic/trail, ungraded predictions,
+  real action gates, wrong-answer hints, retry resets, and completion. A repeated
+  wrong Earth answer focused its feedback heading. Earth replay kept its award.
+- Earth was tested with an actual drag, keyboard slider input, and presets.
+  Night unlocked the check; Noon, Sunrise, and Sunset relocked it and updated
+  feedback. Reset and a fresh retry could not complete the activity.
+- Bee pickup and delivery unlocked the check in order. Reset cleared both
+  action steps and the contextual explanation. Lungs then Brain then Heart
+  stayed locked; Lungs then Heart unlocked it. Body reset/retry returned to
+  Brain and cleared action proof. Wrong initial guesses still allowed completion.
+- The prepared guide described actual Bee and body events with source links.
+  Leaving the activity and returning to Ask produced the Try-first response.
+  The ordinary Lungs answer opened the body tour at Lungs. Frog to Lungs to
+  Heart showed the connection reasons and sources; the Lungs to Frog link stayed.
+- The existing Earth completion and Space quiz best score of 2/3 survived.
+  New Bee and Lungs completions appeared separately from visits and survived
+  a page reload. No profile or progress was cleared.
+- All three mission activity layouts fit at 320 pixels without horizontal
+  overflow. Desktop Bee layout fit at 1200 pixels. Prediction buttons measured
+  67 pixels high on the phone. Space's Pause control paused all 16 animated
+  elements inspected. Temporary viewport overrides were reset.
+- The built application on port 4180 passed profile entry and an Earth mission
+  through its completed discovery, with no production console errors. Temporary
+  development hot-reload diagnostics occurred while files and effect dependencies
+  changed; the finished development page was reloaded and checked again.
+- Final `npm test`: 59 passed in 8 files. `npm run build`: type check and bundle
+  passed. Screenshots were saved outside Git; the tested development preview was
+  left open. The temporary production browser tab was closed.
+- Observed Kiro CLI estimates: implementation turn 15.72 credits, review turn
+  1.90 credits, displayed session total 17.76. These are CLI estimates.
+- Limits: no operating-system reduced-motion toggle, full accessibility audit,
+  child learning-benefit study, or slow-laptop benchmark was performed. The guide
+  remains prepared text. Public deployment and the submission video are pending.

@@ -83,6 +83,18 @@ trip around the Sun takes about a year. No new facts or sources were added. The
 Sun-switching-off and finished-a-trip options are wrong on purpose and are
 corrected by hints. The same simplified-model limits apply.
 
+## December 1 missions and connections
+
+Reviewer: Kiro (an AI assistant), not a human factual reviewer. The Bee and Lungs
+mission texts, the `body-team` guide passage, the scene explanations, and the two
+curiosity-trail reasons are original summaries of claims already in `topics` and
+the checked `pollinators`, `frogs`, `lungs`, `heart`, and `brain` notes. No new
+sources were added. Safeguards kept in the text: pollination comes before
+fertilization and possible seeds, frogs can also use moist skin and species
+differ, and the body tour is a guided look at jobs, not a model of breathing or
+circulation. Earth keeps its simplified-model and not-to-scale notes. Predictions
+are not stored.
+
 ## December 1 world entrances
 
 Kiro created the entrance scenes with original SVG/CSS and reused the project's

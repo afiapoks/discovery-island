@@ -8,6 +8,7 @@ import {
   position,
 } from "../science/geometry";
 import { sources, type ActivityId } from "../content/library";
+import type { Observation } from "../learning/missions";
 import { SunArt } from "./Illustrations";
 
 function dragAngle(
@@ -30,12 +31,16 @@ export default function Experiments({
   activity,
   onChange,
   onPlay,
+  onObserve,
   missionMode = false,
 }: {
   activity: ActivityId;
   onChange: (id: ActivityId) => void;
-  onPlay: () => void;
-  /** Earth mission: keep to day and night and continue to the mission check. */
+  /** The quiz button. Not shown in a mission, which has its own Continue. */
+  onPlay?: () => void;
+  /** Called from real input handlers only, never on mount. */
+  onObserve?: (observation: Observation) => void;
+  /** Mission: keep to day and night, and leave Continue to the mission. */
   missionMode?: boolean;
 }) {
   const [earthAngle, setEarthAngle] = useState(0);
@@ -47,9 +52,15 @@ export default function Experiments({
   const marker = position(angle, earthMode ? 63 : 115, 180, 160);
   const state = earthMode ? daylight(angle) : moonPhase(angle);
   const source = earthMode ? sources["day-night"] : sources["moon-phases"];
+  // Every learner-made change goes through here. Reset does not, so Reset can
+  // never count as having turned Earth.
+  const turn = (value: number) => {
+    setAngle(value);
+    if (earthMode) onObserve?.({ kind: "earth", state: daylight(value) });
+  };
   const update = (event: PointerEvent<SVGSVGElement>) => {
     const result = dragAngle(event, 180, 160);
-    if (result !== undefined) setAngle(result);
+    if (result !== undefined) turn(result);
   };
   return (
     <section className="activity-page" aria-labelledby="activity-title">
@@ -194,14 +205,14 @@ export default function Experiments({
             step="1"
             value={angle}
             aria-valuetext={`${angle} degrees, ${state}`}
-            onChange={(e) => setAngle(Number(e.target.value))}
+            onChange={(e) => turn(Number(e.target.value))}
           />
           <div className="position-buttons">
             {(earthMode
               ? ["Noon", "Sunset", "Midnight", "Sunrise"]
               : ["New", "First quarter", "Full", "Last quarter"]
             ).map((name, i) => (
-              <button key={name} onClick={() => setAngle(i * 90)}>
+              <button key={name} onClick={() => turn(i * 90)}>
                 {name}
               </button>
             ))}
@@ -259,13 +270,18 @@ export default function Experiments({
           <div className="action-row">
             <button
               className="button secondary"
-              onClick={() => setAngle(earthMode ? 0 : 90)}
+              onClick={() => {
+                setAngle(earthMode ? 0 : 90);
+                onObserve?.({ kind: "reset" });
+              }}
             >
               Reset experiment
             </button>
-            <button className="button primary" onClick={onPlay}>
-              {missionMode ? "Continue to the check" : "Try the quiz"} →
-            </button>
+            {!missionMode && onPlay && (
+              <button className="button primary" onClick={onPlay}>
+                Try the quiz →
+              </button>
+            )}
           </div>
         </div>
       </div>

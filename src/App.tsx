@@ -11,7 +11,19 @@ import {
   type TopicId,
   type WorldId,
 } from "./content/library";
-import { answerFromLibrary, maxQuestionLength } from "./guide/libraryGuide";
+import {
+  answerWithContext,
+  explainTriedQuestion,
+  maxQuestionLength,
+} from "./guide/libraryGuide";
+import {
+  isMissionTopic,
+  observationWorld,
+  type MissionTopic,
+  type Observation,
+} from "./learning/missions";
+import { missions, worldMission } from "./content/missions";
+import { connections } from "./content/connections";
 import SpaceScene from "./components/SpaceScene";
 import WorldScene from "./components/WorldScene";
 import WorldIntro from "./components/WorldIntro";
@@ -20,7 +32,7 @@ import NatureLab from "./components/NatureLab";
 import BodyLab from "./components/BodyLab";
 import Experiments from "./components/Experiments";
 import Quiz from "./components/Quiz";
-import EarthMission from "./components/EarthMission";
+import Mission from "./components/Mission";
 import LearningTrail from "./components/LearningTrail";
 import DiscoveryCollection from "./components/DiscoveryCollection";
 import DiscoveryIcon, { type IconName } from "./components/DiscoveryIcon";
@@ -66,6 +78,10 @@ export default function App() {
   const [world, setWorld] = useState<WorldId>("space");
   const [topicId, setTopicId] = useState<TopicId>("earth");
   const [activity, setActivity] = useState<ActivityId>("day-night");
+  const [missionTopic, setMissionTopic] = useState<MissionTopic>("earth");
+  // The latest real thing the learner did in an activity. It lives only in this
+  // page's memory, is never saved, and is cleared when the scene goes away.
+  const [observation, setObservation] = useState<Observation | null>(null);
   const [level, setLevel] = useState<ReadingLevel>(profile?.level ?? "short");
   const [progress, setProgress] = useState(readProgress);
   const visited = progress.visited;
@@ -77,17 +93,28 @@ export default function App() {
   const enteredApp = useRef(false);
   const topic = topics[topicId];
   const topicIds = worlds[world].topicIds;
-  const answer = asked === null ? null : answerFromLibrary(asked, level);
+  // An observation from another world can never describe this one.
+  const sceneContext =
+    observation && observationWorld(observation) === world
+      ? observation
+      : undefined;
+  const answer =
+    asked === null ? null : answerWithContext(asked, level, sceneContext);
   const guideWorld =
     passages.find((passage) => passage.id === answer?.passageId)?.world ??
     world;
   useEffect(() => {
     window.scrollTo(0, 0);
-    // The mission manages its own step-heading focus, including in production.
-    // The mission and the world intro manage their own heading focus.
+    // Topic links can remove the clicked button, so focus the new content too.
+    // Missions, the guide, and world intros manage their own heading focus.
     if (view !== "ask" && view !== "mission" && view !== "intro")
       mainContent.current?.focus({ preventScroll: true });
-  }, [view, world, entry]);
+  }, [view, world, entry, topicId]);
+  useEffect(() => {
+    // Leaving the activity ends what the guide may say about it. The Ask page
+    // keeps it, so a learner can ask about what they just tried.
+    if (view !== "ask") setObservation(null);
+  }, [view]);
   useEffect(() => {
     // A selected suggestion disappears from the list. Keep keyboard focus on
     // its result rather than letting it fall back to the page body.
@@ -100,7 +127,10 @@ export default function App() {
       // Browsers that block storage can still use progress for this visit.
     }
   }, [progress]);
+  const observe = (next: Observation) =>
+    setObservation(next.kind === "reset" ? null : next);
   const tryActivity = (id: ActivityId, preferredTopic?: TopicId) => {
+    setObservation(null);
     const destination = activities[id].world;
     setWorld(destination);
     const activityTopic =
@@ -128,14 +158,16 @@ export default function App() {
     pickTopic(id);
     setView("explore");
   };
-  const startEarthMission = () => {
-    pickTopic("earth");
+  const startMission = (id: MissionTopic) => {
+    pickTopic(id);
+    setObservation(null);
+    setMissionTopic(id);
     setView("mission");
   };
-  // completeTopic returns the same object if Earth is already complete, so a
-  // replay cannot award the discovery twice.
-  const completeEarth = () =>
-    setProgress((current) => completeTopic(current, "earth"));
+  // completeTopic returns the same object if the topic is already complete, so
+  // a replay cannot award a discovery twice.
+  const completeMission = (id: MissionTopic) =>
+    setProgress((current) => completeTopic(current, id));
   const openWorld = (id: WorldId) => {
     setWorld(id);
     const first = worlds[id].topicIds[0];
@@ -278,6 +310,7 @@ export default function App() {
               progress={progress}
               onTopic={openTopic}
               onQuiz={() => setView("play")}
+              onMission={() => startMission(worldMission[world])}
             />
           )}
           {view === "intro" && (
@@ -285,6 +318,8 @@ export default function App() {
               key={world}
               world={world}
               onEnter={() => setView("learn")}
+              onAsk={ask}
+              onMission={() => startMission(worldMission[world])}
             />
           )}
           {view === "collection" && (
@@ -313,7 +348,7 @@ export default function App() {
                 {view === "play"
                   ? "Checkpoint"
                   : view === "mission"
-                    ? "Earth mission"
+                    ? `${missions[missionTopic].title} mission`
                     : view === "ask"
                       ? "Library guide"
                       : topics[topicId].name}
@@ -396,12 +431,13 @@ export default function App() {
                         : "Discover the Moon’s phases"}{" "}
                     →
                   </button>
-                  {topicId === "earth" && (
+                  {isMissionTopic(topicId) && (
                     <button
                       className="button secondary full"
-                      onClick={startEarthMission}
+                      onClick={() => startMission(topicId)}
                     >
-                      Start the Earth mission →
+                      Start the mission: {missions[topicId].title} →
+                      {isCompleted(progress, topicId) && " (finished)"}
                     </button>
                   )}
                   <button
@@ -430,14 +466,51 @@ export default function App() {
                   )}
                   <div className="topic-detour">
                     <p className="eyebrow">Follow your curiosity</p>
-                    <button
-                      className="text-button"
-                      onClick={() => openTopic(topic.related)}
-                    >
-                      Discover {topics[topic.related].name}{" "}
-                      <span>· {worlds[topics[topic.related].world].name}</span>{" "}
-                      ↗
-                    </button>
+                    {!connections.some(
+                      (link) =>
+                        link.from === topicId && link.to === topic.related,
+                    ) && (
+                      <button
+                        className="text-button"
+                        onClick={() => openTopic(topic.related)}
+                      >
+                        Discover {topics[topic.related].name}{" "}
+                        <span>
+                          · {worlds[topics[topic.related].world].name}
+                        </span>{" "}
+                        ↗
+                      </button>
+                    )}
+                    {connections
+                      .filter((link) => link.from === topicId)
+                      .map((link) => (
+                        <div className="connection-card" key={link.to}>
+                          <p>{link.reason}</p>
+                          <button
+                            className="text-button"
+                            onClick={() => openTopic(link.to)}
+                          >
+                            Discover {topics[link.to].name}{" "}
+                            <span>
+                              · {worlds[topics[link.to].world].name}
+                            </span>{" "}
+                            ↗
+                          </button>
+                          <span className="connection-sources">
+                            {link.sources.map((id) => (
+                              <a
+                                key={id}
+                                className="source-link"
+                                href={sources[id].url}
+                                target="_blank"
+                                rel="noreferrer"
+                              >
+                                {sources[id].title} ↗
+                              </a>
+                            ))}
+                          </span>
+                        </div>
+                      ))}
                   </div>
                 </aside>
               </div>
@@ -474,6 +547,7 @@ export default function App() {
               activity={activity}
               onChange={tryActivity}
               onPlay={() => setView("play")}
+              onObserve={observe}
             />
           )}
           {view === "try" && world === "animals" && (
@@ -481,6 +555,7 @@ export default function App() {
               activity={activity}
               onChange={tryActivity}
               onPlay={() => setView("play")}
+              onObserve={observe}
             />
           )}
           {view === "try" && world === "body" && (
@@ -489,16 +564,33 @@ export default function App() {
               start={topicId}
               level={level}
               onPlay={() => setView("play")}
+              onObserve={observe}
             />
           )}
+          {view === "try" && sceneContext && (
+            <div className="try-explain">
+              <button
+                className="button secondary"
+                onClick={() => ask(explainTriedQuestion)}
+              >
+                Explain what I tried
+              </button>
+              <span className="small-note">
+                A prepared answer from our library, not live AI.
+              </span>
+            </div>
+          )}
           {view === "mission" && (
-            <EarthMission
+            <Mission
+              key={missionTopic}
+              topic={missionTopic}
               level={level}
               onLevel={setLevel}
-              completed={isCompleted(progress, "earth")}
-              onComplete={completeEarth}
+              completed={isCompleted(progress, missionTopic)}
+              onComplete={completeMission}
               onCollection={() => setView("collection")}
               onTrail={() => setView("learn")}
+              onObserve={observe}
             />
           )}
           {view === "play" && (
@@ -544,6 +636,19 @@ export default function App() {
                     </button>
                   </div>
                 </form>
+                {sceneContext && (
+                  <div className="try-explain">
+                    <button
+                      className="button secondary"
+                      onClick={() => ask(explainTriedQuestion)}
+                    >
+                      Explain what I tried
+                    </button>
+                    <span className="small-note">
+                      Or ask: Why did that happen?
+                    </span>
+                  </div>
+                )}
                 <div className="reading-control">
                   <span>Reading level</span>
                   <div className="segmented">
@@ -564,9 +669,13 @@ export default function App() {
                 {answer && (
                   <div className="guide-answer" role="status">
                     <p className="eyebrow">
-                      {answer.supported
-                        ? "Related library explanation"
-                        : "Outside our checked library"}
+                      {answer.scene
+                        ? "About what you tried"
+                        : answer.needsAction
+                          ? "Try something first"
+                          : answer.supported
+                            ? "Related library explanation"
+                            : "Outside our checked library"}
                     </p>
                     <h3 ref={answerHeading} tabIndex={-1}>
                       {answer.title}
@@ -589,13 +698,13 @@ export default function App() {
                       <button
                         className="button secondary"
                         onClick={() => {
-                          const relatedTopic = (
-                            Object.keys(topics) as TopicId[]
-                          ).find(
-                            (id) =>
-                              answer.sourceIds.includes(topics[id].source) &&
-                              topics[id].activity === answer.activityId,
-                          );
+                          const relatedTopic =
+                            answer.topicId ??
+                            (Object.keys(topics) as TopicId[]).find(
+                              (id) =>
+                                answer.sourceIds.includes(topics[id].source) &&
+                                topics[id].activity === answer.activityId,
+                            );
                           tryActivity(answer.activityId!, relatedTopic);
                         }}
                       >

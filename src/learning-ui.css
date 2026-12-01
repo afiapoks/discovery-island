@@ -1115,3 +1115,106 @@
     width: 100%;
   }
 }
+
+/* Lungs mission path */
+.body-path {
+  list-style: none;
+  margin: 14px 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.body-path li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  padding: 8px 12px;
+  border: 2px dashed var(--line);
+  border-radius: 14px;
+  background: #fffdf8;
+  color: var(--learning-muted);
+  font-size: 14px;
+}
+.body-path li.reached {
+  border-style: solid;
+  border-color: #9ac59c;
+  background: #edf7ef;
+  color: #356b39;
+}
+.body-path .path-state {
+  margin-left: auto;
+  font-weight: 800;
+}
+
+/* Missions: shared by Earth, Bee, and Lungs */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.mission-actions {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.mission-actions li {
+  color: var(--learning-muted);
+  font-weight: 700;
+}
+.mission-actions li.done {
+  color: #356b39;
+}
+.earth-mission .mission-gate .mission-feedback {
+  margin: 0 0 8px;
+  font-weight: 800;
+  color: var(--learning-accent-dark);
+}
+.earth-mission .mission-retry-note {
+  margin: 0 0 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #eaf4f6;
+}
+.earth-mission .mission-explain {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border: 2px solid #b9d8de;
+  border-radius: 16px;
+  background: #f1f9fa;
+}
+.button[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.try-explain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+}
+.connection-card {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 2px solid #b9d8de;
+  border-radius: 14px;
+  background: #f1f9fa;
+}
+.connection-card p {
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+.connection-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.completed-badge small {
+  display: block;
+}

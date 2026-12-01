@@ -68,21 +68,25 @@ The orange-and-cream shell is in `learning-ui.css`; the opening is in
 
 ## The Earth mission and completed discoveries
 
-The Earth mission is a three-step path (Read, Try, Check) in `EarthMission.tsx`.
-It does not copy facts. It shows `topics.earth` and reuses the day/night
-`Experiments` component. A new optional prop, `missionMode`, hides the Moon switch
-and changes the last button, so there is still only one simulation to keep correct.
+The Earth mission began as a three-step path in `EarthMission.tsx`. On December 1
+it became the shared `Mission.tsx` (see "Three missions" below). It does not copy
+facts. It shows `topics.earth` and reuses the day/night
+`Experiments` component. Its optional `missionMode` prop hides the Moon switch
+and ordinary quiz button. `Mission` supplies its own gated Continue button, so
+there is still only one simulation to keep correct.
 
 Progress now has three separate fields: `visited` (you opened it), `completed` (you
-answered the mission check correctly), and `checkpoints` (world quiz scores). A visit
+made a prediction, completed the required actions, and passed the mission check),
+and `checkpoints` (world quiz scores). A visit
 is not mastery, so they must not be mixed. `completeTopic` in `progress.ts` adds a
 topic only if it has a mission and is not already there. When nothing changes it
 returns the same object, which is why replaying cannot award it twice.
 
 One small detail: after a correct answer, `completed` becomes true straight away. If
 the screen read that live value, the success message would instantly say "Already in
-your Collection". So `EarthMission` saves the starting value once with
-`useState(completed)` and uses that saved copy for the message. Hints and question
+your Collection". So `Mission` captures `!completed` in its `isNew` state when
+the correct answer is submitted, before updating progress. It uses that snapshot
+for the message. Hints and question
 wording are in `src/content/earthMission.ts`, not in the React code.
 
 ## Keep the science separate from the picture
@@ -177,3 +181,33 @@ after that review. The entrances use lightweight SVG/CSS so they need no 3D
 engine or downloaded scene assets.
 KIRO-START.md preserves the original prompt. BUILD-LOG.md separates each tool's
 actual work and checks.
+
+## Three missions, one flow
+
+`Mission.tsx` runs Predict, Try, Check, Discovery for `earth`, `bee`, and `lungs`.
+App mounts it with `key={topic}`, so one mission's attempt cannot leak into another.
+Missions are keyed by topic, not activity, because Heart, Lungs, and Brain share one
+body tour.
+
+The rules live in `src/learning/missions.ts`, with no React in it. Each activity
+(`Experiments`, `NatureLab`, `BodyLab`) takes an optional `onObserve` callback and
+calls it only from real input handlers (a drag, slider, preset, or button click),
+never from a mount effect. `advance()` turns those events into progress:
+Earth needs a real Night (using the existing `daylight()`), Bee needs pollen
+carried then delivered, and Lungs needs Lungs then Heart with nothing between.
+`canCheck()` opens Check and `canAward()` allows the award. Both need a prediction
+and the real actions, so a correct answer alone cannot award anything.
+
+"Try again" bumps a key so the activity remounts fresh, clears the run and the
+answer, and keeps the guess for this attempt. The only new mission data saved is
+the completed topic ID. Guesses and actions stay in memory; the existing learner
+profile, visits, and quiz scores still save on this device.
+
+The prepared guide uses the same observations. `explainObservation()` in
+`libraryGuide.ts` builds a short explanation from the observation plus checked
+topic text, with real source links. App keeps the latest observation in memory and
+clears it on reset, leaving the activity, changing activity, or changing world.
+With nothing tried, `answerWithContext()` says so instead of inventing an event.
+This is prepared text, not a live model.
+
+Frog to Lungs and Lungs to Heart reasons are in `src/content/connections.ts`.

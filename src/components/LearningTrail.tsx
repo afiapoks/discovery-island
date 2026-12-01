@@ -1,4 +1,5 @@
 import { worlds, topics, type TopicId, type WorldId } from "../content/library";
+import { missions, worldMission } from "../content/missions";
 import type { LearningProgress } from "../learning/progress";
 import TopicArt from "./TopicArt";
 import DiscoveryIcon, { ExplorerBuddy } from "./DiscoveryIcon";
@@ -27,16 +28,20 @@ export default function LearningTrail({
   progress,
   onTopic,
   onQuiz,
+  onMission,
 }: {
   world: WorldId;
   progress: LearningProgress;
   onTopic: (id: TopicId) => void;
   onQuiz: () => void;
+  onMission: () => void;
 }) {
   const ids = worlds[world].topicIds;
   const count = ids.filter((id) => progress.visited.includes(id)).length;
   const next = ids.find((id) => !progress.visited.includes(id));
   const checkpoint = progress.checkpoints[world];
+  const mission = missions[worldMission[world]];
+  const missionDone = progress.completed.includes(mission.topic);
   return (
     <section className="learning-trail" aria-labelledby="trail-title">
       <div className="trail-column">
@@ -135,6 +140,18 @@ export default function LearningTrail({
               ? "Replay the checkpoint"
               : "Try the checkpoint"}{" "}
             →
+          </button>
+        </div>
+        <div className="mission-card world-mission">
+          <h2>Mission: {mission.title}</h2>
+          <p>
+            Guess, try it, and check.{" "}
+            {missionDone
+              ? "Finished. Your discovery is in the Collection."
+              : "Finish it to earn a discovery."}
+          </p>
+          <button className="text-button" onClick={onMission}>
+            {missionDone ? "Replay the mission" : "Start the mission"} →
           </button>
         </div>
         <div className="buddy-note">

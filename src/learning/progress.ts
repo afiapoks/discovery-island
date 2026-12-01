@@ -15,7 +15,7 @@ export type LearningProgress = {
 
 // Only topics that have a guided mission can be completed. Stored IDs outside
 // this list are ignored, so edited data cannot show a badge nobody can earn.
-export const missionTopics: TopicId[] = ["earth"];
+export const missionTopics: TopicId[] = ["earth", "bee", "lungs"];
 
 export const isCompleted = (progress: LearningProgress, id: TopicId) =>
   progress.completed.includes(id);

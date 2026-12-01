@@ -5,6 +5,8 @@ import {
   type TopicId,
   type WorldId,
 } from "../content/library";
+import { missions } from "../content/missions";
+import { isMissionTopic } from "../learning/missions";
 import type { LearningProgress } from "../learning/progress";
 import TopicArt from "./TopicArt";
 import DiscoveryIcon, { ExplorerBuddy } from "./DiscoveryIcon";
@@ -52,6 +54,9 @@ export default function DiscoveryCollection({
               <TopicArt topic={id} size={40} />
               <span>
                 {topics[id].name} mission complete
+                {isMissionTopic(id) && (
+                  <small>{missions[id].discovery}</small>
+                )}
                 <small>
                   Source:{" "}
                   <a

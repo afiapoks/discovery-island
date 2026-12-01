@@ -3,7 +3,7 @@
 An Encarta Kids-inspired learning world where children explore illustrated scenes,
 ask questions, and discover scientific ideas through experiments and games.
 
-**Status: working local prototype with three connected worlds. Codex built the original app and UI; Kiro implemented the guided Earth mission and animated world entrances. Live AI and public deployment are still pending.**
+**Status: working local prototype with three connected worlds. Codex built the original app and UI; Kiro implemented the guided Earth mission and animated world entrances. Live AI and public deployment are still pending. A December 1 Kiro session added three guided missions (Earth, Bee, Lungs), a scene-aware prepared guide, and a Frog, Lungs, Heart curiosity trail.**
 Discovery Island is a working name. This is a new, independent project for
 [Kiroween 2026](https://kiroween.devpost.com/) in the **Resurrection** category.
 
@@ -14,7 +14,7 @@ a place children could explore through pictures, connected subjects, and games.
 We are rebuilding that discovery experience with new code and original or
 properly licensed content, rather than copying Microsoft's software or articles.
 
-The modern addition is a source-grounded AI guide that connects a child's own
+The planned modern addition is a source-grounded AI guide that connects a child's own
 question to an explanation at their chosen reading level and an activity they
 can try. The illustrated scenes and games revive Encarta's approach; they are
 not presented as new inventions.
@@ -53,7 +53,9 @@ The planning documents and first local prototype were prepared with Codex.
 On November 29, Kiro CLI wrote the Earth mission spec and implemented its lesson,
 hints, completion storage, and Collection badge. On December 1, Kiro wrote the
 world-intro spec, implemented all three entrances, and fixed issues found in
-Codex review. Codex coordinated review and browser checks. Actual Kiro work and review results are recorded in
+Codex review. Kiro also implemented the three prediction-based missions and
+prepared scene-aware guide. Codex coordinated source review and browser checks.
+Actual Kiro work and review results are recorded in
 [docs/BUILD-LOG.md](docs/BUILD-LOG.md).
 
 The prototype uses React, TypeScript, Vite, and original SVG/CSS illustrations.
@@ -104,3 +106,15 @@ Official deadline: **December 4, 2026, 4 PM Central / 2 PM Pacific**.
 Project code is licensed under [MIT](LICENSE). External assets and source material
 retain their own licenses and must be attributed in [docs/CONTENT.md](docs/CONTENT.md).
 Encarta is referenced as inspiration; this project is not affiliated with Microsoft.
+
+## Missions (December 1)
+
+Each world has one mission: Turn Earth, Follow the Pollen, and Follow a Breath.
+Each follows Predict, Try, Check, Discovery. A guess is not graded or saved. Check
+opens only after real actions in the activity, and finishing saves a discovery
+that is separate from a visit or a quiz score. "Explain what I tried" shows a
+prepared explanation of the latest action, with source links. It is not live AI.
+Codex checked all three mission flows, retries, guide links, saved progress,
+keyboard controls, and layouts at 320 and 1200 pixels wide. The production
+preview also passed its welcome and Earth mission check. See docs/BUILD-LOG.md
+for the checks and their limits.

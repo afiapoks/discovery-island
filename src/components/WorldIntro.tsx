@@ -5,32 +5,27 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
-import { worlds, type WorldId } from "../content/library";
+import { introQuestions, worlds, type WorldId } from "../content/library";
+import { missions, worldMission } from "../content/missions";
 import TopicArt from "./TopicArt";
 
-const intros: Record<
-  WorldId,
-  { title: string; caption: string; question: string; note: string }
-> = {
+const intros: Record<WorldId, { title: string; caption: string; note: string }> = {
   space: {
     title: "Welcome to Space",
     caption:
       "Watch Earth turn in the sunlight. A place moves between the bright and dark sides as Earth spins.",
-    question: "Why does night happen if the Sun keeps shining?",
     note: "Simplified picture. Sizes and distances are not to scale.",
   },
   animals: {
     title: "Welcome to the meadow",
     caption:
       "A frog rests by the pond. A butterfly and a bee visit the flowers. Little lives are busy all around you.",
-    question: "How does a bee help a flower?",
     note: "A gentle picture of a habitat. It does not show how fast animals grow.",
   },
   body: {
     title: "Welcome to Body Team HQ",
     caption:
       "Your heart, lungs, and brain work together all day. The brain sends signals so the team knows what to do.",
-    question: "How do your heart, lungs, and brain work as a team?",
     note: "Simplified diagram. Real bodies are much more complicated.",
   },
 };
@@ -421,9 +416,15 @@ function useReducedMotion() {
 export default function WorldIntro({
   world,
   onEnter,
+  onAsk,
+  onMission,
 }: {
   world: WorldId;
   onEnter: () => void;
+  /** Opens the prepared guide with this world's question. */
+  onAsk: (question: string) => void;
+  /** Starts this world's mission. */
+  onMission: () => void;
 }) {
   const info = intros[world];
   const Scene = scenes[world];
@@ -454,7 +455,13 @@ export default function WorldIntro({
       <div className="world-intro-panel">
         <p className="world-intro-question">
           <span>Think about it</span>
-          {info.question}
+          <button
+            type="button"
+            className="world-intro-ask"
+            onClick={() => onAsk(introQuestions[world])}
+          >
+            {introQuestions[world]} <span aria-hidden="true">↗</span>
+          </button>
         </p>
         <div className="world-intro-actions">
           <button className="button primary" onClick={onEnter}>
@@ -462,6 +469,9 @@ export default function WorldIntro({
           </button>
           <button className="button secondary" onClick={onEnter}>
             Skip intro
+          </button>
+          <button className="button secondary" onClick={onMission}>
+            Start the {missions[worldMission[world]].title} mission
           </button>
           <button
             className="button secondary world-intro-motion"

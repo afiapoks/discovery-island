@@ -28,7 +28,10 @@ Current status: three worlds, nine topics, six activities, three quizzes, a welc
 page, a local learner profile, animated world entrances, a game-style trail, a
 discovery book, and a prepared library guide work locally. Kiro CLI implemented
 the three entrances and a guided Earth mission with source-backed reading, an
-activity, hints, and a saved completion badge. The
+activity, hints, and a saved completion badge. A later Kiro session extended this
+to three missions (Earth, Bee, Lungs) and a prepared scene-aware guide. Codex
+reviewed the source and checked the mission flows, guide, connected topics,
+saved progress, phone layout, and production preview on December 1. The
 source-grounded live AI guide and public deployment are still pending. Revise the description to match the final
 app before submitting; do not present the current library guide as live AI.
 
@@ -36,10 +39,11 @@ app before submitting; do not present the current library guide as live AI.
 
 - [x] Working local application started November 24, inside the official build window.
 - [x] Actual Kiro implementation recorded locally with honest Codex/Kiro attribution.
-  - Earth mission and world-intro source, specs, and build log are still uncommitted.
+  - Earth mission and world-intro source, specs, and build log are published on main.
+  - The three-mission upgrade includes a new spec and recorded source/browser review.
 - [x] Public GitHub repository with an identifiable open source license.
 - [x] Root .kiro directory and baseline specs/steering committed and visible.
-  - Publish the new Earth mission and world-intro specs with the latest source before submitting.
+  - Merge the reviewed three-mission upgrade into main before submitting.
 - [x] Prototype source, original assets, attribution, and verified local setup.
   - No provider environment variables are required for the prepared guide.
 - [ ] Working app URL that judges can open and test.
