@@ -15,7 +15,7 @@ and [prize page](https://kiroween.devpost.com/). Recheck before submitting.
 
 - [x] Public GitHub repository and MIT license.
 - [x] Kiro CLI implementation recorded locally. CLI is explicitly allowed.
-- [x] Publish reviewed feature source, original assets, setup notes, and root `/.kiro` specs on draft PR #1. New deployment changes are still being prepared.
+- [x] Publish reviewed source, original assets, setup notes, and root `/.kiro` specs on main after PR #1 merged.
 - [ ] Deploy a working app and check the judge URL.
 - [ ] Finish feature description and specific, honest Kiro usage examples.
 - [ ] Public YouTube video shorter than three minutes showing the real app.

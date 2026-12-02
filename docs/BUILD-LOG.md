@@ -703,3 +703,20 @@ implementation and privacy boundary below belong to that earlier version.
   recording and public YouTube upload, and final Devpost submission. Maintain
   free judge access through January 29, 2027. No public AI launch for children,
   full accessibility audit, or legal-compliance claim is made.
+
+### Approved finalization and account setup
+
+- Afia approved finalizing main, deploying through Vercel, and saving the existing
+  OpenAI key and Redis credentials privately on Vercel, with a free Redis counter
+  and the unchanged $4 total limit.
+- PR #1 was marked ready and merged. GitHub confirmed merge commit
+  `82a70877a827292e371577acc3575ccad0bbb841`; the local main checkout was updated.
+- A mode-600, git-ignored deployment environment file was prepared privately.
+  No secret value was displayed, committed, or sent to a third party.
+- The Vercel Deploy action reached an account email-verification gate. A one-time
+  code was requested; deployment has not been confirmed. Upstash sign-in requires
+  acceptance of its account terms, so Afia was asked to complete that account step.
+- No database was created, no budget migration occurred, and no provider request
+  was made. The existing local ledger and total allowance remain unchanged.
+- Independent public-documentation review found no material API export or runtime
+  blocker. The actual Vercel build and deployed endpoint still need verification.

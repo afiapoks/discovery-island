@@ -3,7 +3,7 @@
 Status, December 2: the free-word tutor works on the local development server.
 All 188 tests in 15 files and the type-checked build pass. Adult developer live
 checks and scoped browser checks passed; details are in BUILD-LOG.md. Reviewed
-source is on draft PR #1. Vercel hosting and a private adult reviewer demo are
+source is on main after PR #1 merged. Vercel hosting and a private adult reviewer demo are
 being prepared. There is no public live AI service yet.
 
 ## What the learner sees

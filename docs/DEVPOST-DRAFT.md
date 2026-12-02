@@ -12,7 +12,7 @@ Tagline: **An Encarta Kids-inspired island where learners explore science, test 
 - Public YouTube demo: **[TODO: add the public video URL; shorter than three minutes]**
 - Repository: https://github.com/afiapoks/discovery-island
 - Latest reviewed code: https://github.com/afiapoks/discovery-island/pull/1
-- Current source branch: `feature/connected-discovery-missions`. **[TODO: verify the final default branch contains the submitted version.]**
+- Current source branch: `main`, including the merged PR #1 upgrades and root `.kiro` directory.
 - Public chat behavior: **[TODO: verify the Vercel adult reviewer demo before submission. Lessons and activities stay public; live chat will require the code in the private judge testing instructions. Hosting has not been completed.]**
 
 The sections below describe the tested local prototype. Update the deployment

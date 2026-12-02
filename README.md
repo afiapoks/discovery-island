@@ -3,7 +3,7 @@
 An Encarta Kids-inspired learning world where children explore illustrated scenes,
 ask questions, and discover scientific ideas through experiments and games.
 
-**Status, December 2: working local prototype with three worlds, three missions, adaptive Earth coaching, a two-place mystery, and live free-word topic chat. The Vercel adapter, private adult review flow, and shared Redis budget are prepared. All 188 tests in 15 files and the type-checked build pass. Public deployment, budget migration, and the video remain pending. The reviewed upgrades are on draft PR #1.**
+**Status, December 2: working local prototype with three worlds, three missions, adaptive Earth coaching, a two-place mystery, and live free-word topic chat. The Vercel adapter, private adult review flow, and shared Redis budget are prepared. All 188 tests in 15 files and the type-checked build pass. The final code is on main after PR #1 merged. Public deployment, budget migration, and the video remain pending.**
 Discovery Island is a working name. This is a new, independent project for
 [Kiroween 2026](https://kiroween.devpost.com/) in the **Resurrection** category.
 
@@ -49,10 +49,9 @@ topic's existing activity; it does not generate executable simulations.
 
 ## Building with Kiro
 
-Start with [KIRO-START.md](KIRO-START.md). The root [.kiro](https://github.com/afiapoks/discovery-island/tree/feature/connected-discovery-missions/.kiro) directory
+Start with [KIRO-START.md](KIRO-START.md). The root [.kiro](https://github.com/afiapoks/discovery-island/tree/main/.kiro) directory
 contains the product and development guidance and implementation specs. The
-latest specs and upgrades are on [draft PR #1](https://github.com/afiapoks/discovery-island/pull/1).
-The default main branch still has the earlier baseline.
+latest specs and upgrades are on main after [PR #1](https://github.com/afiapoks/discovery-island/pull/1) merged.
 The planning documents and first local prototype were prepared with Codex.
 On November 29, Kiro CLI wrote the Earth mission spec and implemented its lesson,
 hints, completion storage, and Collection badge. On December 1, Kiro wrote the
