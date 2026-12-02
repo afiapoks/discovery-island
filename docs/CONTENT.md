@@ -131,8 +131,13 @@ A human should review the wording before submission. No new asset or license.
 
 ## December 2 free-word topic chat
 
-Status: locally implemented; 144 tests, type-checked build, adult developer live
-checks, and scoped browser checks passed. Kiro wrote the earlier canonical
+Status, December 2: the app is public at https://discovery-island.vercel.app/
+from `main` commit `8c0a620`; 189 tests in 16 files and the type-checked build pass,
+including an offline native Node runtime check. The existing Redis budget
+migration is complete. Hosted adult judge chat, the Earth exchange, and simpler
+clarification with an understanding question are verified, including checked-material
+labeling and NASA links. Earlier broader
+adult developer checks were local. Kiro wrote the earlier canonical
 explanation server and the new shared chat contract and narrow guard. Codex finished the conversational rewrite,
 client, UI, and tests after a Kiro server edit stalled. Neither assistant is a
 human factual reviewer.

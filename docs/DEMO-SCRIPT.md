@@ -4,13 +4,11 @@ This is a spoken draft for a public YouTube demo under three minutes. The
 narration is about 308 words, leaving room for clicks and short pauses. Rehearse
 the actual recording and trim it if needed; word count does not guarantee runtime.
 
-**Deployment TODO:** The live tutor currently runs locally. Keep the sentence
-"This live chat recording runs locally" unless a public live endpoint has been
-deployed and verified. Before uploading, confirm that the submitted website and
-description state their actual live-chat or prepared-fallback behavior. After
-verified deployment, replace the local sentence with: "Live chat is a private
-adult judge demo; the lessons and activities are open to everyone." Never show
-or speak the private review code. Enter it before recording the tutor exchange.
+The app works at https://discovery-island.vercel.app/ from `main` commit `8c0a620`.
+Hosted adult judge chat, the Earth exchange, simpler clarification, and optional
+understanding question are verified. Record actual
+replies from that URL. Never show or speak the private review code; enter it
+before recording the tutor exchange. The video is not recorded or uploaded yet.
 
 ## Spoken script
 
@@ -34,7 +32,8 @@ Discovery.
 If I still feel confused, I can ask beside the activity in my own words: "How
 come it gets dark even when the Sun is still on?" The AI explains, and may ask a
 follow-up. I can answer or keep asking. Checked-material answers show sources;
-broader science is labeled separately. This live chat recording runs locally.
+broader science is labeled separately. Live chat is a private adult judge demo;
+the lessons and activities are open to everyone.
 
 Now, "One Sun, two places" adds opposite markers. In this simplified model, when
 A has night, B faces the Sun and has day. The same Earth model answers a new
@@ -45,7 +44,7 @@ working together. This is a nine-topic sample, not a full encyclopedia.
 
 Kiro implemented the missions, entrances, Earth coach, mystery, and initial API
 budget code. Kiro also wrote the revised chat specs and shared contract; Codex
-finished the chat integration and tests. All 188 tests and the production build
+finished the chat integration and tests. All 189 tests and the production build
 pass.
 
 Discovery Island gives curious learners something to explore, question, and try.

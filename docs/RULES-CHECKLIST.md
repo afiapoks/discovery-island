@@ -15,16 +15,18 @@ and [prize page](https://kiroween.devpost.com/). Recheck before submitting.
 
 - [x] Public GitHub repository and MIT license.
 - [x] Kiro CLI implementation recorded locally. CLI is explicitly allowed.
-- [x] Publish reviewed source, original assets, setup notes, and root `/.kiro` specs on main after PR #1 merged.
-- [ ] Deploy a working app and check the judge URL.
-- [ ] Finish feature description and specific, honest Kiro usage examples.
+- [x] Reviewed source, original assets, setup notes, and root `/.kiro` specs on `main` at `8c0a620` after PR #1 merged.
+- [x] Working public app: https://discovery-island.vercel.app/.
+- [x] Existing $4 total migrated once to free Redis; permanent marker verified and local budget disabled.
+- [x] Hosted private adult chat, access checks, Earth clarification, understanding question, and exit fallback verified.
+- [ ] Review the prepared feature description and honest Kiro usage examples with Afia.
 - [ ] Public YouTube video shorter than three minutes showing the real app.
 - [ ] Check category, links, access, and final Devpost fields before the deadline.
 - [ ] Maintain free judge access through January 29, 2027. Private judge testing credentials are allowed.
 
 Kiro use must be substantial enough for the judges. Feature examples in the rules
-are not a requirement to use every Kiro tool. Our next work should deepen the
-learning experience and keep an accurate record of Kiro's contribution.
+are not a requirement to use every Kiro tool. Our submission should show the
+implemented learning experience and accurately explain Kiro's contribution.
 Live AI inside the app is a product goal, not an explicit entry requirement.
 
 ## Judging
@@ -54,7 +56,8 @@ established. CLI use does not automatically qualify as a Crew app.
 
 ## Next project priorities
 
-Finish the Vercel deployment and its private adult AI demo, then the write-up and
-video. Lead the demo with Predict → Try → Check → Discovery, a real tutor exchange,
+Finish the write-up, video, final link checks, and Devpost submission.
+The website is deployed; 189 tests in 16 files and the type-checked build pass.
+Lead the demo with Predict → Try → Check → Discovery, a real tutor exchange,
 and the two-place mystery, then show the other worlds. Extra promotional posts
 come after the core submission is ready.

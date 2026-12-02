@@ -720,3 +720,72 @@ implementation and privacy boundary below belong to that earlier version.
   was made. The existing local ledger and total allowance remain unchanged.
 - Independent public-documentation review found no material API export or runtime
   blocker. The actual Vercel build and deployed endpoint still need verification.
+
+## December 2: Public deployment and preserved shared budget
+
+- Afia completed Upstash sign-in and Vercel account verification. Codex created
+  the Discovery Island Vercel project on the existing Hobby account. The public
+  URL is https://discovery-island.vercel.app/ and the welcome/profile flow loads.
+- The first deployment built successfully but an anonymous API probe returned
+  FUNCTION_INVOCATION_FAILED. Runtime logs identified extensionless imports in
+  the shared guide modules. Codex added explicit .ts suffixes to three imports
+  and an offline native Node import test, then pushed main commit 8c0a620.
+  All 189 tests in 16 files and typecheck/production build passed. A fresh
+  production deployment returned the expected 503 not-configured with no-store
+  before live AI was enabled. This fix is Codex work, with no new Kiro use.
+- Created the free Upstash database in Northern Virginia. The final plan showed
+  $0 monthly; no card, paid plan, eviction, or extra read region was selected.
+  Its REST credentials were saved only in the ignored mode-600 deployment file.
+- Stopped the owned localhost 5180 server, ran the explicit migration once, and
+  verified Redis exactly matched the existing counter: 9 requests, 36 cents
+  reserved, 5,634 input tokens, 744 output tokens, and 18,708 micro-USD estimated
+  cost. The permanent marker is present and the local counter is disabled.
+  No new budget or allowance was created and no provider request was made.
+- Saved five production-only Secret variables on Vercel: the existing OpenAI
+  key, adult-demo mode, private review code, and Upstash REST URL/token. Values
+  were not printed or committed. Vercel confirmed the save and required a
+  new deployment; that action triggered a fresh email identity-verification
+  gate. Afia was asked to enter the new code. Hosted Q&A is not yet verified.
+- Updated public submission and demo drafts with the working website, main
+  finalization, 189 tests, completed migration, and remaining hosted Q&A check.
+  A mode-600 private judge-access note is outside the public repository.
+  Video recording/upload and final Devpost submission remain unfinished.
+
+### Hosted adult reviewer chat verified
+
+- Afia completed the fresh Vercel email check. Production deployment
+  8Si59UjDHjPBQv5CqdQZ5Snq8dFZ was Ready and current, serving runtime
+  implementation 8c0a620 at https://discovery-island.vercel.app/.
+- Anonymous and incorrect-code POST requests returned 403 review-access with
+  no-store. Correct access with an invalid body returned 400 bad-request.
+  Redis still showed the original 9 requests/36 cents before paid UI checks.
+- On the actual public website, an adult reviewer entered the private code and
+  checked the affirmation. Saving access did not start an AI request and focused
+  the composer. An own-word Earth question returned a correct rotation/day-night
+  explanation with the checked-material label and NASA source links.
+- A second request asked for a simpler explanation and an understanding check.
+  The AI simplified its answer and asked: “Is it day or night when your side of
+  Earth faces the Sun?” Two real hosted provider requests were used.
+- Forget review code cleared the transcript, retained an unsent draft, and
+  focused the composer. Sending after exit again returned the access notice
+  and prepared checked explanation, without a provider request.
+- Final shared counter: 11 requests total, 44 cents conservatively reserved,
+  7,070 input tokens, 887 output tokens, and 23,010 micro-USD ($0.02301)
+  estimated inference cost. This is an estimate, not an invoice. The permanent
+  Redis marker remains present and the total allowance remains $4.
+- The existing server key, database token, and review code were absent from
+  tracked public source and the production browser build. Live demo proof was
+  saved outside Git. Private judge instructions remain mode 600 outside Git.
+- The public welcome/profile flow, all three world entrances, and checked
+  science fallback were inspected on the deployed website. These are scoped
+  checks; no full accessibility audit, screen-reader run, child learning study,
+  or human science review is claimed. Video/YouTube and Devpost remain pending.
+
+- Final public mission checks used the demo profile created for this deployment,
+  without extra paid AI. Earth, Bee, and Lungs each required their experiment
+  before Check and saved a Discovery after a correct answer. The Earth coach
+  correctly connected the “Sun switches off” guess to the actual Night scene.
+  The bee sequence required both flowers; the body tour required Lungs then
+  Heart. NASA, Illinois DNR, and NIH reference links were visible in context.
+- At a 320-pixel viewport, the body mission and Ask page had document/body widths
+  of 320 pixels. These are representative responsive checks, not a full audit.

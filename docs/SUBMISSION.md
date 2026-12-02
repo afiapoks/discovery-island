@@ -12,9 +12,13 @@ Implementation, Design, Innovation/Idea, and Presentation, weighted equally at
 
 ## Draft description
 
-This is an outline for the current local project, not a submitted or published
-description. The free-word chat passed its combined tests and scoped live/browser
-checks. Public app deployment and the final video remain pending.
+This is an outline, not a submitted Devpost description. The public app works at
+https://discovery-island.vercel.app/ from reviewed `main` commit `8c0a620`.
+The existing budget was migrated once to Redis. **Hosted adult judge chat is
+verified:** a real Earth question returned a rotation/day-night explanation with
+checked-material labeling and NASA links. An own-word clarification returned a
+simpler explanation and a check question. Earlier developer checks were local.
+The final video and Devpost submission remain unfinished.
 
 **Who and what problem.** Our problem hypothesis is that children roughly 7 to 12
 can meet science facts without an easy way to test the mechanism behind them.
@@ -83,7 +87,8 @@ task mattered:
   free-word server rewrite, client, UI, and tests.
 
 Codex created the original app, UI, and initial content, coordinated source
-review, and reviewed and tested Kiro's work. Cite specific spec tasks and
+review, and reviewed and tested Kiro's work. Codex added the Vercel adapter,
+shared Redis budget, migration, and native Node import fixes. Cite specific spec tasks and
 corrections rather than implying every file was produced by Kiro. Judges assess
 whether the actual Kiro use is sufficient; this outline does not guarantee
 eligibility.
@@ -122,8 +127,9 @@ scope or claiming unused tools.
 
 ## Verification and honest limits
 
-The current version passed 144 tests in 12 files and a type-checked production
-build. Adult developer live checks covered free phrasing, correction of a
+The current version passed 189 tests in 16 files and a type-checked production
+build, including an offline native Node runtime check after three import fixes.
+Earlier local adult developer live checks covered free phrasing, correction of a
 follow-up misconception, related general science, actual Earth Night context,
 and a short body explanation. Browser checks covered keyboard send and reply
 focus, scene cancellation and retained drafts, selected body organ routing,
@@ -144,10 +150,18 @@ memory, not browser storage or application logs; the local profile and saved
 progress are not included. A guard checks obvious private details in every
 message role, but does not guarantee anonymization.
 
-The live chat runs only on a local development server. A static build and
-preview use the checked-material fallback. Its $4 ledger reserves 4 cents per
-uncached request and never resets automatically; it supports one process, not
-a public multi-instance host. `store: false` is not Zero Data Retention.
+The public Vercel app's adult reviewer chat is verified. Anonymous and wrong-code
+requests returned 403 with `no-store`; an invalid body with correct access returned
+400. Saving access alone made no AI request. The first hosted Earth exchange
+returned a rotation/day-night explanation with checked-material labeling and
+NASA links; the next own-word clarification returned a simpler explanation and
+an explicit understanding question. Forgetting access cleared chat, kept the
+unsent draft, and focused the composer. Send after exit returned the checked
+fallback without another provider call. Static preview also uses that fallback.
+The $4 total was migrated once on December 2 to a shared atomic Redis counter,
+preserving nine requests and 36 cents reserved. The permanent initialized marker
+was verified, and the local file budget is disabled. Uncertain costs are not
+refunded and counters never reset automatically. `store: false` is not Zero Data Retention.
 Public use for the intended under-13 audience still needs provider and privacy
 review. No legal compliance, guaranteed factual correctness, or measured
 learning claim is made. Nine topics, six activities, and three quizzes are a
@@ -158,31 +172,30 @@ generated examples, observe two or three children with a parent present trying
 the Earth journey, and ask what causes night before and after. Record confusion
 and whether they can explain it in their own words. That small study would
 inform the next design; it would not prove broad learning gains. A screen-reader
-check and a suitable shared-ledger host are also still needed.
+check is also still needed.
 
 ## Submission checklist
 
 - [x] Working local application started inside the official build window.
 - [x] Actual Kiro implementation and review history recorded locally.
-- [x] Public GitHub baseline:
+- [x] Public GitHub repository:
   https://github.com/afiapoks/discovery-island
-- [x] Identifiable MIT license and root `.kiro` directory in the public baseline.
+- [x] Identifiable MIT license and root `.kiro` directory on main.
 - [x] Original assets, content attribution, and local setup documented.
 - [x] New chat's combined tests, adult developer live checks, and scoped browser review.
-- [x] Reviewed source, specs, and docs on
-  [draft PR #1](https://github.com/afiapoks/discovery-island/pull/1), branch
-  `feature/connected-discovery-missions`. Main still contains the earlier baseline.
-- [ ] Finalize the reviewed branch for the default branch used by judges.
-- [ ] Provide a working app URL that judges can open and test, with its actual
-  live-service or prepared-fallback behavior stated.
+- [x] Reviewed source, specs, and docs finalized on `main` at `8c0a620` after
+  [PR #1](https://github.com/afiapoks/discovery-island/pull/1) merged.
+- [x] Working public app URL: https://discovery-island.vercel.app/.
+- [x] Existing total migrated once to free Redis; permanent marker verified and local budget disabled.
+- [x] Hosted adult-reviewer chat, access denial, own-word clarification, understanding question, and exit fallback verified.
 - [ ] Finalize the feature description and specific Kiro-use explanation.
 - [ ] Upload a public YouTube demo under three minutes showing the actual app.
 - [ ] Check all final links, setup instructions, and Devpost fields.
 - [ ] Complete student bonus fields privately.
 
 Prepared content runs with `npm ci` and `npm run dev` without provider secrets.
-See [AI-GUIDE.md](AI-GUIDE.md) for the local chat setup boundary and recorded
-verification. A localhost address is not the required public app URL.
+See [AI-GUIDE.md](AI-GUIDE.md) for chat access, data boundaries, and recorded
+verification. The migrated local ledger must not be reinitialized.
 
 ## Short demo path
 

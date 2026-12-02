@@ -123,7 +123,7 @@ checks and the limits of the simplified diagrams.
 `src/guide/libraryGuide.ts` is a small question matcher. It picks a related,
 prepared passage from our library. It does not call an AI model or search the web.
 These explanations are labeled as prepared material. They remain available
-when the local live chat service is unavailable.
+when the live chat service is unavailable.
 
 It now matches whole question patterns instead of isolated words. “Why is it
 dark at night?” is about our library; “Why can't I sleep at night?” is not. A
@@ -232,9 +232,17 @@ opens the check, and leaving Night locks it again. Nothing is saved or awarded.
 
 ## How the free-word topic chat fits together
 
-Status, December 2: the rewrite passed 144 tests, a type-checked build, adult
-developer live checks, and scoped browser checks. The build log distinguishes
-these from the historical canonical-question checks.
+Status, December 2: the public app works at https://discovery-island.vercel.app/
+from `main` commit `8c0a620`. The current version passed 189 tests in 16 files,
+a type-checked build, and an offline native Node runtime check after three import
+fixes. The budget was migrated once to free Redis, and local provider calls are
+disabled. Hosted adult judge chat is verified: anonymous/wrong access returned
+403, saving access alone made no AI request, and the first Earth question returned
+a live answer with checked-material labeling and NASA links. An own-word clarification
+returned a simpler explanation and an understanding question. Forgetting access
+kept an unsent draft, and Send after exit used the checked fallback without a paid call.
+Earlier broader
+adult developer checks were local; the build log separates those historical runs.
 
 The browser asks our own server, which keeps the OpenAI key out of browser code.
 The server includes relevant checked material and a bounded recent conversation
@@ -257,10 +265,21 @@ matcher understands all wording.
   library material. `server/service.ts` coordinates caching, in-flight requests,
   timeout, response checks, and the spending ledger. `server/http.ts` bounds HTTP
   input; `server/vitePlugin.ts` wires the local development endpoint only.
-- `server/budget.ts` reserves 4 cents before each uncached call from the $4 total.
-  It never resets automatically, refuses a missing, damaged, or lowered ledger,
-  and is designed for one server process. A cache hash includes the full bounded
-  context, not just the latest question. At most 50 entries live for five minutes.
+- `server/budget.ts` defines the common ledger checks and the earlier one-process
+  file budget. Its migrated marker now blocks local initialization and requests.
+- `api/guide.ts` and `server/webHttp.ts` connect the Vercel endpoint and require
+  adult reviewer access before reading a chat body or creating provider services.
+- `server/redisBudget.ts` reserves 4 cents atomically from the shared $4 total.
+  Serverless instances cannot rely on one local file, so every deployment uses
+  the same durable counter. Missing or corrupt state fails closed; it never resets.
+- `server/migrateBudget.ts` explicitly copied the existing totals once and set
+  a permanent initialized marker. It refuses existing remote state and disables
+  the old local ledger after confirmed success. The December 2 migration is complete.
+
+A cache hash includes the full bounded context, not just the latest question.
+At most 50 entries live for five minutes per instance. The shared spending counter
+is separate from those caches. An offline native Node check catches import paths
+that a bundled build could otherwise hide.
 
 The response can distinguish checked-material answers from related model
 background and can offer one short follow-up question. Source and activity links

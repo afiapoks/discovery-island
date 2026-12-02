@@ -3,7 +3,15 @@
 An Encarta Kids-inspired learning world where children explore illustrated scenes,
 ask questions, and discover scientific ideas through experiments and games.
 
-**Status, December 2: working local prototype with three worlds, three missions, adaptive Earth coaching, a two-place mystery, and live free-word topic chat. The Vercel adapter, private adult review flow, and shared Redis budget are prepared. All 188 tests in 15 files and the type-checked build pass. The final code is on main after PR #1 merged. Public deployment, budget migration, and the video remain pending.**
+**Status, December 2:** the public app works at
+[discovery-island.vercel.app](https://discovery-island.vercel.app/).
+Runtime implementation was verified at `8c0a620` on `main` after PR #1 merged. All 189 tests in 16
+files and the type-checked production build pass, including an offline native
+Node runtime check. The existing $4 budget was migrated once to free Upstash
+Redis; the local ledger is disabled. **Hosted adult judge chat is verified:**
+the live Earth exchange and own-word clarification returned day/night explanations,
+checked-material labels, NASA links, and an optional understanding question.
+The video and Devpost submission remain unfinished.
 Discovery Island is a working name. This is a new, independent project for
 [Kiroween 2026](https://kiroween.devpost.com/) in the **Resurrection** category.
 
@@ -61,7 +69,8 @@ prepared scene-aware guide, then the adaptive Earth coach and two-place mystery.
 Kiro wrote the earlier canonical-question AI server and budget controls, plus
 the new chat contract and private-data guard. After a later Kiro server edit
 stalled, Codex took over the free-word server rewrite, client, UI, and tests.
-Codex also coordinated source review and browser checks.
+Codex also coordinated source review and browser checks, then added the Vercel
+adapter, shared Redis counter, one-time migration, and native Node import fixes.
 Actual Kiro work and review results are recorded in
 [docs/BUILD-LOG.md](docs/BUILD-LOG.md).
 
@@ -83,8 +92,9 @@ npm run dev
 ```
 
 Open http://127.0.0.1:5180/. The prepared content and activities run without
-API keys or Kiro credits. The optional live chat needs a server-side provider key
-and a budget ledger; see [docs/AI-GUIDE.md](docs/AI-GUIDE.md).
+API keys or Kiro credits. This project's migrated local ledger disables local
+provider calls; do not initialize a second budget. See
+[docs/AI-GUIDE.md](docs/AI-GUIDE.md) for the hosted chat boundary.
 The development server uses your own computer; this is not a public judge URL.
 
 ```sh
@@ -157,16 +167,17 @@ Related model background is labeled separately from checked library material.
 
 The server keeps the provider key out of the browser, limits request and response
 sizes, and reserves 4 cents per uncached provider request from a $4 project budget.
-The counter ledger never resets automatically. Local development uses one file
-ledger; the prepared Vercel API uses a shared atomic Redis counter for every
-deployment. Migration preserves the existing total and disables the local ledger.
-The static preview uses prepared facts. The planned public live chat is a
-private adult reviewer demo, with its code kept only in page memory. No public
-deployment is claimed yet. `store: false` is not Zero Data Retention, and public
+The counter never resets automatically. The existing ledger was migrated once
+on December 2 to a shared atomic Redis counter. Its permanent marker was verified,
+and local initialization and provider calls are disabled. The static preview
+uses prepared facts. The deployed Vercel adapter restricts live chat to a private
+adult reviewer demo, with its code kept only in page memory. A real Earth question
+worked on the public URL; saving access alone made no AI request. Anonymous and
+wrong-code requests returned 403. `store: false` is not Zero Data Retention, and public
 use for the intended under-13 audience still needs provider and privacy review.
 See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for hosting and the one-time budget transfer.
 
-The latest version passed 188 tests in 15 files and a type-checked production build.
+The latest version passed 189 tests in 16 files and a type-checked production build.
 Adult developer live checks covered free phrasing, contextual correction,
 related background, current Earth state, the simpler body explanation, and cache
 reuse. Browser checks covered draft preservation, scene cancellation, selected

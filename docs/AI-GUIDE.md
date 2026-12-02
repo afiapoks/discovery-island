@@ -1,10 +1,13 @@
 # The topic chat
 
-Status, December 2: the free-word tutor works on the local development server.
-All 188 tests in 15 files and the type-checked build pass. Adult developer live
-checks and scoped browser checks passed; details are in BUILD-LOG.md. Reviewed
-source is on main after PR #1 merged. Vercel hosting and a private adult reviewer demo are
-being prepared. There is no public live AI service yet.
+Status, December 2: the app works at https://discovery-island.vercel.app/ from
+`main` commit `8c0a620` after PR #1 merged. All 189 tests in 16 files and the
+type-checked build pass, including an offline native Node runtime check.
+The existing budget was migrated once to free Redis; the local ledger is disabled.
+**Hosted adult judge chat is verified:** the first real Earth exchange returned
+a rotation/day-night explanation with checked-material labeling and NASA links.
+An own-word clarification returned a simpler explanation and an understanding question.
+Earlier broader adult developer checks were local; details are in BUILD-LOG.md.
 
 ## What the learner sees
 
@@ -24,7 +27,7 @@ navigation, and changing reading level do not start provider calls. A changed
 topic or view clears the conversation. Level or scene changes cancel a waiting
 request while preserving the draft; late replies are dropped. Editing a draft
 during a reply does not lose the new text or steal its focus. Prepared library explanations remain the fallback when
-the local service is unavailable or a request fails.
+the provider service is unavailable or a request fails.
 
 ## Checked material and model background
 
@@ -79,42 +82,57 @@ and response-size limits also apply while reading bodies, not just connecting.
 
 ## Budget and cache
 
-The project budget is $4 total. Before each uncached provider request, the server
-reserves 4 cents in the git-ignored `.guide-budget.json` counter ledger. That
-allows at most 100 reservations. Failures with uncertain cost are not refunded,
-and the ledger never resets automatically. `npm run guide:init-budget` creates
-the first ledger once and refuses to overwrite it. A missing, corrupt,
-unreadable, or lowered ledger fails closed.
+The project budget is $4 total. The Vercel adapter reserves 4 cents atomically
+in shared Redis before each uncached provider request, allowing at most 100
+reservations across deployments. Failures with uncertain cost are not refunded.
+Missing or corrupt counters fail closed, and runtime code never creates or
+resets them. The local file budget was for one server process; migration has
+disabled its initialization and provider requests. Do not create a second budget.
 
 An in-memory cache hashes the complete bounded request, including topic, level,
 scene, message, and recent history. It holds at most 50 entries for five minutes.
 Joined identical in-flight requests share one provider call. Cache hits do not
-reserve another charge. This ledger is designed for one live server process;
-the new Vercel adapter instead uses an atomic Redis counter shared by preview
-and production. An explicit migration preserves existing reservations and usage
-and leaves a local marker that disables local initialization and requests. The
-Redis runtime never initializes missing state. Migration is not yet performed.
+reserve another charge. This cache is per instance, while the Redis budget is
+shared by preview and production. The one-time migration succeeded on December 2,
+preserving all existing reservations and usage. Its permanent Redis marker was
+verified, and the local ledger was renamed to a marker that disables local calls.
 
 ## Where it runs and who built it
 
-The local Vite development server has the existing endpoint. A static build or
+The local Vite development endpoint now refuses provider calls because this
+project's ledger was migrated. A static build or
 `npm run preview` has no provider service and uses the checked-material fallback.
-The prepared Vercel `api/guide.ts` adapter gates live chat before reading the body
+The deployed Vercel `api/guide.ts` adapter gates live chat before reading the body
 or initializing the provider or budget. Only a private adult reviewer code is
 accepted. Adding it does not automatically send a question, and Forget review
 code aborts pending work, clears the conversation, and preserves an unsent draft.
-The code stays in page memory and is forgotten on reload. No public deployment
-or claim of identity/age verification is made. See [DEPLOYMENT.md](DEPLOYMENT.md).
+The code stays in page memory and is forgotten on reload. Hosted access checks
+returned 403 with `no-store` for anonymous and wrong-code requests; a correct code
+with an invalid body returned 400. The browser adult form worked, saving access
+alone made no provider request, and a real Earth question returned a live answer.
+The next own-word clarification gave a simpler explanation and asked, "Is it day
+or night when your side of Earth faces the Sun?" Forgetting the code cleared the
+transcript, kept an unsent draft, and focused the composer. Sending after exit
+returned review-access and the checked fallback without a provider call.
+The adult checkbox is an affirmation, not identity
+or age verification. See [DEPLOYMENT.md](DEPLOYMENT.md).
 
 Kiro wrote the prior canonical-question server, budget protection, related specs,
 and the new shared chat contract and narrow private-data guard. Its later server
 edit stalled. Codex finished the free-word server rewrite, client, UI, and
-tests. See [BUILD-LOG.md](BUILD-LOG.md) for the actual sequence and check results.
+tests, then added Vercel hosting code, the shared Redis budget, migration, and
+native Node import fixes. See [BUILD-LOG.md](BUILD-LOG.md) for the actual sequence
+and check results.
 
 ## Recorded developer testing cost
 
-The unchanged local ledger records nine provider requests across the earlier
-version and this rewrite. It reserves 36 cents conservatively; token usage
-estimates an actual inference cost of $0.0187. This is an estimate, not an invoice.
+The December 2 migration preserved nine provider requests across the earlier
+version and this rewrite, 36 cents reserved, 5,634 input tokens, 744 output tokens,
+and 18,708 micro-USD estimated cost ($0.018708). This is an estimate, not an invoice.
 The revised chat used six of those requests, including one canceled UI reply.
 Repeating the first full context reused its cached answer without another charge.
+
+After the two hosted provider checks on December 2, the shared counter recorded
+11 total requests, 44 cents reserved, 7,070 input tokens, 887 output tokens, and
+23,010 micro-USD estimated cost ($0.02301). The permanent marker remained present.
+Access checks, saving the review code, and sending after exit added no paid calls.

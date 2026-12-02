@@ -1,15 +1,20 @@
 # Public hackathon deployment
 
-Prepared December 2. All 188 tests in 15 files and the type-checked production
-build pass. The Vercel code and private adult review flow are prepared;
-no public deployment, secret upload, or real Redis migration is claimed yet.
+Verified December 2: https://discovery-island.vercel.app/ works from `main`
+commit `8c0a620`, after PR #1 merged. All 189 tests in 16 files and the
+type-checked production build pass. Three explicit import fixes and an offline
+native Node check cover the function runtime. The free Redis budget migration
+is complete. **Hosted adult judge chat is verified:** the first Earth exchange
+returned a rotation/day-night explanation with checked-material labeling and
+NASA links. An own-word clarification returned a simpler explanation and an
+understanding question. No video or Devpost submission is complete.
 
 ## What is public
 
 The welcome page, local learner profile, three worlds, checked lessons,
 activities, missions, quizzes, and saved discoveries are open to everyone.
-Live topic chat is an adult reviewer demo with a private code. Reviewers send
-their own science questions and can answer an optional understanding question.
+Live chat is a verified adult reviewer demo with a private code. The tutor supports
+science questions in the reviewer's own words and an optional understanding question.
 The code belongs in Devpost's private judge testing instructions, never the
 repository, public story, screenshots, or video. It is kept in page memory,
 not browser storage. Reloading or choosing Forget review code removes it.
@@ -23,12 +28,10 @@ child-facing live AI service.
 
 ## Vercel project
 
-Import the public `afiapoks/discovery-island` repository into Afia's existing
-Vercel account. Deploy the reviewed `feature/connected-discovery-missions`
-branch, or finalize the approved version on the default branch before import.
-The Vercel import UI successfully recognizes the repository's default branch;
-the direct URL to our branch containing a slash was rejected during preparation.
-No initial deployment of the older main version was performed.
+The `afiapoks/discovery-island` repository is deployed from reviewed `main`
+commit `8c0a620` in Afia's existing Vercel account. The public app URL is
+https://discovery-island.vercel.app/.
+The verified production deployment is `8Si59UjDHjPBQv5CqdQZ5Snq8dFZ`.
 
 Settings are in `vercel.json`: Vite, `npm run build`, output `dist`, Node 22,
 region `iad1`, and a 30-second limit for `api/guide.ts`. No SPA rewrite should
@@ -51,7 +54,7 @@ the local spending ledger and migration backup, private exports, and tests.
 
 ## Durable budget
 
-Use a free Upstash Redis database. Its currently published Free plan is $0,
+The migrated counter uses a free Upstash Redis database. Its published Free plan is $0,
 with 250 MB storage and 500,000 commands per month, ample for this small counter.
 Do not add a card or enable a paid upgrade. New account terms or integrations
 need the user's action-time approval before acceptance or expanded access.
@@ -66,11 +69,13 @@ Per-instance cache and admission limits are separate from the shared budget;
 they do not provide a global rate limit. Anyone given the review code can
 consume the remaining project budget. Keep it in the private judge field.
 
-## Move the existing counter once
+## Completed one-time counter migration
 
-Keep the existing local counter. It already includes nine provider requests,
-36 cents reserved, and an estimated $0.0187 inference cost. Do not run
-`guide:init-budget` again or create a new zero counter.
+Migration succeeded once on December 2, preserving nine requests, 36 cents
+reserved, 5,634 input tokens, 744 output tokens, and 18,708 micro-USD estimated
+cost ($0.018708). The permanent Redis marker was verified and the local file
+ledger is disabled. Do not run `guide:init-budget` again, recreate a zero counter,
+or repeat migration. The procedure below records the completed move for reference.
 
 1. Stop the owned localhost 5180 development server and any other provider
    process using this ledger. Wait for outstanding requests to settle.
@@ -92,18 +97,33 @@ Keep the existing local counter. It already includes nine provider requests,
 
 ## Final verification
 
-- Without a review code, live chat returns `review-access` before any provider
-  or budget initialization. The checked lesson remains usable.
-- A wrong code also fails before body reading or service initialization.
-- Adding a code never sends a question automatically. Explicit Send is required.
-- A real adult science question and optional follow-up work on the public URL.
-- Forgetting the code clears the conversation, aborts a pending reply, and
-  preserves an unsent draft. Reloading forgets the code too.
-- The welcome/profile, all three worlds, mission gates, sources, and mobile
-  layout work on that same URL. Public source, video, and description agree.
-- Keep free judge access available through January 29, 2027, the end of judging.
+- [x] Public app URL works from the reviewed main version.
+- [x] Migration preserved all counters; permanent marker and local disable verified.
+- [x] 189 tests in 16 files, typecheck, build, and offline native Node check pass.
+- [x] Anonymous and wrong-code POSTs returned 403 with `no-store`; no spending
+  counter changed during those access checks. Checked lessons remained usable.
+- [x] Correct access with an invalid body returned 400.
+- [x] Browser adult form worked; saving a code alone made no AI request.
+- [x] A real Earth question returned a live rotation/day-night explanation with
+  checked-material labeling and NASA links on the public URL.
+- [x] The next own-word clarification returned a simpler explanation and an
+  explicit day/night understanding question.
+- [x] Forgetting the code cleared the transcript, kept the unsent draft, and
+  focused the composer. Send after exit returned review-access and the checked
+  fallback without a paid call.
+- [x] Public welcome/profile and all three world entrances work. Earth, Bee, and
+  Lungs missions each enforced the experiment gate and saved a Discovery after
+  a correct check. Source links were visible. At 320 pixels, the body mission
+  and question screen had no horizontal document overflow.
+- [ ] Compare the final recorded video, public source, and submitted description.
+- [ ] Keep free judge access available through January 29, 2027, the end of judging.
   If the AI allowance is exhausted, checked lessons remain available; tell
   judges about the limited live demo in their testing instructions.
+
+Final December 2 snapshot after two hosted provider calls: 11 total requests,
+44 cents reserved, 7,070 input tokens, 887 output tokens, and 23,010 micro-USD
+estimated cost ($0.02301). The permanent marker remains present. The earlier
+migration totals above are the preserved starting snapshot, not the current total.
 
 The server caps the incoming body at 24 KiB with a 10-second read deadline,
 uses a 3-second reservation timeout and a 15-second provider deadline, including
