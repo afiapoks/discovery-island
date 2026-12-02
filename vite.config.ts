@@ -1,4 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { guideApiPlugin } from "./server/vitePlugin.ts";
 
-export default defineConfig({ plugins: [react()] });
+// guideApiPlugin only runs in local development (configureServer).
+export default defineConfig({ plugins: [react(), guideApiPlugin()] });

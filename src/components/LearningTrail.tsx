@@ -1,4 +1,5 @@
 import { worlds, topics, type TopicId, type WorldId } from "../content/library";
+import { missions, worldMission } from "../content/missions";
 import type { LearningProgress } from "../learning/progress";
 import TopicArt from "./TopicArt";
 import DiscoveryIcon, { ExplorerBuddy } from "./DiscoveryIcon";
@@ -27,16 +28,23 @@ export default function LearningTrail({
   progress,
   onTopic,
   onQuiz,
+  onMission,
+  onMystery,
 }: {
   world: WorldId;
   progress: LearningProgress;
   onTopic: (id: TopicId) => void;
   onQuiz: () => void;
+  onMission: () => void;
+  /** Opens the optional Space mystery. Only shown in the Space world. */
+  onMystery?: () => void;
 }) {
   const ids = worlds[world].topicIds;
   const count = ids.filter((id) => progress.visited.includes(id)).length;
   const next = ids.find((id) => !progress.visited.includes(id));
   const checkpoint = progress.checkpoints[world];
+  const mission = missions[worldMission[world]];
+  const missionDone = progress.completed.includes(mission.topic);
   return (
     <section className="learning-trail" aria-labelledby="trail-title">
       <div className="trail-column">
@@ -103,6 +111,18 @@ export default function LearningTrail({
             </span>
           </li>
         </ol>
+        {world === "space" && onMystery && (
+          <div className="mission-card trail-mystery">
+            <h2>Mystery: One Sun, two places</h2>
+            <p>
+              Can places have day and night at the same time? A short, optional
+              mystery. It does not change your Collection.
+            </p>
+            <button className="text-button" onClick={onMystery}>
+              Try the mystery →
+            </button>
+          </div>
+        )}
         <p className="trail-footnote">
           <DiscoveryIcon name="explore" /> Follow any path. All discoveries are
           open.
@@ -135,6 +155,18 @@ export default function LearningTrail({
               ? "Replay the checkpoint"
               : "Try the checkpoint"}{" "}
             →
+          </button>
+        </div>
+        <div className="mission-card world-mission">
+          <h2>Mission: {mission.title}</h2>
+          <p>
+            Guess, try it, and check.{" "}
+            {missionDone
+              ? "Finished. Your discovery is in the Collection."
+              : "Finish it to earn a discovery."}
+          </p>
+          <button className="text-button" onClick={onMission}>
+            {missionDone ? "Replay the mission" : "Start the mission"} →
           </button>
         </div>
         <div className="buddy-note">

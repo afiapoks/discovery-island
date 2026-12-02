@@ -4,10 +4,14 @@ import {
   daylight,
   illuminatedFraction,
   moonPhase,
+  oppositeAngle,
   phasePolygon,
   position,
+  twoPlaces,
 } from "../science/geometry";
 import { sources, type ActivityId } from "../content/library";
+import type { Observation } from "../learning/missions";
+import { pairExplanation } from "../learning/mystery";
 import { SunArt } from "./Illustrations";
 
 function dragAngle(
@@ -30,13 +34,20 @@ export default function Experiments({
   activity,
   onChange,
   onPlay,
+  onObserve,
   missionMode = false,
+  showTwoPlaces = false,
 }: {
   activity: ActivityId;
   onChange: (id: ActivityId) => void;
-  onPlay: () => void;
-  /** Earth mission: keep to day and night and continue to the mission check. */
+  /** The quiz button. Not shown in a mission, which has its own Continue. */
+  onPlay?: () => void;
+  /** Called from real input handlers only, never on mount. */
+  onObserve?: (observation: Observation) => void;
+  /** Mission: keep to day and night, and leave Continue to the mission. */
   missionMode?: boolean;
+  /** Earth only: also mark place B on Earth's opposite side. Default is off. */
+  showTwoPlaces?: boolean;
 }) {
   const [earthAngle, setEarthAngle] = useState(0);
   const [moonAngle, setMoonAngle] = useState(90);
@@ -45,11 +56,21 @@ export default function Experiments({
   const angle = earthMode ? earthAngle : moonAngle;
   const setAngle = earthMode ? setEarthAngle : setMoonAngle;
   const marker = position(angle, earthMode ? 63 : 115, 180, 160);
+  const two = earthMode && showTwoPlaces;
+  const markerB = position(oppositeAngle(angle), 63, 180, 160);
+  const pair = twoPlaces(angle);
+  const pairText = `A: ${pair.a}. B: ${pair.b}`;
   const state = earthMode ? daylight(angle) : moonPhase(angle);
   const source = earthMode ? sources["day-night"] : sources["moon-phases"];
+  // Every learner-made change goes through here. Reset does not, so Reset can
+  // never count as having turned Earth.
+  const turn = (value: number) => {
+    setAngle(value);
+    if (earthMode) onObserve?.({ kind: "earth", state: daylight(value) });
+  };
   const update = (event: PointerEvent<SVGSVGElement>) => {
     const result = dragAngle(event, 180, 160);
-    if (result !== undefined) setAngle(result);
+    if (result !== undefined) turn(result);
   };
   return (
     <section className="activity-page" aria-labelledby="activity-title">
@@ -88,7 +109,9 @@ export default function Experiments({
             role="img"
             aria-label={
               earthMode
-                ? `Your marked place is at ${state.toLowerCase()}. Sunlight comes from the right.`
+                ? two
+                  ? `Place A, a round dot, is at ${pair.a.toLowerCase()}. Place B, a square, is at ${pair.b.toLowerCase()}. They are on opposite sides of Earth. Sunlight comes from the right.`
+                  : `Your marked place is at ${state.toLowerCase()}. Sunlight comes from the right.`
                 : `${state}. Move the Moon around Earth. Sunlight comes from the right.`
             }
             onPointerDown={(e) => {
@@ -163,9 +186,50 @@ export default function Experiments({
                   stroke="#fff5d8"
                   strokeWidth="3"
                 />
-                <text x="180" y="274" textAnchor="middle" fill="#f6edd9">
-                  Yellow dot = your place on Earth
+                {two && (
+                  <>
+                    <text
+                      x={marker.x}
+                      y={marker.y + 4}
+                      textAnchor="middle"
+                      fontSize="12"
+                      fontWeight="800"
+                      fill="#3a2a05"
+                    >
+                      A
+                    </text>
+                    <rect
+                      x={markerB.x - 10}
+                      y={markerB.y - 10}
+                      width="20"
+                      height="20"
+                      rx="3"
+                      fill="#e4f3ff"
+                      stroke="#1d4f78"
+                      strokeWidth="3"
+                    />
+                    <text
+                      x={markerB.x}
+                      y={markerB.y + 4}
+                      textAnchor="middle"
+                      fontSize="12"
+                      fontWeight="800"
+                      fill="#12324d"
+                    >
+                      B
+                    </text>
+                  </>
+                )}
+                <text x="180" y={two ? 268 : 274} textAnchor="middle" fill="#f6edd9">
+                  {two
+                    ? "A = round yellow dot. B = square marker."
+                    : "Yellow dot = your place on Earth"}
                 </text>
+                {two && (
+                  <text x="180" y="288" textAnchor="middle" fill="#f6edd9">
+                    A and B are opposite places on Earth.
+                  </text>
+                )}
               </g>
             ) : (
               <g>
@@ -193,15 +257,26 @@ export default function Experiments({
             max="360"
             step="1"
             value={angle}
-            aria-valuetext={`${angle} degrees, ${state}`}
-            onChange={(e) => setAngle(Number(e.target.value))}
+            aria-valuetext={
+              two
+                ? `${angle} degrees, place ${pairText.replace(". B", ", place B")}`
+                : `${angle} degrees, ${state}`
+            }
+            onChange={(e) => turn(Number(e.target.value))}
           />
+          {two && (
+            <p className="diagram-tip">These buttons move place A.</p>
+          )}
           <div className="position-buttons">
             {(earthMode
               ? ["Noon", "Sunset", "Midnight", "Sunrise"]
               : ["New", "First quarter", "Full", "Last quarter"]
             ).map((name, i) => (
-              <button key={name} onClick={() => setAngle(i * 90)}>
+              <button
+                key={name}
+                aria-label={two ? `Place A at ${name.toLowerCase()}` : undefined}
+                onClick={() => turn(i * 90)}
+              >
                 {name}
               </button>
             ))}
@@ -224,9 +299,11 @@ export default function Experiments({
               <span>Moon as seen from Earth</span>
             </div>
           )}
-          <h3 aria-live="polite">{state}</h3>
+          <h3 aria-live="polite">{two ? pairText : state}</h3>
           <p>
-            {earthMode
+            {two
+              ? pairExplanation(pair.a, pair.b)
+              : earthMode
               ? state === "Day"
                 ? "Your place faces toward the Sun. Sunlight can reach it, so it is daytime."
                 : state === "Night"
@@ -238,12 +315,16 @@ export default function Experiments({
             <span aria-hidden="true">✦</span>
             <p>
               {earthMode
-                ? "Earth’s spin causes day and night. It does not need to travel all the way around the Sun to make a day."
+                ? two
+                ? "One Sun lights only the half of Earth that faces it. That is why two places can have day and night at the same time."
+                : "Earth’s spin causes day and night. It does not need to travel all the way around the Sun to make a day."
                 : "Moon phases are not usually Earth’s shadow. The Moon’s orbit is tilted, so it usually passes above or below that shadow."}
             </p>
           </div>
           <p className="small-note">
-            {earthMode
+            {two
+              ? "Two opposite places on the equator, simplified. Not a real local clock or seasonal model."
+              : earthMode
               ? "Simplified equator model. Real sunrise, sunset, and day length vary with location and season."
               : "Simplified northern view. The bright side can look turned around from other places. This model does not show eclipses."}{" "}
             Sizes and distances are not to scale.
@@ -259,13 +340,18 @@ export default function Experiments({
           <div className="action-row">
             <button
               className="button secondary"
-              onClick={() => setAngle(earthMode ? 0 : 90)}
+              onClick={() => {
+                setAngle(earthMode ? 0 : 90);
+                onObserve?.({ kind: "reset" });
+              }}
             >
               Reset experiment
             </button>
-            <button className="button primary" onClick={onPlay}>
-              {missionMode ? "Continue to the check" : "Try the quiz"} →
-            </button>
+            {!missionMode && onPlay && (
+              <button className="button primary" onClick={onPlay}>
+                Try the quiz →
+              </button>
+            )}
           </div>
         </div>
       </div>

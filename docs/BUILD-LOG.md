@@ -390,3 +390,316 @@ interrupted checks explicit. Add a brief explanation of the important code choic
   from 11.46/4000 to 17.82/4000, with free-plan usage 0/50 on December 1. These
   are the CLI's estimates, not a reconciled billing statement. The session ended
   normally after implementation and review.
+
+## December 1, 2026: Connected missions (Kiro session)
+
+- Tool: Kiro CLI, one agent, sequential work. Session
+  `sess_543a80a4-449d-44c5-a4eb-3fa62affb501`. Credits: not visible in this
+  session, so none are recorded. Branch `feature/connected-discovery-missions`
+  from 951871e. No commit, push, deploy, or sound was done in this turn.
+- Task: implement the reviewed brief: a mission per world, a prepared
+  scene-aware guide, supported intro questions, and a Frog, Lungs, Heart trail.
+- Spec: `.kiro/specs/connected-missions/` (requirements, design, tasks).
+- Files added: `src/learning/missions.ts`, `src/content/missions.ts`,
+  `src/content/connections.ts`, `src/components/Mission.tsx`,
+  `tests/missions.test.ts`, `tests/contextGuide.test.ts`.
+- Files changed: `App.tsx`, `Experiments.tsx`, `NatureLab.tsx`, `BodyLab.tsx`,
+  `WorldIntro.tsx`, `LearningTrail.tsx`, `DiscoveryCollection.tsx`,
+  `libraryGuide.ts`, `library.ts`, `progress.ts`, two CSS files, and docs.
+  `EarthMission.tsx` was replaced by the shared `Mission.tsx` (the Earth hints,
+  question, and explanation still come from `earthMission.ts`).
+- Checks run (before review fixes): `npm test` passed, 8 files and 57 tests (baseline was 33 in six
+  files). `npm run build` (type check, then production bundle) passed. A
+  temporary server-render smoke test confirmed the new screens render without
+  throwing, then was deleted. It is not a browser check.
+- Not run: any browser check. No browser tool was used, so drag and slider input,
+  focus movement, announcements, the retry flow in a real page, phone-width
+  layout, reduced motion, and production behavior are untested by Kiro and need
+  Codex or Afia review.
+- Design notes: wrong answers stay in Check with a hint; a correct answer moves to
+  a Discovery step. "Try again" remounts the activity and keeps the guess.
+  Intro questions use exact patterns, not keywords, so sleep and medical
+  questions stay unsupported. Lungs then Brain then Heart does not count.
+- Limits: no measured learning benefit, no full accessibility audit, no live AI,
+  no deployment.
+- Review corrections (Codex review, same day, local Kiro CLI session): Earth's
+  Check and award now need the scene to be at Night right now, so leaving Night
+  (Day, Sunrise, Sunset) relocks both until Night again, while past progress is
+  kept. Earth feedback describes the current state and says to turn back to
+  Night. The Lungs and Heart wording now says "In your body, the lungs move
+  oxygen into blood, and the heart pumps that blood to body parts." The retry
+  note says the guess is "kept for this attempt". Spec privacy wording and the
+  new docs' dates were corrected. The stale Night-then-Day test was replaced.
+- Checks after the corrections: `npm test` passed, 8 files and 59 tests.
+  `npm run build` passed. The temporary server-render test was not repeated.
+- Browser results: Codex reported that the three intro questions and the Earth
+  and Bee flows were checked. Final browser results are to be recorded
+  separately after QA finishes. Kiro ran no browser checks.
+
+## December 1, 2026: Connected missions final review (Codex)
+
+- Codex coordinated two independent source reviews and manually reviewed Kiro's
+  scoped reads and edits. Kiro implemented the missions, activity callbacks,
+  prepared guide, connections, specs, tests, and initial documentation. Kiro
+  applied the review corrections in the same local CLI session. No feature code
+  was produced in the attempted cloud session.
+- Codex fixed focus when a same-world topic link removes its clicked button,
+  then verified Lungs to Heart places focus on the new main content. Codex also
+  corrected a remaining content comment and stale code-guide descriptions.
+- Browser checks passed for welcome, the existing local profile, all three
+  intro questions, mission entries from intro/topic/trail, ungraded predictions,
+  real action gates, wrong-answer hints, retry resets, and completion. A repeated
+  wrong Earth answer focused its feedback heading. Earth replay kept its award.
+- Earth was tested with an actual drag, keyboard slider input, and presets.
+  Night unlocked the check; Noon, Sunrise, and Sunset relocked it and updated
+  feedback. Reset and a fresh retry could not complete the activity.
+- Bee pickup and delivery unlocked the check in order. Reset cleared both
+  action steps and the contextual explanation. Lungs then Brain then Heart
+  stayed locked; Lungs then Heart unlocked it. Body reset/retry returned to
+  Brain and cleared action proof. Wrong initial guesses still allowed completion.
+- The prepared guide described actual Bee and body events with source links.
+  Leaving the activity and returning to Ask produced the Try-first response.
+  The ordinary Lungs answer opened the body tour at Lungs. Frog to Lungs to
+  Heart showed the connection reasons and sources; the Lungs to Frog link stayed.
+- The existing Earth completion and Space quiz best score of 2/3 survived.
+  New Bee and Lungs completions appeared separately from visits and survived
+  a page reload. No profile or progress was cleared.
+- All three mission activity layouts fit at 320 pixels without horizontal
+  overflow. Desktop Bee layout fit at 1200 pixels. Prediction buttons measured
+  67 pixels high on the phone. Space's Pause control paused all 16 animated
+  elements inspected. Temporary viewport overrides were reset.
+- The built application on port 4180 passed profile entry and an Earth mission
+  through its completed discovery, with no production console errors. Temporary
+  development hot-reload diagnostics occurred while files and effect dependencies
+  changed; the finished development page was reloaded and checked again.
+- Final `npm test`: 59 passed in 8 files. `npm run build`: type check and bundle
+  passed. Screenshots were saved outside Git; the tested development preview was
+  left open. The temporary production browser tab was closed.
+- Observed Kiro CLI estimates: implementation turn 15.72 credits, review turn
+  1.90 credits, displayed session total 17.76. These are CLI estimates.
+- Limits: no operating-system reduced-motion toggle, full accessibility audit,
+  child learning-benefit study, or slow-laptop benchmark was performed. The guide
+  remains prepared text. Public deployment and the submission video are pending.
+
+## December 1: Adaptive Earth coach, phase one (Kiro CLI)
+
+- Task: read the current app, missions, tests, and docs, then write the spec.
+- Files: `.kiro/specs/adaptive-earth/requirements.md`, `design.md`, `tasks.md`.
+- Checks: none run. No feature code was written, so tests and build were not run.
+- Credits: not visible to me in this session, so no estimate is recorded.
+- Next: Codex reviews the spec, then sends the first implementation task.
+
+### Implementation (Kiro CLI, tasks 1 to 7)
+
+- Codex review corrections applied: coaching decides the scene state before any
+  question, so no dark-dot question can appear at Day, an edge, or before an
+  action; `nextRetryReason` keeps the reason with no new check answer, replaces it
+  on a wrong one, clears it on a correct one; Reset clears scene proof only;
+  both marker states come from real angles through `twoPlaces`; child-friendly
+  wrong options ("B has night too", "The Sun switches off everywhere"); diagram
+  described as two opposite equator places, simplified and not to scale.
+- Files: `src/science/geometry.ts`, `src/learning/earthCoach.ts`,
+  `src/learning/mystery.ts`, `src/content/mystery.ts`, `src/components/Mystery.tsx`,
+  `Experiments.tsx` (`showTwoPlaces`), `Mission.tsx`, `LearningTrail.tsx`,
+  `App.tsx`, `src/learning-ui.css`, `tests/adaptiveEarth.test.ts`, spec, README,
+  CODE-GUIDE, CONTENT, SUBMISSION.
+- Checks: `npm test` 84 passed in 9 files (59 earlier plus 25 new). `npm run build`
+  (`tsc --noEmit` and Vite) passed. No browser check was run by Kiro.
+- Credits: phase-one visible CLI estimate was 1.70 credits (turn and session).
+  Implementation turn estimate 5.24 credits; displayed session total 6.95. These
+  are CLI estimates reported by Codex from the visible display.
+- Task 8 (browser QA) is pending with Codex.
+
+### Review corrections (Kiro CLI)
+
+- Reflection text simplified (Earth and mystery) and the repeated "prepared" and
+  "not graded or saved" notes removed; the coaching card keeps its one label.
+- "see what your guess does" became "see what happens to your place".
+- `earthCoaching` checks the night guess explicitly. A missing or unknown guess
+  gets a neutral Sun question. New test covers null, 7, and -1.
+- Two-place explanation uses `pairExplanation(pair.a, pair.b)`, so 90 and 270
+  degrees describe both opposite boundaries. Presets are labeled as place A moves.
+- Mystery boilerplate trimmed. The spec design.md was rewritten as one coherent
+  document.
+- Checks: `npm test` 87 passed in 9 files; `npm run build` (type check and Vite)
+  passed. No network or model call was made and no secret file was read. Task 8
+  (browser QA) is still pending with Codex.
+
+## December 1: OpenAI Q&A guide (Kiro CLI, superseded interface)
+
+This records the first, canonical-request implementation. Afia subsequently
+asked for a conversational tutor that accepts her learners' own words. The
+implementation and privacy boundary below belong to that earlier version.
+
+- Task: write `.kiro/specs/live-guide/` and implement the reviewed design.
+- Files added: `src/guide/liveGuide.ts`, `src/guide/aiClient.ts`,
+  `src/components/AiExplain.tsx`, `server/openai.ts`, `server/budget.ts`,
+  `server/service.ts`, `server/http.ts`, `server/vitePlugin.ts`,
+  `server/initBudget.ts`, `tests/guideServer.test.ts`, `tests/aiClient.test.ts`.
+  Edited: `src/App.tsx`, `src/learning-ui.css`, `src/styles.css` (44px Earth presets),
+  `src/components/LearningTrail.tsx` (mystery entry now visible on phones),
+  `vite.config.ts`, `tsconfig.json`, `package.json` (`@types/node` dev only,
+  `guide:init-budget`), `.gitignore`, and the docs.
+- Steering applied: dev-only `configureServer` (no preview), `service_tier:
+  "default"`, capped body read with timeout through the read, `organ.previous` in
+  cache keys, draft edits invalidate the AI section, fail-closed ledger with an
+  explicit initializer, stricter ledger rules, generic fallbacks for unexpected
+  failures, exact `application/json` media type, client race against a deadline,
+  child-friendly budget message, and the loading status outside the busy region.
+- Checks (fake key, fake transport, temporary files only): `npm test` 138 passed in
+  11 files; `npm run build` (type check and Vite) passed; the production bundle has
+  no `openai` or key text. Root also ran the tests and the init script.
+- I did NOT run a dev server, any HTTP call, or any live provider call. A command
+  that would have started a second server was rejected before it ran. I did not
+  read `.env*` or any key file. Codex owns live API and browser checks.
+- Credits: the preceding adaptive correction turn estimate was 3.09 credits and
+  the displayed session total 10.05. The canonical live-guide turn estimate was
+  17.97 credits, with a displayed session total 28.03. These are visible CLI
+  estimates recorded by Codex, not an API bill.
+- Remaining: Ask screen browser and accessibility checks, live answer review, and
+  human review of AI wording. Task 8 of `adaptive-earth` was checked by Codex in a
+  browser (not a full audit).
+
+### Codex review and live checks of the superseded version
+
+- Root reran the 138 fake-only tests. Three adult developer science requests
+  reached the real provider: two Earth explanations and one Bee explanation.
+  The ignored ledger recorded three requests, 12 cents conservatively reserved,
+  and an estimated token cost of $0.0039. The estimate is not an invoice.
+- A repeated canonical Earth context reused the cache. Switching to Moon during
+  an Earth request dropped the stale result; returning to Earth reused the
+  completed backend cache. Topic source links, activity links, reading levels,
+  heading focus, and a 320-pixel Ask layout were checked.
+- Earth and mystery browser checks covered real-event gates, latest retry
+  misconception, reset, day/edge relocking, A/B geometry at 0/90/180/270 degrees,
+  keyboard slider input, reflection, retry, and no duplicate Collection award.
+  The phone trail mystery entry and 44-pixel presets were verified. Ordinary Moon
+  mode and welcome/profile entry still worked. No full accessibility audit,
+  screen-reader run, child learning study, or slow-laptop benchmark was performed.
+
+## December 1 to 2: Own-word science tutor
+
+- Afia changed the brief: learners can ask relevant questions in their own words,
+  request simpler clarification, and answer an optional understanding question.
+  Related general science beyond the printed passages is allowed, labeled as
+  AI background without a supporting catalog citation. The total API budget
+  remains $4; no additional dollar amount was authorized.
+- Kiro revised `.kiro/specs/live-guide/`, product/tech steering, and the shared
+  `src/guide/chat.ts` / `liveGuide.ts` contract. The guard checks all history roles
+  and was narrowed so ordinary science language such as "my brain remembers my
+  name" or "I live on Earth" is allowed. Its guard is partial, not anonymization.
+- Kiro's server rewrite stalled and was cancelled before it saved. Codex finished
+  the server/client/UI integration and tests using the shared contract and the
+  earlier Kiro budget/HTTP scaffolding. No Kiro real-provider call or second
+  live server was allowed. The CLI session was closed after cancellation.
+- Visible Kiro estimates for the revised design turns: 2.32 and 2.45 credits,
+  followed by 4.04 for the interrupted backend turn. Final displayed session
+  total: 36.85. These are CLI estimates. Cancelled work is not counted as a
+  completed implementation or successful check.
+- The client shows a topic chat beside Explore, Activities, and guided missions,
+  plus a nine-topic selector on Ask. The body chat follows the displayed organ.
+  Mystery chat is general Earth chat; it does not claim access to its private
+  second-marker state. The chat remembers recent turns only while mounted.
+- An explicit Send transmits the science message and bounded recent chat to
+  OpenAI. Profiles, nickname, age, progress, and identifiers are excluded. Drafts
+  remain in page memory, cancellation preserves them, and completed stale replies
+  cannot replace newer context. No question history is saved to localStorage,
+  logs, cookies, or disk. Server cache uses a bounded, expiring hash key.
+- `store: false` is not Zero Data Retention. A public child-facing AI release
+  still needs provider under-13/ZDR and privacy review. The current service runs
+  only on a local development server. Static preview offers checked facts and a
+  readable fallback. Structured output and allowed references do not establish
+  factual accuracy.
+- Combined verification on December 2: `npm test` passed 144 tests in 12 files;
+  `npm run build` passed TypeScript and the production bundle. Fake transports
+  cover request/response bounds, history, privacy, scene matching, cancellation,
+  timeouts including body reads, cache identity/expiry, admission, and fail-closed
+  budget behavior. The earlier 138-test result is historical.
+- Final source review found and corrected two concrete problems. The contact
+  guard no longer blocks "What does my cell do?". Global Ask uses the displayed
+  mission topic, including the starting Brain and a later selected Heart, rather
+  than always using the Lungs mission's name. The latter is updated by an effect,
+  not a state update during rendering.
+- Adult developer live chat checks: free Earth phrasing produced a checked
+  explanation and an optional understanding question. Answering "The Sun switches
+  on again?" produced a contextual correction without a mastery claim. "Why is
+  Earth round?" returned labeled general background without supporting source
+  links. Actual Earth Night input produced the matching scene explanation.
+  The short reading level gave a simple Heart explanation after the Lungs/Heart
+  tour. Repeating the first full context reused its cached reply.
+- Browser checks: intro question prefill made no request; the global selector
+  exposed all nine topics; a topic change retained a draft; body reset matched
+  Brain; the mission's Try step initially matched Brain and later Heart, and
+  global Ask preserved Heart. Earth scene change canceled a waiting reply, kept
+  the draft, and kept focus on the changed control. Reply focus and keyboard Send
+  worked. At 320 pixels there was no horizontal overflow; selector, textarea,
+  Send, and reading controls were at least 44 pixels high. A full preview screenshot
+  was saved outside Git, the viewport override reset, and the tab left open.
+- Six new provider requests were made, including one canceled UI reply. The same
+  unchanged ledger now records nine requests total, 36 cents conservatively
+  reserved, 5,634 input tokens, 744 output tokens, and estimated cost $0.018708.
+  The cost estimate is not an invoice; cancellation does not refund a reservation.
+- Secret scan: the private key file is mode 600 and excluded from Git, as is the
+  counter ledger. The actual key was absent from public source files and the
+  production build. The browser build contained neither the server key variable
+  nor the provider endpoint. No key was printed or passed to Kiro or agents.
+- Limits remain: scoped checks, no full accessibility audit or screen-reader run,
+  no human science review, child learning study, or slow-laptop benchmark. Live
+  chat remains local only. Public hosting, provider/privacy review for children,
+  default-branch finalization, and the YouTube demo are still pending.
+
+## December 2: Vercel preparation and private adult reviewer demo
+
+- Afia selected Vercel hosting and a private live AI demo for adult judges.
+  Public lessons, activities, and missions remain available without a code.
+- Codex prepared `api/guide.ts`, the Web Request adapter, `vercel.json`, and
+  `.vercelignore`. Node 22 is pinned. The access check precedes body reading,
+  request parsing, and provider/budget initialization. The incoming body is
+  capped at 24 KiB and ten seconds. The combined body, reservation, and provider
+  deadlines fit inside the configured 30-second function limit.
+- Codex added the native password/checkbox review form. The code is kept in App
+  memory, sent only in the private endpoint header, and omitted from model input,
+  profile storage, progress, and logs. Saving access does not send a question.
+  Forgetting it clears the conversation and preserves an unsent draft. This is
+  an adult reviewer affirmation, not identity or age verification.
+- A temporary localhost 5190 QA server used the real Web adapter with an
+  injected fake guide, no env files, no budget files, and no provider calls.
+  Anonymous Send returned 403 with zero fake replies; adding a code made no
+  request; explicit Send produced one visibly labelled offline QA reply; Forget
+  review code cleared the transcript and kept the draft. Sending after exit
+  again returned 403, with the fake reply count still one.
+- At 320 pixels, document width matched viewport width. The password field,
+  adult checkbox, and access button fit. The viewport was reset, a proof image
+  saved outside Git, and the temporary QA tab/server closed. A small final
+  source refinement focuses the composer after using or forgetting a code.
+- Codex implemented an atomic Redis reservation/usage ledger and an explicit
+  migration helper. The permanent migration marker prevents creating a fresh
+  budget after the counter is removed. The CLI requires confirmation that the
+  local server is stopped, probes port 5180, and renames the local counter on
+  confirmed migration. Local initialization and requests refuse that marker.
+- Final checks: 188 tests in 15 files passed, plus typecheck and production build.
+  Transport tests use fakes. Lua preservation and concurrency tests use isolated
+  temporary Redis processes on Unix sockets with TCP disabled, then clean up.
+- Read-only reviews corrected a client/server timeout mismatch. The client now
+  allows 32 seconds for the Vercel handler's bounded work and network overhead.
+  No remaining material source issue was found; actual Vercel behavior still
+  needs a deployed probe.
+- The local counter remains unchanged at nine provider requests, 36 cents
+  reserved, and $0.018708 estimated inference cost. No real provider or Upstash
+  request was made during this preparation. The private key remains ignored,
+  mode 600, and absent from the public source and browser build.
+- Prepared `docs/DEVPOST-DRAFT.md`, `docs/DEMO-SCRIPT.md`, and `docs/DEPLOYMENT.md`.
+  The proposed first-person story needs Afia's review. The video must show the
+  actual deployed behavior; no video was rendered or uploaded.
+- Vercel's existing GitHub sign-in worked and its Hobby account can import the
+  public repository. The direct feature-branch URL was rejected, so default-
+  branch finalization or a confirmed alternate deployment path remains pending.
+  No project was created and no Deploy button was pressed.
+- Kiro use for this deployment preparation: none. Its earlier substantial
+  features and actual CLI contributions remain documented above. No additional
+  Kiro credit use is claimed.
+- Still pending: final source/default branch approval, Vercel secret storage,
+  free Redis account/database setup, real budget migration, public URL checks,
+  recording and public YouTube upload, and final Devpost submission. Maintain
+  free judge access through January 29, 2027. No public AI launch for children,
+  full accessibility audit, or legal-compliance claim is made.

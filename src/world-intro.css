@@ -318,3 +318,39 @@
     flex: 1 1 100%;
   }
 }
+
+/* The intro question opens the prepared guide. */
+.world-intro-question .world-intro-ask {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 800;
+  line-height: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: left;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.world-intro-question .world-intro-ask:hover {
+  color: #913b10;
+}
+.world-intro-question .world-intro-ask:focus-visible {
+  outline: 3px solid #913b10;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.world-intro-question .world-intro-ask span {
+  display: inline;
+  margin: 0;
+  font-size: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  color: inherit;
+}

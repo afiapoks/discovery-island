@@ -276,6 +276,13 @@ export const topics: Record<
   },
 };
 
+/** The question shown in each world's entrance. Each one has a prepared answer. */
+export const introQuestions: Record<WorldId, string> = {
+  space: "Why does night happen if the Sun keeps shining?",
+  animals: "How does a bee help a flower?",
+  body: "How do your heart, lungs, and brain work as a team?",
+};
+
 export const passages = [
   {
     id: "earth-rotation",
@@ -363,6 +370,17 @@ export const passages = [
     detail: topics.lungs.detail,
   },
   {
+    id: "body-team",
+    world: "body",
+    title: "How the body team works together",
+    sourceIds: ["heart", "lungs", "brain"],
+    activityId: "body-tour",
+    short:
+      "The brain helps control breathing. The lungs move oxygen into blood. The heart pumps that blood around the body.",
+    detail:
+      "The lungs move oxygen from air into blood, and the heart pumps that blood to cells around your body. The brain stem helps control basic functions such as breathing and heart rate. Each part has its own job, and they work together.",
+  },
+  {
     id: "brain-team",
     world: "body",
     title: topics.brain.title,
@@ -386,6 +404,7 @@ export const guideQuestions: { passageId: PassageId; question: string }[] = [
   { passageId: "heart-pump", question: topics.heart.question },
   { passageId: "lung-exchange", question: topics.lungs.question },
   { passageId: "brain-team", question: topics.brain.question },
+  { passageId: "body-team", question: introQuestions.body },
 ];
 
 export type QuizQuestion = {

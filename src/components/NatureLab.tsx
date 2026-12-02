@@ -6,6 +6,7 @@ import {
   type ActivityId,
 } from "../content/library";
 import { lifeCycles, type CycleId } from "../content/lifeCycles";
+import type { Observation } from "../learning/missions";
 import TopicArt from "./TopicArt";
 
 function StageDrawing({ drawing }: { drawing: string }) {
@@ -137,7 +138,11 @@ function LifeCycle({ id }: { id: CycleId }) {
   );
 }
 
-function Pollination() {
+function Pollination({
+  onObserve,
+}: {
+  onObserve?: (observation: Observation) => void;
+}) {
   const [step, setStep] = useState(0);
   const explanations = [
     "A bee visits a flower for food. Start its trip.",
@@ -224,12 +229,26 @@ function Pollination() {
           vary.
         </p>
         <div className="action-row">
-          <button className="button secondary" onClick={() => setStep(0)}>
+          <button
+            className="button secondary"
+            onClick={() => {
+              setStep(0);
+              onObserve?.({ kind: "reset" });
+            }}
+          >
             Reset flower trail
           </button>
           <button
             className="button primary"
-            onClick={() => setStep(step === 2 ? 0 : step + 1)}
+            onClick={() => {
+              if (step === 2) {
+                setStep(0);
+                onObserve?.({ kind: "reset" });
+              } else {
+                setStep(step + 1);
+                onObserve?.({ kind: "bee", step: (step + 1) as 1 | 2 });
+              }
+            }}
           >
             {
               ["Visit flower one", "Visit flower two", "Try the trip again"][
@@ -256,11 +275,29 @@ export default function NatureLab({
   activity,
   onChange,
   onPlay,
+  onObserve,
+  missionMode = false,
 }: {
   activity: ActivityId;
   onChange: (id: ActivityId) => void;
-  onPlay: () => void;
+  onPlay?: () => void;
+  /** Called from real button clicks only, never on mount. */
+  onObserve?: (observation: Observation) => void;
+  /** Mission: show only the flower trail, with no tabs or quiz button. */
+  missionMode?: boolean;
 }) {
+  if (missionMode)
+    return (
+      <section className="activity-page" aria-labelledby="nature-title">
+        <div className="section-top">
+          <div>
+            <p className="eyebrow">The living meadow</p>
+            <h2 id="nature-title">Little lives. Big changes.</h2>
+          </div>
+        </div>
+        <Pollination onObserve={onObserve} />
+      </section>
+    );
   return (
     <section className="activity-page" aria-labelledby="nature-title">
       <div className="section-top">
@@ -284,16 +321,18 @@ export default function NatureLab({
         </div>
       </div>
       {activity === "pollination" ? (
-        <Pollination />
+        <Pollination onObserve={onObserve} />
       ) : (
         <LifeCycle
           key={activity}
           id={activity === "frog-cycle" ? "frog-cycle" : "butterfly-cycle"}
         />
       )}
-      <button className="button secondary lab-quiz" onClick={onPlay}>
-        Try the Animals quiz →
-      </button>
+      {onPlay && (
+        <button className="button secondary lab-quiz" onClick={onPlay}>
+          Try the Animals quiz →
+        </button>
+      )}
     </section>
   );
 }

@@ -1,7 +1,5 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
-  guideQuestions,
-  passages,
   activities,
   worlds,
   sources,
@@ -11,7 +9,15 @@ import {
   type TopicId,
   type WorldId,
 } from "./content/library";
-import { answerFromLibrary, maxQuestionLength } from "./guide/libraryGuide";
+import {
+  isMissionTopic,
+  observationWorld,
+  type MissionTopic,
+  type Observation,
+  type BodyPart,
+} from "./learning/missions";
+import { missions, worldMission } from "./content/missions";
+import { connections } from "./content/connections";
 import SpaceScene from "./components/SpaceScene";
 import WorldScene from "./components/WorldScene";
 import WorldIntro from "./components/WorldIntro";
@@ -20,7 +26,9 @@ import NatureLab from "./components/NatureLab";
 import BodyLab from "./components/BodyLab";
 import Experiments from "./components/Experiments";
 import Quiz from "./components/Quiz";
-import EarthMission from "./components/EarthMission";
+import Mission from "./components/Mission";
+import Mystery from "./components/Mystery";
+import TopicChat from "./components/TopicChat";
 import LearningTrail from "./components/LearningTrail";
 import DiscoveryCollection from "./components/DiscoveryCollection";
 import DiscoveryIcon, { type IconName } from "./components/DiscoveryIcon";
@@ -49,6 +57,7 @@ type View =
   | "ask"
   | "play"
   | "mission"
+  | "mystery"
   | "collection";
 
 const navigation: { view: View; label: string; icon: IconName }[] = [
@@ -66,33 +75,51 @@ export default function App() {
   const [world, setWorld] = useState<WorldId>("space");
   const [topicId, setTopicId] = useState<TopicId>("earth");
   const [activity, setActivity] = useState<ActivityId>("day-night");
+  const [missionTopic, setMissionTopic] = useState<MissionTopic>("earth");
+  const [missionChatTopic, setMissionChatTopic] = useState<TopicId>("earth");
+  const [bodyPart, setBodyPart] = useState<BodyPart>("brain");
+  const [chatTopicId, setChatTopicId] = useState<TopicId>("earth");
+  // A draft is kept only in this page's memory, including across a canceled reply.
+  const [chatDraft, setChatDraft] = useState("");
+  // The adult review code lasts only until this page closes or is reloaded.
+  const [reviewCode, setReviewCode] = useState("");
+  // The latest real thing the learner did in an activity. It lives only in this
+  // page's memory, is never saved, and is cleared when the scene goes away.
+  const [observation, setObservation] = useState<Observation | null>(null);
   const [level, setLevel] = useState<ReadingLevel>(profile?.level ?? "short");
   const [progress, setProgress] = useState(readProgress);
   const visited = progress.visited;
-  const [question, setQuestion] = useState("");
-  const [asked, setAsked] = useState<string | null>(null);
-  const answerHeading = useRef<HTMLHeadingElement>(null);
   const mainContent = useRef<HTMLElement>(null);
+  const askHeading = useRef<HTMLHeadingElement>(null);
   // True after the first profile entry, so later profile edits skip the intro.
   const enteredApp = useRef(false);
   const topic = topics[topicId];
   const topicIds = worlds[world].topicIds;
-  const answer = asked === null ? null : answerFromLibrary(asked, level);
-  const guideWorld =
-    passages.find((passage) => passage.id === answer?.passageId)?.world ??
-    world;
+  // An observation from another world can never describe this one.
+  const sceneContext =
+    observation && observationWorld(observation) === world
+      ? observation
+      : undefined;
   useEffect(() => {
     window.scrollTo(0, 0);
-    // The mission manages its own step-heading focus, including in production.
-    // The mission and the world intro manage their own heading focus.
-    if (view !== "ask" && view !== "mission" && view !== "intro")
+    // Topic links can remove the clicked button, so focus the new content too.
+    // Missions, the guide, and world intros manage their own heading focus.
+    if (
+      view !== "ask" &&
+      view !== "mission" &&
+      view !== "mystery" &&
+      view !== "intro"
+    )
       mainContent.current?.focus({ preventScroll: true });
-  }, [view, world, entry]);
+  }, [view, world, entry, topicId]);
   useEffect(() => {
-    // A selected suggestion disappears from the list. Keep keyboard focus on
-    // its result rather than letting it fall back to the page body.
-    if (view === "ask" && asked !== null) answerHeading.current?.focus();
-  }, [asked, view]);
+    if (view === "ask" && entry === "app") askHeading.current?.focus({ preventScroll: true });
+  }, [view, entry]);
+  useEffect(() => {
+    // Leaving the activity ends what the guide may say about it. The Ask page
+    // keeps it, so a learner can ask about what they just tried.
+    if (view !== "ask") setObservation(null);
+  }, [view]);
   useEffect(() => {
     try {
       window.localStorage.setItem(progressKey, JSON.stringify(progress));
@@ -100,17 +127,22 @@ export default function App() {
       // Browsers that block storage can still use progress for this visit.
     }
   }, [progress]);
+  const observe = (next: Observation) => {
+    setObservation(next.kind === "reset" ? null : next);
+    if (next.kind === "organ") setBodyPart(next.part);
+    else if (next.kind === "reset" && world === "body") setBodyPart("brain");
+  };
   const tryActivity = (id: ActivityId, preferredTopic?: TopicId) => {
+    setObservation(null);
     const destination = activities[id].world;
     setWorld(destination);
     const activityTopic =
       worlds[destination].topicIds.find(
         (topic) => topics[topic].activity === id,
       ) ?? worlds[destination].topicIds[0];
-    setTopicId(
-      preferredTopic ??
-        (topics[topicId].activity === id ? topicId : activityTopic),
-    );
+    const selected = preferredTopic ?? (topics[topicId].activity === id ? topicId : activityTopic);
+    setTopicId(selected);
+    if (destination === "body") setBodyPart(selected as BodyPart);
     setActivity(id);
     setView("try");
   };
@@ -118,6 +150,7 @@ export default function App() {
     setWorld(topics[id].world);
     setTopicId(id);
     setActivity(topics[id].activity);
+    if (topics[id].world === "body") setBodyPart(id as BodyPart);
     setProgress((current) =>
       current.visited.includes(id)
         ? current
@@ -128,19 +161,28 @@ export default function App() {
     pickTopic(id);
     setView("explore");
   };
-  const startEarthMission = () => {
-    pickTopic("earth");
+  const startMission = (id: MissionTopic) => {
+    pickTopic(id);
+    setObservation(null);
+    setMissionTopic(id);
+    setMissionChatTopic(id);
     setView("mission");
   };
-  // completeTopic returns the same object if Earth is already complete, so a
-  // replay cannot award the discovery twice.
-  const completeEarth = () =>
-    setProgress((current) => completeTopic(current, "earth"));
+  // completeTopic returns the same object if the topic is already complete, so
+  // a replay cannot award a discovery twice.
+  const startMystery = () => {
+    setWorld("space");
+    setObservation(null);
+    setView("mystery");
+  };
+  const completeMission = (id: MissionTopic) =>
+    setProgress((current) => completeTopic(current, id));
   const openWorld = (id: WorldId) => {
     setWorld(id);
     const first = worlds[id].topicIds[0];
     setTopicId(first);
     setActivity(topics[first].activity);
+    if (id === "body") setBodyPart(first as BodyPart);
     setView("intro");
   };
   const finishQuiz = (id: WorldId, score: number) =>
@@ -151,15 +193,24 @@ export default function App() {
         [id]: Math.max(current.checkpoints[id] ?? 0, score),
       },
     }));
-  const ask = (text: string) => {
-    setQuestion(text);
-    setAsked(text);
+  const ask = (text?: string, selected: TopicId = topicId) => {
+    setChatTopicId(selected);
+    if (text !== undefined) setChatDraft(text);
     setView("ask");
   };
-  const submit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (question.trim()) setAsked(question);
-  };
+  const renderChat = (selected: TopicId, scene?: Observation, scope: string = view) => (
+    <TopicChat
+      key={`${scope}:${selected}`}
+      topicId={selected}
+      level={level}
+      observation={scene}
+      draft={chatDraft}
+      onDraftChange={setChatDraft}
+      reviewCode={reviewCode}
+      onReviewCodeChange={setReviewCode}
+      onActivity={(id) => tryActivity(topics[id].activity, id)}
+    />
+  );
   const enterProfile = (next: LearnerProfile) => {
     try {
       window.localStorage.setItem(profileKey, JSON.stringify(next));
@@ -214,11 +265,18 @@ export default function App() {
                 view === item.view ||
                 (item.view === "home" && view === "explore") ||
                 (item.view === "learn" &&
-                  (view === "play" || view === "mission" || view === "intro"))
+                  (view === "play" ||
+                    view === "mission" ||
+                    view === "mystery" ||
+                    view === "intro"))
                   ? "page"
                   : undefined
               }
-              onClick={() => setView(item.view)}
+              onClick={() => {
+                if (item.view === "ask") ask(undefined, view === "mystery" ? "earth" : view === "mission" ? missionChatTopic : world === "body" && view === "try" ? bodyPart : topicId);
+                else if (item.view === "try") tryActivity(activity, topicId);
+                else setView(item.view);
+              }}
             >
               <DiscoveryIcon name={item.icon} />
               <span>{item.label}</span>
@@ -278,6 +336,8 @@ export default function App() {
               progress={progress}
               onTopic={openTopic}
               onQuiz={() => setView("play")}
+              onMission={() => startMission(worldMission[world])}
+              onMystery={startMystery}
             />
           )}
           {view === "intro" && (
@@ -285,6 +345,8 @@ export default function App() {
               key={world}
               world={world}
               onEnter={() => setView("learn")}
+              onAsk={(text) => ask(text, worldMission[world])}
+              onMission={() => startMission(worldMission[world])}
             />
           )}
           {view === "collection" && (
@@ -301,7 +363,9 @@ export default function App() {
               onTopic={openTopic}
             />
           )}
-          {(["explore", "try", "ask", "play", "mission"] as View[]).includes(
+          {(
+            ["explore", "try", "ask", "play", "mission", "mystery"] as View[]
+          ).includes(
             view,
           ) && (
             <div className="world-navigation">
@@ -313,7 +377,9 @@ export default function App() {
                 {view === "play"
                   ? "Checkpoint"
                   : view === "mission"
-                    ? "Earth mission"
+                    ? `${missions[missionTopic].title} mission`
+                    : view === "mystery"
+                      ? "One Sun, two places"
                     : view === "ask"
                       ? "Library guide"
                       : topics[topicId].name}
@@ -381,6 +447,7 @@ export default function App() {
                     </div>
                   </div>
                   <p className="topic-explanation">{topic[level]}</p>
+                  {renderChat(topicId, undefined, "explore")}
                   <div className="wonder-note">
                     <span aria-hidden="true">✦</span>
                     <p>What would happen if you could move it yourself?</p>
@@ -396,12 +463,13 @@ export default function App() {
                         : "Discover the Moon’s phases"}{" "}
                     →
                   </button>
-                  {topicId === "earth" && (
+                  {isMissionTopic(topicId) && (
                     <button
                       className="button secondary full"
-                      onClick={startEarthMission}
+                      onClick={() => startMission(topicId)}
                     >
-                      Start the Earth mission →
+                      Start the mission: {missions[topicId].title} →
+                      {isCompleted(progress, topicId) && " (finished)"}
                     </button>
                   )}
                   <button
@@ -430,14 +498,51 @@ export default function App() {
                   )}
                   <div className="topic-detour">
                     <p className="eyebrow">Follow your curiosity</p>
-                    <button
-                      className="text-button"
-                      onClick={() => openTopic(topic.related)}
-                    >
-                      Discover {topics[topic.related].name}{" "}
-                      <span>· {worlds[topics[topic.related].world].name}</span>{" "}
-                      ↗
-                    </button>
+                    {!connections.some(
+                      (link) =>
+                        link.from === topicId && link.to === topic.related,
+                    ) && (
+                      <button
+                        className="text-button"
+                        onClick={() => openTopic(topic.related)}
+                      >
+                        Discover {topics[topic.related].name}{" "}
+                        <span>
+                          · {worlds[topics[topic.related].world].name}
+                        </span>{" "}
+                        ↗
+                      </button>
+                    )}
+                    {connections
+                      .filter((link) => link.from === topicId)
+                      .map((link) => (
+                        <div className="connection-card" key={link.to}>
+                          <p>{link.reason}</p>
+                          <button
+                            className="text-button"
+                            onClick={() => openTopic(link.to)}
+                          >
+                            Discover {topics[link.to].name}{" "}
+                            <span>
+                              · {worlds[topics[link.to].world].name}
+                            </span>{" "}
+                            ↗
+                          </button>
+                          <span className="connection-sources">
+                            {link.sources.map((id) => (
+                              <a
+                                key={id}
+                                className="source-link"
+                                href={sources[id].url}
+                                target="_blank"
+                                rel="noreferrer"
+                              >
+                                {sources[id].title} ↗
+                              </a>
+                            ))}
+                          </span>
+                        </div>
+                      ))}
                   </div>
                 </aside>
               </div>
@@ -474,6 +579,7 @@ export default function App() {
               activity={activity}
               onChange={tryActivity}
               onPlay={() => setView("play")}
+              onObserve={observe}
             />
           )}
           {view === "try" && world === "animals" && (
@@ -481,6 +587,7 @@ export default function App() {
               activity={activity}
               onChange={tryActivity}
               onPlay={() => setView("play")}
+              onObserve={observe}
             />
           )}
           {view === "try" && world === "body" && (
@@ -489,18 +596,27 @@ export default function App() {
               start={topicId}
               level={level}
               onPlay={() => setView("play")}
+              onObserve={observe}
             />
           )}
+          {view === "try" && renderChat(world === "body" ? bodyPart : topicId, sceneContext, "try")}
           {view === "mission" && (
-            <EarthMission
+            <Mission
+              key={missionTopic}
+              topic={missionTopic}
               level={level}
               onLevel={setLevel}
-              completed={isCompleted(progress, "earth")}
-              onComplete={completeEarth}
+              completed={isCompleted(progress, missionTopic)}
+              onComplete={completeMission}
               onCollection={() => setView("collection")}
               onTrail={() => setView("learn")}
+              onObserve={observe}
+              onMystery={startMystery}
+              renderChat={(selected, scene, step) => renderChat(selected, scene, `mission:${step}`)}
+              onChatTopicChange={setMissionChatTopic}
             />
           )}
+          {view === "mystery" && <Mystery onTrail={() => setView("learn")} renderChat={(step) => renderChat("earth", undefined, `mystery:${step}`)} />}
           {view === "play" && (
             <Quiz
               key={world}
@@ -514,121 +630,38 @@ export default function App() {
             <section className="guide-page" aria-labelledby="guide-title">
               <div className="guide-intro">
                 <p className="eyebrow">A question is a great place to start</p>
-                <h2 id="guide-title">What made you wonder?</h2>
-                <p>Find a science explanation, then try it for yourself.</p>
-                <span className="library-badge">
-                  Library guide · Prepared answers
-                </span>
-                <p className="small-note">
-                  These answers come from our Space, Animals, and Human Body
-                  library. This guide is not live AI.
-                </p>
+                <h1 id="guide-title" ref={askHeading} tabIndex={-1}>What are you curious about?</h1>
+                <p>Talk about what you are learning, in your own words.</p>
               </div>
-              <div className="guide-card">
-                <form onSubmit={submit}>
-                  <label htmlFor="discovery-question">Your question</label>
-                  <div className="question-row">
-                    <input
-                      id="discovery-question"
-                      value={question}
-                      maxLength={maxQuestionLength}
-                      placeholder="Why does the Moon change shape?"
-                      onChange={(e) => setQuestion(e.target.value)}
-                    />
-                    <button
-                      className="button primary"
-                      type="submit"
-                      disabled={!question.trim()}
-                    >
-                      Find an explanation →
-                    </button>
-                  </div>
-                </form>
+              <div className="chat-topic-controls">
+                <label htmlFor="chat-topic">Choose a science topic</label>
+                <select id="chat-topic" value={chatTopicId} onChange={(event) => {
+                  const next = event.target.value as TopicId;
+                  setChatTopicId(next);
+                  setWorld(topics[next].world);
+                  setTopicId(next);
+                  setActivity(topics[next].activity);
+                  setObservation(null);
+                  if (topics[next].world === "body") setBodyPart(next as BodyPart);
+                }}>
+                  {(Object.keys(worlds) as WorldId[]).map((id) => <optgroup key={id} label={worlds[id].name}>
+                    {worlds[id].topicIds.map((topic) => <option key={topic} value={topic}>{topics[topic].name}</option>)}
+                  </optgroup>)}
+                </select>
                 <div className="reading-control">
-                  <span>Reading level</span>
-                  <div className="segmented">
-                    <button
-                      aria-pressed={level === "short"}
-                      onClick={() => setLevel("short")}
-                    >
-                      Simply
-                    </button>
-                    <button
-                      aria-pressed={level === "detail"}
-                      onClick={() => setLevel("detail")}
-                    >
-                      A little more
-                    </button>
+                  <span>Tell me</span>
+                  <div className="segmented" role="group" aria-label="Explanation level">
+                    <button aria-pressed={level === "short"} onClick={() => setLevel("short")}>Simply</button>
+                    <button aria-pressed={level === "detail"} onClick={() => setLevel("detail")}>A little more</button>
                   </div>
-                </div>
-                {answer && (
-                  <div className="guide-answer" role="status">
-                    <p className="eyebrow">
-                      {answer.supported
-                        ? "Related library explanation"
-                        : "Outside our checked library"}
-                    </p>
-                    <h3 ref={answerHeading} tabIndex={-1}>
-                      {answer.title}
-                    </h3>
-                    <p>{answer.text}</p>
-                    <div className="guide-sources">
-                      {answer.sourceIds.map((id) => (
-                        <a
-                          key={id}
-                          className="source-link"
-                          href={sources[id].url}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          {sources[id].title} ↗
-                        </a>
-                      ))}
-                    </div>
-                    {answer.activityId && (
-                      <button
-                        className="button secondary"
-                        onClick={() => {
-                          const relatedTopic = (
-                            Object.keys(topics) as TopicId[]
-                          ).find(
-                            (id) =>
-                              answer.sourceIds.includes(topics[id].source) &&
-                              topics[id].activity === answer.activityId,
-                          );
-                          tryActivity(answer.activityId!, relatedTopic);
-                        }}
-                      >
-                        Try a related activity →
-                      </button>
-                    )}
-                  </div>
-                )}
-                <p className="eyebrow question-prompt">
-                  {answer?.supported
-                    ? "Keep exploring"
-                    : "Or follow one of these questions"}
-                </p>
-                <div className="suggested-questions">
-                  {guideQuestions
-                    .filter((item) => item.passageId !== answer?.passageId)
-                    .filter(
-                      (item) =>
-                        passages.find(
-                          (passage) => passage.id === item.passageId,
-                        )?.world === guideWorld,
-                    )
-                    .map((item) => (
-                      <button
-                        key={item.passageId}
-                        onClick={() => ask(item.question)}
-                      >
-                        {item.question}
-                        <span aria-hidden="true">↗</span>
-                      </button>
-                    ))}
                 </div>
               </div>
+              {renderChat(chatTopicId, sceneContext, "ask")}
+              <details className="chat-checked-facts">
+                <summary>Read checked facts about {topics[chatTopicId].name}</summary>
+                <p>{topics[chatTopicId][level]}</p>
+                <a className="source-link" href={sources[topics[chatTopicId].source].url} target="_blank" rel="noreferrer">{sources[topics[chatTopicId].source].title} ↗</a>
+              </details>
             </section>
           )}
         </main>

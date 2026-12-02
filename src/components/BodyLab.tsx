@@ -5,22 +5,38 @@ import {
   type ReadingLevel,
   type TopicId,
 } from "../content/library";
+import type { BodyPart, Observation } from "../learning/missions";
 import TopicArt from "./TopicArt";
 
-const team: TopicId[] = ["brain", "lungs", "heart"];
+const team: BodyPart[] = ["brain", "lungs", "heart"];
 
 export default function BodyLab({
   start,
   level,
   onPlay,
+  onObserve,
+  missionMode = false,
+  pathProgress = 0,
 }: {
   start: TopicId;
   level: ReadingLevel;
-  onPlay: () => void;
+  /** The quiz button. Not shown in a mission, which has its own Continue. */
+  onPlay?: () => void;
+  /** Called from real button clicks only, never on mount. */
+  onObserve?: (observation: Observation) => void;
+  /** Mission: show the Lungs then Heart path, and hide the quiz button. */
+  missionMode?: boolean;
+  /** How far along the mission path the learner is: 0, 1, or 2. */
+  pathProgress?: number;
 }) {
   const [part, setPart] = useState<TopicId>(
-    team.includes(start) ? start : "brain",
+    team.includes(start as BodyPart) ? start : "brain",
   );
+  // Every learner selection goes through here, so the mission sees real choices.
+  const choose = (next: BodyPart) => {
+    onObserve?.({ kind: "organ", part: next, previous: part as BodyPart });
+    setPart(next);
+  };
   const topic = topics[part];
   return (
     <section className="activity-page" aria-labelledby="body-lab-title">
@@ -38,7 +54,7 @@ export default function BodyLab({
               <button
                 key={id}
                 aria-pressed={part === id}
-                onClick={() => setPart(id)}
+                onClick={() => choose(id)}
               >
                 <TopicArt topic={id} size={95} />
                 <span>{topics[id].name}</span>
@@ -58,6 +74,24 @@ export default function BodyLab({
             <h3>{topic.title}</h3>
             <p>{topic[level]}</p>
           </div>
+          {missionMode && (
+            <ol className="body-path" aria-label="Your path through the body">
+              {(
+                [
+                  ["Brain", "where the tour starts", true],
+                  ["Lungs", "oxygen moves into blood", pathProgress >= 1],
+                  ["Heart", "pumps that blood around", pathProgress >= 2],
+                ] as const
+              ).map(([name, job, reached]) => (
+                <li key={name} className={reached ? "reached" : ""}>
+                  <strong>{name}</strong> <span>{job}</span>
+                  <span className="path-state">
+                    {reached ? "✓ reached" : "next"}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          )}
           <div className="body-connection">
             <p className="eyebrow">Working together</p>
             <p>
@@ -69,14 +103,17 @@ export default function BodyLab({
             <button
               className="button primary"
               onClick={() =>
-                setPart(team[(team.indexOf(part) + 1) % team.length])
+                choose(team[(team.indexOf(part as BodyPart) + 1) % team.length])
               }
             >
               Meet the next team member →
             </button>
             <button
               className="button secondary"
-              onClick={() => setPart("brain")}
+              onClick={() => {
+                setPart("brain");
+                onObserve?.({ kind: "reset" });
+              }}
             >
               Reset body tour
             </button>
@@ -89,9 +126,11 @@ export default function BodyLab({
           >
             {sources[topic.source].title} ↗
           </a>
-          <button className="button secondary lab-quiz" onClick={onPlay}>
-            Try the Human Body quiz →
-          </button>
+          {!missionMode && onPlay && (
+            <button className="button secondary lab-quiz" onClick={onPlay}>
+              Try the Human Body quiz →
+            </button>
+          )}
         </div>
       </div>
     </section>
