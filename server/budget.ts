@@ -2,7 +2,7 @@
  * SERVER ONLY. A local TOTAL spending ledger for ONE live server process.
  *
  * It holds counters and cost estimates only, never keys, prompts, or learner
- * data. It fails closed: if the file is missing, unreadable, corrupt, or lower
+ * data. It fails closed: if migrated, missing, unreadable, corrupt, or lower
  * than a total this process already saw (for example deleted and re-created),
  * every request is refused. Request handling never creates or resets the file.
  * Only `initBudget`, run on purpose outside the server, makes the first ledger.
@@ -10,7 +10,7 @@
  * This is not a distributed guarantee. A public multi-instance API needs shared
  * durable storage first.
  */
-import { rename, readFile, unlink, writeFile } from "node:fs/promises";
+import { lstat, rename, readFile, unlink, writeFile } from "node:fs/promises";
 
 export const totalLimitCents = 400;
 export const reserveCents = 4;
@@ -22,7 +22,7 @@ export type Budget = {
   record(usage: Usage): Promise<void>;
 };
 
-type Ledger = {
+export type Ledger = {
   version: 1;
   reservedCents: number;
   requests: number;
@@ -68,7 +68,7 @@ function validLedger(d: Record<string, unknown>): d is Ledger {
   );
 }
 
-function parseLedger(raw: string): Ledger | undefined {
+export function parseLedger(raw: string): Ledger | undefined {
   let data: unknown;
   try {
     data = JSON.parse(raw);
@@ -81,8 +81,23 @@ function parseLedger(raw: string): Ledger | undefined {
     : undefined;
 }
 
+async function wasMigrated(path: string): Promise<boolean> {
+  try {
+    await lstat(`${path}.migrated`);
+    return true;
+  } catch (error) {
+    if (error && typeof error === "object" && "code" in error && error.code === "ENOENT")
+      return false;
+    throw new Error("Cannot check whether the local budget was migrated.");
+  }
+}
+
 /** Explicit first-time setup. Refuses to overwrite an existing ledger. */
 export async function initBudget(path: string): Promise<void> {
+  // Migration leaves the former ledger here. Even with the local path gone,
+  // another empty local budget must not be created alongside the remote one.
+  if (await wasMigrated(path))
+    throw new Error("This budget was migrated; local initialization is disabled.");
   await writeFile(path, `${JSON.stringify(emptyLedger, null, 2)}\n`, {
     flag: "wx",
   });
@@ -102,6 +117,7 @@ export function createFileBudget(path: string): Budget {
   const load = async (): Promise<Ledger | undefined> => {
     let raw: string;
     try {
+      if (await wasMigrated(path)) return undefined;
       raw = await readFile(path, "utf8");
     } catch {
       return undefined;
@@ -117,7 +133,14 @@ export function createFileBudget(path: string): Budget {
     if (!validLedger(ledger as unknown as Record<string, unknown>)) return false;
     const temp = `${path}.${process.pid}.tmp`;
     try {
+      if (await wasMigrated(path)) return false;
       await writeFile(temp, `${JSON.stringify(ledger, null, 2)}\n`);
+      // The explicit migration requires stopping the local server. Checking
+      // again also refuses a marker created while this save was preparing.
+      if (await wasMigrated(path)) {
+        await unlink(temp).catch(() => undefined);
+        return false;
+      }
       await rename(temp, path);
       highest = Math.max(highest, ledger.reservedCents);
       return true;

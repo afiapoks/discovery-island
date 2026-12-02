@@ -65,6 +65,18 @@ describe("free-form chat client", () => {
     expect(sent[2].history).toEqual(longHistory.slice(-maxHistory));
   });
 
+  it("keeps the adult review code in its own header, outside the question and history", async () => {
+    const code = "offline-review-code-123456";
+    const calls: RequestInit[] = [];
+    const client = createChatClient({ fetchImpl: fake(async (_input, init) => { calls.push(init!); return good(); }) });
+    expect(await client.send(request, signal(), code)).toEqual({ status: "ok", reply });
+    expect(new Headers(calls[0].headers).get("x-discovery-demo-code")).toBe(code);
+    expect(JSON.parse(String(calls[0].body))).toEqual(request);
+    expect(String(calls[0].body)).not.toContain(code);
+    expect(await client.send(request, signal(), "invalid code")).toEqual({ status: "fallback", reason: "review-access" });
+    expect(calls).toHaveLength(1);
+  });
+
   it("sends matching real scene enums and rejects another topic's observation", async () => {
     const sent: ChatRequest[] = [];
     const client = createChatClient({ fetchImpl: fake(async (_input, init) => {
@@ -146,7 +158,7 @@ describe("free-form chat client", () => {
   });
 
   it("returns readable server failures, keeps static preview usable and never retries", async () => {
-    for (const reason of ["private", "budget", "busy", "timeout", "refused", "invalid", "unavailable", "not-configured"] as const) {
+    for (const reason of ["private", "budget", "busy", "timeout", "refused", "invalid", "unavailable", "not-configured", "review-access"] as const) {
       let calls = 0;
       const client = createChatClient({ fetchImpl: fake(async () => { calls += 1; return response({ ok: false, reason }, 503); }) });
       expect(await client.send(request, signal())).toEqual({ status: "fallback", reason });

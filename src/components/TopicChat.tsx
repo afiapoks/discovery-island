@@ -11,7 +11,7 @@ import {
   type ChatMessage,
   type ChatReply,
 } from "../guide/chat";
-import { chatClient } from "../guide/chatClient";
+import { chatClient, validReviewCode } from "../guide/chatClient";
 import { fallbackMessage, type FallbackReason } from "../guide/liveGuide";
 import type { Observation } from "../learning/missions";
 
@@ -24,6 +24,8 @@ export default function TopicChat({
   observation,
   draft,
   onDraftChange,
+  reviewCode,
+  onReviewCodeChange,
   onActivity,
 }: {
   topicId: TopicId;
@@ -31,6 +33,8 @@ export default function TopicChat({
   observation?: Observation;
   draft: string;
   onDraftChange: Dispatch<SetStateAction<string>>;
+  reviewCode: string;
+  onReviewCodeChange: (code: string) => void;
   onActivity: (topic: TopicId) => void;
 }) {
   const id = useId();
@@ -42,6 +46,11 @@ export default function TopicChat({
   const latestDraft = useRef(draft);
   latestDraft.current = draft;
   const previousContext = useRef(contextKey);
+  const latestAccess = useRef(reviewCode);
+  latestAccess.current = reviewCode;
+  const previousAccess = useRef(reviewCode);
+  const [codeDraft, setCodeDraft] = useState("");
+  const [adultReviewer, setAdultReviewer] = useState(false);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [pending, setPending] = useState<string | null>(null);
   const [note, setNote] = useState("");
@@ -54,6 +63,17 @@ export default function TopicChat({
   const loading = pending !== null;
 
   useEffect(() => () => controller.current?.abort(), []);
+  useEffect(() => {
+    if (previousAccess.current === reviewCode) return;
+    previousAccess.current = reviewCode;
+    controller.current?.abort();
+    controller.current = null;
+    setPending(null);
+    setTurns([]);
+    setFailure(null);
+    setFocusReply(null);
+    setNote(reviewCode ? "Review code added. Send your science question to try the live demo." : "Review code forgotten. Your question is still here.");
+  }, [reviewCode]);
   useEffect(() => {
     if (previousContext.current === contextKey) return;
     previousContext.current = contextKey;
@@ -78,6 +98,7 @@ export default function TopicChat({
     const message = sentDraft.trim();
     const mine = new AbortController();
     const sentContext = contextKey;
+    const sentAccess = reviewCode;
     const history: ChatMessage[] = recentHistory(turns.map((turn) => ({
       role: turn.role,
       content: turn.role === "user" ? turn.text : assistantContent(turn.reply),
@@ -86,8 +107,8 @@ export default function TopicChat({
     setPending(message);
     setFailure(null);
     setNote("The AI is thinking about your question…");
-    void chatClient.send({ topicId, level, message, history, ...(scene ? { observation: scene } : {}) }, mine.signal).then((result) => {
-      if (mine.signal.aborted || controller.current !== mine || latestContext.current !== sentContext) return;
+    void chatClient.send({ topicId, level, message, history, ...(scene ? { observation: scene } : {}) }, mine.signal, sentAccess).then((result) => {
+      if (mine.signal.aborted || controller.current !== mine || latestContext.current !== sentContext || latestAccess.current !== sentAccess) return;
       controller.current = null;
       setPending(null);
       if (result.status === "ok") {
@@ -127,6 +148,16 @@ export default function TopicChat({
     setNote("Reply stopped. You can send your question when you are ready.");
     textbox.current?.focus();
   };
+  const useCode = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const code = codeDraft.trim();
+    if (!adultReviewer || !validReviewCode(code)) return;
+    onReviewCodeChange(code);
+    setCodeDraft("");
+    setAdultReviewer(false);
+    textbox.current?.focus();
+    // Saving access never sends a question. Send is a separate explicit action.
+  };
 
   return (
     <section className="topic-chat" aria-labelledby={`${id}-title`}>
@@ -137,7 +168,9 @@ export default function TopicChat({
         </div>
         {turns.length > 0 && <button className="text-button" type="button" onClick={clear}>Clear chat</button>}
         {loading && <button className="text-button" type="button" onClick={stop}>Stop reply</button>}
+        {reviewCode && <button className="text-button" type="button" onClick={() => { onReviewCodeChange(""); textbox.current?.focus(); }}>Forget review code</button>}
       </div>
+      <p className="small-note">Live chat is an adult reviewer demo. Everyone can explore the checked lessons and activities.</p>
       <p className="chat-invitation">Ask in your own words, ask for a simpler explanation, or answer the AI’s question.</p>
       <p id={`${id}-privacy`} className="chat-privacy small-note">Your questions and recent chat go to OpenAI. Leave out names, contact details, and private information.</p>
       <div className="chat-transcript" aria-label="Conversation" aria-busy={loading}>
@@ -164,6 +197,14 @@ export default function TopicChat({
       </div>
       {/* Status is outside the busy transcript, so loading is announced now. */}
       <p className="chat-status" role="status">{note}</p>
+      {failure === "review-access" && <form className="review-access" onSubmit={useCode}>
+        <h3>Adult reviewer demo</h3>
+        <p className="small-note">Use the private code in the judge testing instructions. It stays in this page only.</p>
+        <label htmlFor={`${id}-code`}>Private review code</label>
+        <input id={`${id}-code`} type="password" autoComplete="off" maxLength={80} value={codeDraft} onChange={(event) => setCodeDraft(event.target.value)} />
+        <label className="review-confirm"><input type="checkbox" checked={adultReviewer} onChange={(event) => setAdultReviewer(event.target.checked)} /> I am an adult reviewer</label>
+        <button className="button secondary" type="submit" disabled={!adultReviewer || !validReviewCode(codeDraft.trim())}>Use review code</button>
+      </form>}
       {failure && failure !== "private" && <div className="chat-fallback">
         <p className="eyebrow">From our checked library</p><p>{topic[level]}</p>
         <a className="source-link" href={sources[topic.source].url} target="_blank" rel="noreferrer">{sources[topic.source].title} ↗</a>

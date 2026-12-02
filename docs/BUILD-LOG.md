@@ -647,3 +647,59 @@ implementation and privacy boundary below belong to that earlier version.
   no human science review, child learning study, or slow-laptop benchmark. Live
   chat remains local only. Public hosting, provider/privacy review for children,
   default-branch finalization, and the YouTube demo are still pending.
+
+## December 2: Vercel preparation and private adult reviewer demo
+
+- Afia selected Vercel hosting and a private live AI demo for adult judges.
+  Public lessons, activities, and missions remain available without a code.
+- Codex prepared `api/guide.ts`, the Web Request adapter, `vercel.json`, and
+  `.vercelignore`. Node 22 is pinned. The access check precedes body reading,
+  request parsing, and provider/budget initialization. The incoming body is
+  capped at 24 KiB and ten seconds. The combined body, reservation, and provider
+  deadlines fit inside the configured 30-second function limit.
+- Codex added the native password/checkbox review form. The code is kept in App
+  memory, sent only in the private endpoint header, and omitted from model input,
+  profile storage, progress, and logs. Saving access does not send a question.
+  Forgetting it clears the conversation and preserves an unsent draft. This is
+  an adult reviewer affirmation, not identity or age verification.
+- A temporary localhost 5190 QA server used the real Web adapter with an
+  injected fake guide, no env files, no budget files, and no provider calls.
+  Anonymous Send returned 403 with zero fake replies; adding a code made no
+  request; explicit Send produced one visibly labelled offline QA reply; Forget
+  review code cleared the transcript and kept the draft. Sending after exit
+  again returned 403, with the fake reply count still one.
+- At 320 pixels, document width matched viewport width. The password field,
+  adult checkbox, and access button fit. The viewport was reset, a proof image
+  saved outside Git, and the temporary QA tab/server closed. A small final
+  source refinement focuses the composer after using or forgetting a code.
+- Codex implemented an atomic Redis reservation/usage ledger and an explicit
+  migration helper. The permanent migration marker prevents creating a fresh
+  budget after the counter is removed. The CLI requires confirmation that the
+  local server is stopped, probes port 5180, and renames the local counter on
+  confirmed migration. Local initialization and requests refuse that marker.
+- Final checks: 188 tests in 15 files passed, plus typecheck and production build.
+  Transport tests use fakes. Lua preservation and concurrency tests use isolated
+  temporary Redis processes on Unix sockets with TCP disabled, then clean up.
+- Read-only reviews corrected a client/server timeout mismatch. The client now
+  allows 32 seconds for the Vercel handler's bounded work and network overhead.
+  No remaining material source issue was found; actual Vercel behavior still
+  needs a deployed probe.
+- The local counter remains unchanged at nine provider requests, 36 cents
+  reserved, and $0.018708 estimated inference cost. No real provider or Upstash
+  request was made during this preparation. The private key remains ignored,
+  mode 600, and absent from the public source and browser build.
+- Prepared `docs/DEVPOST-DRAFT.md`, `docs/DEMO-SCRIPT.md`, and `docs/DEPLOYMENT.md`.
+  The proposed first-person story needs Afia's review. The video must show the
+  actual deployed behavior; no video was rendered or uploaded.
+- Vercel's existing GitHub sign-in worked and its Hobby account can import the
+  public repository. The direct feature-branch URL was rejected, so default-
+  branch finalization or a confirmed alternate deployment path remains pending.
+  No project was created and no Deploy button was pressed.
+- Kiro use for this deployment preparation: none. Its earlier substantial
+  features and actual CLI contributions remain documented above. No additional
+  Kiro credit use is claimed.
+- Still pending: final source/default branch approval, Vercel secret storage,
+  free Redis account/database setup, real budget migration, public URL checks,
+  recording and public YouTube upload, and final Devpost submission. Maintain
+  free judge access through January 29, 2027. No public AI launch for children,
+  full accessibility audit, or legal-compliance claim is made.

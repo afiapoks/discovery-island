@@ -3,7 +3,7 @@
 An Encarta Kids-inspired learning world where children explore illustrated scenes,
 ask questions, and discover scientific ideas through experiments and games.
 
-**Status, December 2: working local prototype with three worlds, three missions, adaptive Earth coaching, a two-place mystery, and live free-word topic chat. All 144 tests and the type-checked build pass. Live chat and scoped browser checks passed. The reviewed upgrades are on the draft pull request branch; public app deployment and the video remain pending.**
+**Status, December 2: working local prototype with three worlds, three missions, adaptive Earth coaching, a two-place mystery, and live free-word topic chat. The Vercel adapter, private adult review flow, and shared Redis budget are prepared. All 188 tests in 15 files and the type-checked build pass. Public deployment, budget migration, and the video remain pending. The reviewed upgrades are on draft PR #1.**
 Discovery Island is a working name. This is a new, independent project for
 [Kiroween 2026](https://kiroween.devpost.com/) in the **Resurrection** category.
 
@@ -76,7 +76,7 @@ its data boundary and verification.
 
 ## Run it locally
 
-Use Node.js 22.12 or newer (tested with 22.20.0) and npm:
+Use Node.js 22.12 or newer in the 22.x series (tested with 22.20.0) and npm:
 
 ```sh
 npm ci
@@ -158,12 +158,16 @@ Related model background is labeled separately from checked library material.
 
 The server keeps the provider key out of the browser, limits request and response
 sizes, and reserves 4 cents per uncached provider request from a $4 project budget.
-The counter ledger never resets automatically and supports one server process.
-The live service runs only with `npm run dev`; the static build and preview use
-the prepared fallback. `store: false` is not Zero Data Retention, and public use
-for the intended under-13 audience still needs provider and privacy review.
+The counter ledger never resets automatically. Local development uses one file
+ledger; the prepared Vercel API uses a shared atomic Redis counter for every
+deployment. Migration preserves the existing total and disables the local ledger.
+The static preview uses prepared facts. The planned public live chat is a
+private adult reviewer demo, with its code kept only in page memory. No public
+deployment is claimed yet. `store: false` is not Zero Data Retention, and public
+use for the intended under-13 audience still needs provider and privacy review.
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for hosting and the one-time budget transfer.
 
-The new version passed 144 tests in 12 files and a type-checked production build.
+The latest version passed 188 tests in 15 files and a type-checked production build.
 Adult developer live checks covered free phrasing, contextual correction,
 related background, current Earth state, the simpler body explanation, and cache
 reuse. Browser checks covered draft preservation, scene cancellation, selected

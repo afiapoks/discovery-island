@@ -16,5 +16,4 @@ coverage/
 # belong outside this public repository.
 
 # Local AI spending ledger: counters only, but local state, not source.
-.guide-budget.json
-.guide-budget.json.*.tmp
+.guide-budget.json*

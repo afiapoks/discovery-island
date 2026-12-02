@@ -22,17 +22,20 @@ export type ChatOutcome =
 
 export const chatEndpoint = "/api/guide";
 export const maxChatResponseBytes = 8192;
+export const validReviewCode = (code: string) => /^[A-Za-z0-9_-]{16,80}$/.test(code);
 
 /** One explicit Send, with no retries or stored chat cache. */
 export function createChatClient({
   fetchImpl = (input: RequestInfo | URL, init?: RequestInit) => fetch(input, init),
-  timeoutMs = 25_000,
+  // The Vercel handler allows up to 28s; leave a little network headroom.
+  timeoutMs = 32_000,
 }: {
   fetchImpl?: typeof fetch;
   timeoutMs?: number;
 } = {}) {
-  async function send(request: ChatRequest, signal: AbortSignal): Promise<ChatOutcome> {
+  async function send(request: ChatRequest, signal: AbortSignal, reviewCode = ""): Promise<ChatOutcome> {
     if (signal.aborted) return { status: "aborted" };
+    if (reviewCode && !validReviewCode(reviewCode)) return { status: "fallback", reason: "review-access" };
     const checked = parseChatRequest(request);
     if (!checked) return { status: "fallback", reason: "bad-request" };
     if (requestHasPrivateData(checked)) return { status: "fallback", reason: "private" };
@@ -64,7 +67,7 @@ export function createChatClient({
       try {
         const response = await fetchImpl(chatEndpoint, {
           method: "POST",
-          headers: { "content-type": "application/json" },
+          headers: { "content-type": "application/json", ...(reviewCode ? { "x-discovery-demo-code": reviewCode } : {}) },
           body,
           signal: controller.signal,
           credentials: "omit",
@@ -102,7 +105,7 @@ export function createChatClient({
     }
   }
   return {
-    send: (request: ChatRequest, signal: AbortSignal): Promise<ChatOutcome> => send(request, signal).catch(() => (
+    send: (request: ChatRequest, signal: AbortSignal, reviewCode?: string): Promise<ChatOutcome> => send(request, signal, reviewCode).catch(() => (
       signal.aborted ? { status: "aborted" } : { status: "fallback", reason: "unavailable" }
     )),
   };

@@ -9,6 +9,7 @@ export type FallbackReason =
   | "bad-request"
   | "private"
   | "not-configured"
+  | "review-access"
   | "busy"
   | "budget"
   | "timeout"
@@ -20,6 +21,7 @@ const reasons: readonly FallbackReason[] = [
   "bad-request",
   "private",
   "not-configured",
+  "review-access",
   "busy",
   "budget",
   "timeout",
@@ -33,6 +35,8 @@ export const isFallbackReason = (value: unknown): value is FallbackReason =>
 /** Short, readable, never a raw error. */
 export function fallbackMessage(reason: FallbackReason): string {
   switch (reason) {
+    case "review-access":
+      return "Live AI is available to adult reviewers with a private review code. You can still explore the checked lessons and activities.";
     case "private":
       return "Please ask a general science question, without names, contact details, or private information.";
     case "busy":

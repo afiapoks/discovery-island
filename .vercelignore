@@ -1,0 +1,13 @@
+.env*
+**/.env*
+.guide-budget*
+**/.guide-budget*
+*private-export*
+**/*private-export*
+scripts/
+tests/
+.git/
+.vercel/
+node_modules/
+.cache/
+**/.cache/

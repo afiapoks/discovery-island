@@ -1320,6 +1320,12 @@
   color: #414747; font: inherit; font-size: 16px; padding: 12px;
 }
 .chat-form textarea { resize: vertical; min-height: 96px; }
+.review-access { display: grid; gap: 10px; margin: 16px 0; padding: 14px; border: 2px solid #eed0a5; border-radius: 14px; background: #fffaf1; min-width: 0; }
+.review-access > label { font-weight: 800; }
+.review-access > input { width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; padding: 10px; border: 2px solid #cbd8d4; border-radius: 10px; font: inherit; background: #fff; }
+.review-confirm { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.review-confirm input { width: 22px; height: 22px; flex-shrink: 0; }
+.review-access :is(input, button):focus-visible { outline: 3px solid var(--learning-accent); outline-offset: 3px; }
 .chat-topic-controls { display: grid; gap: 10px; }
 .chat-topic-controls select { min-height: 44px; }
 .chat-topic-controls .reading-control { margin: 0; }

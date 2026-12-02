@@ -81,6 +81,8 @@ export default function App() {
   const [chatTopicId, setChatTopicId] = useState<TopicId>("earth");
   // A draft is kept only in this page's memory, including across a canceled reply.
   const [chatDraft, setChatDraft] = useState("");
+  // The adult review code lasts only until this page closes or is reloaded.
+  const [reviewCode, setReviewCode] = useState("");
   // The latest real thing the learner did in an activity. It lives only in this
   // page's memory, is never saved, and is cleared when the scene goes away.
   const [observation, setObservation] = useState<Observation | null>(null);
@@ -204,6 +206,8 @@ export default function App() {
       observation={scene}
       draft={chatDraft}
       onDraftChange={setChatDraft}
+      reviewCode={reviewCode}
+      onReviewCodeChange={setReviewCode}
       onActivity={(id) => tryActivity(topics[id].activity, id)}
     />
   );

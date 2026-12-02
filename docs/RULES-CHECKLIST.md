@@ -1,6 +1,6 @@
 # Kiroween entry plan
 
-Verified November 29, 2026 against the [official rules](https://kiroween.devpost.com/rules)
+Verified December 2, 2026 against the [official rules](https://kiroween.devpost.com/rules)
 and [prize page](https://kiroween.devpost.com/). Recheck before submitting.
 
 ## Entry and deadline
@@ -15,11 +15,12 @@ and [prize page](https://kiroween.devpost.com/). Recheck before submitting.
 
 - [x] Public GitHub repository and MIT license.
 - [x] Kiro CLI implementation recorded locally. CLI is explicitly allowed.
-- [ ] Publish latest source, original assets, setup notes, and root `/.kiro` specs.
+- [x] Publish reviewed feature source, original assets, setup notes, and root `/.kiro` specs on draft PR #1. New deployment changes are still being prepared.
 - [ ] Deploy a working app and check the judge URL.
 - [ ] Finish feature description and specific, honest Kiro usage examples.
 - [ ] Public YouTube video shorter than three minutes showing the real app.
 - [ ] Check category, links, access, and final Devpost fields before the deadline.
+- [ ] Maintain free judge access through January 29, 2027. Private judge testing credentials are allowed.
 
 Kiro use must be substantial enough for the judges. Feature examples in the rules
 are not a requirement to use every Kiro tool. Our next work should deepen the
@@ -53,7 +54,7 @@ established. CLI use does not automatically qualify as a Crew app.
 
 ## Next project priorities
 
-Review the Earth mission, improve the remaining learning flow with Kiro, then
-finish the public build, write-up, and video. Lead the demo with Read → Try → Check
-and the saved Earth badge, then show the other worlds. Extra promotional posts
+Finish the Vercel deployment and its private adult AI demo, then the write-up and
+video. Lead the demo with Predict → Try → Check → Discovery, a real tutor exchange,
+and the two-place mystery, then show the other worlds. Extra promotional posts
 come after the core submission is ready.
