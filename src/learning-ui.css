@@ -1218,3 +1218,122 @@
 .completed-badge small {
   display: block;
 }
+
+/* Adaptive Earth coach and the two-place mystery */
+.earth-mission .mission-coach {
+  background: #f1f9fa;
+  border-color: #b9d8de;
+}
+.earth-mission .mission-coach p {
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+.earth-mission .coach-question {
+  color: var(--learning-accent-dark);
+}
+.earth-mission .mission-reflect {
+  margin: 16px 0;
+  padding: 12px 14px;
+  border: 2px dashed #b9d8de;
+  border-radius: 16px;
+  background: #f1f9fa;
+}
+.earth-mission .mission-reflect h3 {
+  margin: 0 0 6px;
+}
+.earth-mission .mission-reflect p {
+  margin: 6px 0;
+}
+
+/* The mystery entry sits in the trail column so phones can reach it. */
+.trail-mystery {
+  margin-top: 18px;
+}
+.trail-mystery .text-button {
+  min-height: 44px;
+}
+
+/* Optional AI explanation under a prepared answer */
+.ai-explain {
+  margin: 16px 0;
+  padding: 14px 16px;
+  border: 2px dashed var(--line);
+  border-radius: 18px;
+  background: #fffdf8;
+  min-width: 0;
+}
+.ai-explain .button {
+  min-height: 44px;
+}
+.ai-explain .ai-status {
+  margin: 8px 0 0;
+  color: var(--learning-muted);
+  font-weight: 700;
+}
+/* Keep the live region in the page even when empty so announcements work. */
+.ai-explain .ai-status:empty {
+  margin: 0;
+}
+.ai-explain .ai-answer h3:focus-visible {
+  outline: 3px solid var(--learning-accent);
+  outline-offset: 4px;
+}
+.ai-explain .ai-answer p {
+  overflow-wrap: anywhere;
+}
+
+/* The same conversation lives beside each learning section and on Ask. */
+.topic-chat {
+  min-width: 0;
+  margin: 18px 0;
+  padding: 18px;
+  border: 2px solid #b9d8de;
+  border-radius: 20px;
+  background: #f5faf9;
+}
+.chat-heading, .chat-send-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.topic-chat h2 { margin: 0; font-size: 24px; }
+.topic-chat h3 { margin: 0 0 8px; font-size: 15px; }
+.topic-chat p { margin: 8px 0; overflow-wrap: anywhere; }
+.topic-chat .chat-invitation { font-size: 15px; }
+.topic-chat .chat-privacy { font-size: 12px; line-height: 1.5; }
+.chat-transcript { display: grid; gap: 10px; min-width: 0; }
+.chat-bubble { padding: 14px; border-radius: 16px; min-width: 0; }
+.chat-bubble > p:not(.eyebrow), .chat-follow-up > p:not(.eyebrow) { white-space: pre-wrap; }
+.chat-user { background: #fff0d9; border: 1px solid #eed0a5; margin-left: 16px; }
+.chat-assistant { background: #fff; border: 1px solid #d5e6e4; margin-right: 16px; }
+.chat-follow-up { border-top: 1px solid #d5e6e4; padding-top: 8px; margin-top: 12px; }
+.topic-chat .chat-status { font-weight: 700; color: var(--learning-accent-dark); }
+.chat-status:empty { display: none; }
+.chat-fallback { padding: 12px; background: #fffaf1; border-radius: 14px; }
+.chat-form { display: grid; gap: 8px; margin-top: 16px; }
+.chat-form label, .chat-topic-controls > label { font-weight: 800; }
+.chat-form textarea, .chat-topic-controls select {
+  width: 100%; min-width: 0; box-sizing: border-box;
+  border: 2px solid #cbd8d4; border-radius: 12px; background: #fff;
+  color: #414747; font: inherit; font-size: 16px; padding: 12px;
+}
+.chat-form textarea { resize: vertical; min-height: 96px; }
+.chat-topic-controls { display: grid; gap: 10px; }
+.chat-topic-controls select { min-height: 44px; }
+.chat-topic-controls .reading-control { margin: 0; }
+.chat-checked-facts { margin: 16px 0; padding: 16px; border: 1px solid var(--line); border-radius: 16px; }
+.chat-checked-facts summary { font-weight: 800; cursor: pointer; min-height: 44px; }
+.discovery-app .topic-chat :is(button, .text-button, .button),
+.discovery-app .position-buttons button,
+.discovery-app .segmented button { min-height: 44px; min-width: 44px; }
+.topic-chat :is(textarea, h3):focus-visible, .chat-topic-controls select:focus-visible {
+  outline: 3px solid var(--learning-accent); outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .topic-chat { padding: 14px; border-radius: 16px; }
+  .chat-bubble { padding: 12px; }
+  .chat-user, .chat-assistant { margin-left: 0; margin-right: 0; }
+  .chat-send-row .button { width: auto; min-width: 100px; }
+}

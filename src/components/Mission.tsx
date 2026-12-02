@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { missions } from "../content/missions";
-import { sources, topics, type ReadingLevel } from "../content/library";
+import { sources, topics, type ReadingLevel, type TopicId } from "../content/library";
 import { explainObservation } from "../guide/libraryGuide";
 import {
   actionDone,
@@ -12,6 +12,12 @@ import {
   type MissionTopic,
   type Observation,
 } from "../learning/missions";
+import {
+  earthCoaching,
+  nextRetryReason,
+  reflectionPrompt,
+  type Misconception,
+} from "../learning/earthCoach";
 import Experiments from "./Experiments";
 import NatureLab from "./NatureLab";
 import BodyLab from "./BodyLab";
@@ -44,6 +50,9 @@ export default function Mission({
   onCollection,
   onTrail,
   onObserve,
+  onMystery,
+  renderChat,
+  onChatTopicChange,
 }: {
   topic: MissionTopic;
   level: ReadingLevel;
@@ -55,6 +64,10 @@ export default function Mission({
   onTrail: () => void;
   /** Passes real activity events up so the guide can explain them. */
   onObserve: (observation: Observation) => void;
+  /** Opens the optional "One Sun, two places" mystery (Earth only). */
+  onMystery?: () => void;
+  renderChat?: (topic: TopicId, observation: Observation | undefined, step: string) => ReactNode;
+  onChatTopicChange?: (topic: TopicId) => void;
 }) {
   const mission = missions[id];
   const topic = topics[id];
@@ -70,12 +83,21 @@ export default function Mission({
   const [attempts, setAttempts] = useState(0);
   // Decided when the answer is given: only the first finish is "new".
   const [isNew, setIsNew] = useState(false);
+  // Earth only. The latest wrong check's misconception, kept for the retry.
+  // It lives in memory, is never saved, and ends when this mission unmounts.
+  const [retryReason, setRetryReason] = useState<Misconception | undefined>();
   const stepHeading = useRef<HTMLHeadingElement>(null);
   const feedbackHeading = useRef<HTMLHeadingElement>(null);
   const solved = choice === mission.correct;
   const picked = choice === null ? null : mission.checkOptions[choice];
   const unlocked = canCheck(id, prediction !== null, run);
   const explanation = run.latest && explainObservation(run.latest, level);
+  const chatTopic: TopicId = step === "try" && id === "lungs"
+    ? run.latest?.kind === "organ" ? run.latest.part : "brain"
+    : id;
+  useEffect(() => {
+    onChatTopicChange?.(chatTopic);
+  }, [chatTopic, onChatTopicChange]);
 
   // Two separate jobs. A new step moves focus to that step's heading. A new
   // wrong answer moves focus to its feedback.
@@ -106,6 +128,11 @@ export default function Mission({
   };
   // Trying again: a fresh activity, no old action or answer, the guess is kept.
   const tryAgain = () => {
+    // Work out the teaching reason BEFORE the old answer is cleared.
+    if (id === "earth")
+      setRetryReason((previous) =>
+        nextRetryReason(previous, choice, mission.correct),
+      );
     setRun(emptyRun);
     setRunKey((key) => key + 1);
     setChoice(null);
@@ -115,6 +142,15 @@ export default function Mission({
     onObserve({ kind: "reset" });
     setStep("try");
   };
+  const coaching =
+    id === "earth"
+      ? earthCoaching({
+          guess: prediction,
+          state: run.latest?.kind === "earth" ? run.latest.state : undefined,
+          retryReason,
+          level,
+        })
+      : null;
   const sourceLinks = (
     <div className="guide-sources">
       {mission.sources.map((sourceId) => (
@@ -275,6 +311,21 @@ export default function Mission({
               onObserve={observe}
             />
           )}
+          {coaching && (
+            <div className="mission-card mission-coach">
+              <p className="eyebrow">Prepared coaching · Not live AI</p>
+              <p>
+                <strong>Your guess:</strong> “
+                {mission.predictOptions[prediction ?? 0]}”
+              </p>
+              <p>
+                <strong>What you see:</strong> {coaching.observation}
+              </p>
+              <p className="coach-question">
+                <strong>Think about it:</strong> {coaching.question}
+              </p>
+            </div>
+          )}
           <div className="mission-card mission-gate">
             <p className="mission-feedback" role="status">
               {feedbackFor(id, run)}
@@ -377,6 +428,15 @@ export default function Mission({
           <p className="mission-question">{mission.discovery}</p>
           <p>{mission.explanation}</p>
           {sourceLinks}
+          {id === "earth" && (
+            <div className="mission-reflect">
+              <h3>Think about your guess</h3>
+              <p>
+                Your guess was: “{mission.predictOptions[prediction ?? 0]}”.{" "}
+                {reflectionPrompt}
+              </p>
+            </div>
+          )}
           <p className="mission-award" role="status">
             {isNew
               ? `${topic.name} is now in your Collection as a finished mission.`
@@ -389,11 +449,21 @@ export default function Mission({
             <button className="button secondary" onClick={onTrail}>
               Back to my trail
             </button>
+            {id === "earth" && onMystery && (
+              <button className="button secondary" onClick={onMystery}>
+                Try a mystery: One Sun, two places
+              </button>
+            )}
             <button className="button primary" onClick={onCollection}>
               See my Collection →
             </button>
           </div>
         </div>
+      )}
+      {renderChat?.(
+        chatTopic,
+        step === "try" ? run.latest : undefined,
+        step,
       )}
     </section>
   );

@@ -3,7 +3,7 @@
 An Encarta Kids-inspired learning world where children explore illustrated scenes,
 ask questions, and discover scientific ideas through experiments and games.
 
-**Status: working local prototype with three connected worlds. Codex built the original app and UI; Kiro implemented the guided Earth mission and animated world entrances. Live AI and public deployment are still pending. A December 1 Kiro session added three guided missions (Earth, Bee, Lungs), a scene-aware prepared guide, and a Frog, Lungs, Heart curiosity trail.**
+**Status, December 2: working local prototype with three worlds, three missions, adaptive Earth coaching, a two-place mystery, and live free-word topic chat. All 144 tests and the type-checked build pass. Live chat and scoped browser checks passed. The reviewed upgrades are on the draft pull request branch; public app deployment and the video remain pending.**
 Discovery Island is a working name. This is a new, independent project for
 [Kiroween 2026](https://kiroween.devpost.com/) in the **Resurrection** category.
 
@@ -14,10 +14,11 @@ a place children could explore through pictures, connected subjects, and games.
 We are rebuilding that discovery experience with new code and original or
 properly licensed content, rather than copying Microsoft's software or articles.
 
-The planned modern addition is a source-grounded AI guide that connects a child's own
-question to an explanation at their chosen reading level and an activity they
-can try. The illustrated scenes and games revive Encarta's approach; they are
-not presented as new inventions.
+The modern addition connects prediction, a real scene action, feedback, and a
+knowledge check. A free-word topic tutor lets a child ask at
+their chosen reading level and answer one short follow-up. It separates answers
+based on our checked library from related model background. The illustrated
+scenes and games revive Encarta's approach; they are not presented as new inventions.
 
 ## Explore three worlds
 
@@ -31,7 +32,8 @@ not presented as new inventions.
 - Human Body: heart, lungs, and brain, with an interactive tour of their connected jobs.
 - Follow related topics between worlds and keep visited topics in a discovery
   book. Finished world quizzes record their best score separately from visits.
-- Ask a prepared guide about these subjects, see its sources, and open an activity.
+- Read prepared guide explanations, see their sources, and open an activity.
+  The new topic chat adds questions in the learner's own words beside the scene.
 
 Afia accepted the lesson-path UI and an Encarta-inspired orange palette on
 November 29, then requested a welcome page and a local learner profile before
@@ -42,29 +44,35 @@ Afia broadened the original Space-only scope on November 28 to better revive
 Encarta Kids' experience of exploring connected knowledge. The current sample has
 nine topics and six activities. It is not a full encyclopedia yet.
 
-The activities will be built and checked ahead of time. AI will select from those
-activities instead of generating executable code or new simulations.
+Activities are built and checked ahead of time. The chat links to the selected
+topic's existing activity; it does not generate executable simulations.
 
 ## Building with Kiro
 
-Start with [KIRO-START.md](KIRO-START.md). The root [.kiro](https://github.com/afiapoks/discovery-island/tree/main/.kiro) directory
-contains the product and development guidance and a draft implementation spec.
+Start with [KIRO-START.md](KIRO-START.md). The root [.kiro](https://github.com/afiapoks/discovery-island/tree/feature/connected-discovery-missions/.kiro) directory
+contains the product and development guidance and implementation specs. The
+latest specs and upgrades are on [draft PR #1](https://github.com/afiapoks/discovery-island/pull/1).
+The default main branch still has the earlier baseline.
 The planning documents and first local prototype were prepared with Codex.
 On November 29, Kiro CLI wrote the Earth mission spec and implemented its lesson,
 hints, completion storage, and Collection badge. On December 1, Kiro wrote the
 world-intro spec, implemented all three entrances, and fixed issues found in
 Codex review. Kiro also implemented the three prediction-based missions and
-prepared scene-aware guide. Codex coordinated source review and browser checks.
+prepared scene-aware guide, then the adaptive Earth coach and two-place mystery.
+Kiro wrote the earlier canonical-question AI server and budget controls, plus
+the new chat contract and private-data guard. After a later Kiro server edit
+stalled, Codex took over the free-word server rewrite, client, UI, and tests.
+Codex also coordinated source review and browser checks.
 Actual Kiro work and review results are recorded in
 [docs/BUILD-LOG.md](docs/BUILD-LOG.md).
 
 The prototype uses React, TypeScript, Vite, and original SVG/CSS illustrations.
 It includes two Space experiments, animal activities, a body tour, three quizzes, and a clearly labeled
 **Library guide** with prepared explanations at two reading levels. That guide
-matches supported questions to bundled passages. It is not a live AI model.
+matches supported questions to bundled passages. By itself it is not a live AI model.
 It handles common phrasing for the bundled topics and offers other questions after
-each explanation. The [future AI connection notes](docs/AI-GUIDE.md) and response
-validator are prepared; a live endpoint and client connection are still pending.
+each explanation. See [docs/AI-GUIDE.md](docs/AI-GUIDE.md) for the new topic chat,
+its data boundary and verification.
 
 ## Run it locally
 
@@ -75,7 +83,9 @@ npm ci
 npm run dev
 ```
 
-Open http://127.0.0.1:5180/. No API keys or Kiro credits are needed to run it.
+Open http://127.0.0.1:5180/. The prepared content and activities run without
+API keys or Kiro credits. The optional live chat needs a server-side provider key
+and a budget ledger; see [docs/AI-GUIDE.md](docs/AI-GUIDE.md).
 The development server uses your own computer; this is not a public judge URL.
 
 ```sh
@@ -90,11 +100,13 @@ The app uses system fonts and bundled original graphics. Its local learner
 profile stores only a nickname, selected avatar, and reading preference. Topic
 visits, completed missions, and finished-quiz scores also persist locally. This is one profile in
 this browser, not password authentication or an account across devices. There
-are no analytics, persistent question histories, or external inference requests.
+are no analytics or persistent question histories. Sending a live chat message
+sends the typed science question and up to six recent conversation messages to
+OpenAI through our server. The profile and saved progress are not included.
 
 ## Hackathon submission
 
-See the [verified rules and prize plan](docs/RULES-CHECKLIST.md), checked November 29, 2026.
+See the [verified rules and prize plan](docs/RULES-CHECKLIST.md).
 
 The [submission checklist](docs/SUBMISSION.md) tracks the public GitHub repo,
 root `.kiro` directory, working app URL, public YouTube demo under three minutes,
@@ -118,3 +130,43 @@ Codex checked all three mission flows, retries, guide links, saved progress,
 keyboard controls, and layouts at 320 and 1200 pixels wide. The production
 preview also passed its welcome and Earth mission check. See docs/BUILD-LOG.md
 for the checks and their limits.
+
+## Adaptive Earth coach and one mystery (December 1)
+
+In the Earth mission, a prepared coaching card shows your guess, what your latest
+real turn of Earth shows, and one short question. If a wrong check answer shows
+a mix-up (the Sun switched off, or a trip around the Sun), the next try coaches
+that instead of the first guess. Discovery adds a think-or-say reflection. An
+optional mystery, "One Sun, two places", adds a second marker B on the opposite
+side of Earth to show that two places can have day and night at once. It is prepared,
+checked text, not live AI. It saves no mystery progress and adds no badge.
+See docs/BUILD-LOG.md for recorded scene checks and their limits.
+
+## Free-word topic chat (December 2)
+
+The new chat sits beside Explore, Activities, Missions, and the two-place Mystery.
+The global Ask view also has a nine-topic selector. The selected topic, reading
+level, and supported scene facts help it answer the learner's own science question.
+It may ask one short check question and use the next answer as conversational
+context. This does not grade mastery or award a badge.
+
+Sending a message sends its text and a bounded recent conversation to OpenAI.
+Chat text stays in page memory and is not saved. A partial guard rejects obvious
+private details, but does not guarantee anonymization. Source links come from our
+catalog; checking that a source ID exists does not prove an answer is true.
+Related model background is labeled separately from checked library material.
+
+The server keeps the provider key out of the browser, limits request and response
+sizes, and reserves 4 cents per uncached provider request from a $4 project budget.
+The counter ledger never resets automatically and supports one server process.
+The live service runs only with `npm run dev`; the static build and preview use
+the prepared fallback. `store: false` is not Zero Data Retention, and public use
+for the intended under-13 audience still needs provider and privacy review.
+
+The new version passed 144 tests in 12 files and a type-checked production build.
+Adult developer live checks covered free phrasing, contextual correction,
+related background, current Earth state, the simpler body explanation, and cache
+reuse. Browser checks covered draft preservation, scene cancellation, selected
+organ routing, keyboard focus, and 320-pixel layout. These are scoped checks, not
+a full accessibility audit or a child learning study. Details are in
+[docs/AI-GUIDE.md](docs/AI-GUIDE.md).

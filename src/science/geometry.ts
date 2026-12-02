@@ -26,6 +26,21 @@ export function daylight(
   return Math.cos((a * Math.PI) / 180) > 0 ? "Day" : "Night";
 }
 
+/** The place on the other side of Earth. The Sun stays fixed on the right. */
+export const oppositeAngle = (degrees: number): number =>
+  normalizeAngle(degrees + 180);
+
+/**
+ * Day or night for place A at `degrees` and place B on Earth's opposite side.
+ * Both come from real angles, so B can never disagree with the Sun direction.
+ */
+export function twoPlaces(degrees: number) {
+  return {
+    a: daylight(degrees),
+    b: daylight(oppositeAngle(degrees)),
+  };
+}
+
 export function illuminatedFraction(degrees: number): number {
   return (1 - Math.cos((normalizeAngle(degrees) * Math.PI) / 180)) / 2;
 }

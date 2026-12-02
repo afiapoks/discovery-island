@@ -44,7 +44,7 @@ are illustrative, not to scale. These limits are stated next to the controls.
 The current guide returns prepared explanations from a small library. A question
 pattern indicates a related explanation, not proof that any arbitrary question has
 been answered. Unsupported questions have a scope message. Source links alone
-are not proof of correctness, and the future AI guide needs factual review too.
+are not proof of correctness, and generated guide wording needs factual review too.
 
 ## November 28 expansion checks
 
@@ -116,3 +116,46 @@ https://news.microsoft.com/source/2004/07/07/microsoft-encarta-provides-fun-feat
 
 The project revives visual knowledge exploration with original code and content.
 It is independent of Microsoft and NASA and does not imply either endorses it.
+
+## December 1 adaptive Earth coach and mystery
+
+Reviewer: Kiro (an AI assistant), not a human factual reviewer. The coaching in
+`src/learning/earthCoach.ts` and the mystery in `src/content/mystery.ts` add no
+new facts. They reuse the checked `topics.earth` and `earthSentence` claims
+(`day-night`, `earth-facts`): a place has daytime when it faces the Sun and night
+when it faces away, and a trip around the Sun takes about a year. "Two places can
+have day and night at the same time" follows from the same claim and Earth being
+lit on the side that faces the Sun. The picture is two opposite places on the
+equator, simplified and not to scale, not a real local clock or seasonal model.
+A human should review the wording before submission. No new asset or license.
+
+## December 2 free-word topic chat
+
+Status: locally implemented; 144 tests, type-checked build, adult developer live
+checks, and scoped browser checks passed. Kiro wrote the earlier canonical
+explanation server and the new shared chat contract and narrow guard. Codex finished the conversational rewrite,
+client, UI, and tests after a Kiro server edit stalled. Neither assistant is a
+human factual reviewer.
+
+The curated library still contains 11 checked passages. Chat supplies relevant
+library material, reading level, selected topic, and supported scene facts to
+help answer a learner's own science question. A reply based on that material can
+show links from the trusted source catalog. Related science beyond the library
+must be labeled as model background, without implying source verification. The
+model does not browse or retrieve new source pages. Generated text is not added
+to the checked library or Collection facts.
+
+Source and activity IDs must exist in the app's catalog before they become links.
+This checks the response's structure and prevents invented IDs; it does not prove
+factual truth or that a linked page supports the exact generated sentence.
+Generated wording can contain errors and has not had a human science review.
+Review sample questions, answers, and follow-ups at both reading levels with a
+teacher or science reviewer before claiming educational accuracy.
+
+Sending a chat message sends its typed science question and up to six recent
+conversation messages to OpenAI. Chat is kept in page memory, not browser storage
+or application logs; the learner profile and saved progress are not included.
+A partial guard rejects obvious private details in every message role. It does
+not guarantee anonymization. `store: false` is not Zero Data Retention. Public
+under-13 use still needs provider and privacy review, and no legal compliance or
+measured learning claim is made. See [AI-GUIDE.md](AI-GUIDE.md).

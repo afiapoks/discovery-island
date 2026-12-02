@@ -533,6 +533,7 @@ input[type="range"] {
   border-radius: 20px;
   font-size: 10px;
   padding: 8px 10px;
+  min-height: 44px;
 }
 .position-buttons button:hover {
   background: #32456d;

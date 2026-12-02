@@ -2,69 +2,221 @@
 
 Category: Resurrection. Working title: Discovery Island.
 Official rules: https://kiroween.devpost.com/rules
-Target submission: December 2, 2026.
+Target first submission: December 2, 2026.
 Hard deadline: December 4, 2026, 4 PM Central / 2 PM Pacific.
 
-Use [RULES-CHECKLIST.md](RULES-CHECKLIST.md) for the verified requirements,
-five judging criteria, and prize targets. Last checked November 29, 2026.
+Use [RULES-CHECKLIST.md](RULES-CHECKLIST.md) for the verified requirements and
+prize targets. The 2026 criteria are Potential Impact, Technological
+Implementation, Design, Innovation/Idea, and Presentation, weighted equally at
+20% each. Previous Kiroween editions are examples, not the current rulebook.
 
 ## Draft description
 
-Problem hypothesis: children ages 7 to 12 can encounter science facts without
-understanding the mechanism behind them. Discovery Island connects a short,
-source-backed explanation to a controllable activity and a check with specific
-feedback. In the Earth mission, a learner rotates Earth, observes their place
-moving into darkness, and distinguishes Earth's spin from a trip around the Sun.
-We have verified that the flow works, but have not tested its learning benefit
-with children. Describe the intended benefit without claiming measured improvement.
+This is an outline for the current local project, not a submitted or published
+description. The free-word chat passed its combined tests and scoped live/browser
+checks. Public app deployment and the final video remain pending.
 
-Discovery Island reimagines the discontinued Encarta Kids discovery experience
-as an illustrated island with Space, Animals, and Human Body. Children browse a
-topic index, follow connections, investigate activities, and play subject quizzes.
-A source-grounded AI guide is planned to connect
-their questions to explanations at a chosen reading level and checked activities.
+**Who and what problem.** Our problem hypothesis is that children roughly 7 to 12
+can meet science facts without an easy way to test the mechanism behind them.
+For example, a learner might guess that night happens because the Sun switches
+off, or confuse Earth's daily turn with its yearly trip around the Sun.
+Discovery Island gives that learner a controllable picture and a short learning
+journey to test a guess. We have not tested this hypothesis with children or
+measured learning gains.
 
-Current status: three worlds, nine topics, six activities, three quizzes, a welcome
-page, a local learner profile, animated world entrances, a game-style trail, a
-discovery book, and a prepared library guide work locally. Kiro CLI implemented
-the three entrances and a guided Earth mission with source-backed reading, an
-activity, hints, and a saved completion badge. A later Kiro session extended this
-to three missions (Earth, Bee, Lungs) and a prepared scene-aware guide. Codex
-reviewed the source and checked the mission flows, guide, connected topics,
-saved progress, phone layout, and production preview on December 1. The
-source-grounded live AI guide and public deployment are still pending. Revise the description to match the final
-app before submitting; do not present the current library guide as live AI.
+**Encarta, before and after.** Microsoft's discontinued Encarta Kids made an
+encyclopedia feel like a place through pictures, connected subjects, and games.
+Discovery Island revives that experience with new code and original art:
+Space, Animals, and Human Body, a topic index, linked topics, activities, and
+quizzes. No Encarta code, articles, or art were copied. The modern addition
+connects a learner's prediction to an actual scene action and coaching, with a
+free-word topic tutor alongside the scene.
 
-## Checklist
+**One journey: Predict, Try, Check, Discovery.** In the Earth mission, a learner
+guesses what happens when a place turns away from the Sun and then turns Earth.
+A prepared coaching card compares the guess with the latest real day/night
+state. A wrong check answer gives a hint, and the next attempt addresses that
+mix-up. The check opens only after the required real actions; a correct answer
+then saves one Discovery in Collection. The Bee and Lungs missions use the same
+journey for pollen transfer and the lungs/heart connection. Visiting a topic,
+completing a mission, and finishing a quiz remain separate kinds of progress.
 
-- [x] Working local application started November 24, inside the official build window.
-- [x] Actual Kiro implementation recorded locally with honest Codex/Kiro attribution.
-  - Earth mission and world-intro source, specs, and build log are published on main.
-  - The three-mission upgrade includes a new spec and recorded source/browser review.
-- [x] Public GitHub repository with an identifiable open source license.
-- [x] Root .kiro directory and baseline specs/steering committed and visible.
-  - Merge the reviewed three-mission upgrade into main before submitting.
-- [x] Prototype source, original assets, attribution, and verified local setup.
-  - No provider environment variables are required for the prepared guide.
-- [ ] Working app URL that judges can open and test.
-- [ ] Written feature description and specific explanation of Kiro usage.
-- [ ] Public YouTube demo under three minutes showing the actual app working.
-- [ ] Final links and submission fields checked against the official rules.
-- [ ] Student bonus information prepared for the private submission fields.
+**One Sun, two places.** An optional Earth mystery places a second marker on the
+opposite side of Earth. The learner predicts, turns the same Earth, and compares
+day/night and sunrise/sunset at both places. It extends the same idea without
+another badge or progress counter. The scene and coaching use prepared checked
+material, not model-generated simulation code.
 
-## Demo path
+**Questions in the learner's own words.** Topic chat appears
+beside Explore, Activities, Missions, and Mystery, with a nine-topic
+selector in the global Ask view. It uses the selected reading level, topic, and
+supported scene facts. The guide can offer one short check question and use the
+learner's next answer as recent conversation context. Chat does not grade
+mastery or award a badge. The selected body organ determines body-tour context;
+Mystery offers general Earth chat without a supplied marker observation.
 
-Start on Welcome, enter a demo nickname/avatar profile, and show the turning
-Earth entrance. Enter the Space trail and open Earth. Show Kiro's Read → Try →
-Check mission, a useful hint, and the saved Earth badge in Collection. Briefly
-show the Animals meadow and Body Team HQ entrances and a connected topic,
-such as Frog to Lungs. Explain the Encarta revival,
-the modern learning journey, and Kiro's actual contribution. Label the prepared
-Library guide accurately. Keep the final public YouTube video under three minutes.
+Answers based on the checked library can show catalog source links. Related
+science beyond the library is labeled as model background. The model does not
+browse those sources. Response checks verify shape, bounds, and valid IDs, not
+factual truth or whether a source supports an exact sentence.
 
-## Student bonus
+## Actual Kiro work
 
-Afia is a computer science student at Grambling State University. The final
-submission asks for student email, LinkedIn profile, year, degree, and institution,
-and may require enrollment evidence. Supply private details through Devpost when
-requested, rather than committing them here. Do not guess the academic year.
+The specs and [BUILD-LOG.md](BUILD-LOG.md) show requirements, implementation, and
+review corrections. Explain a tool, the actual task it performed, and why that
+task mattered:
+
+- `.kiro/specs/earth-mission/`: Kiro CLI wrote and implemented the original
+  Read, Try, Check Earth mission, completion storage, hints, and badge. Do not
+  attribute the later prediction step to this first session.
+- `.kiro/specs/world-intros/`: Kiro wrote and implemented three animated
+  entrances, then corrected narrow-screen and paused-scene issues from review.
+- `.kiro/specs/connected-missions/`: Kiro introduced Predict, Try, Check,
+  Discovery across Earth, Bee, and Lungs, real-action gates, the prepared
+  scene-aware guide, and the Frog, Lungs, Heart curiosity connection.
+- `.kiro/specs/adaptive-earth/`: Kiro added coaching based on the latest scene
+  and prior misconception, plus the opposite-place mystery. These interactions
+  reuse the science rather than adding decorative game rewards.
+- `.kiro/specs/live-guide/`: Kiro wrote the earlier canonical-question provider
+  server, budget protection, specs, and the new shared chat contract and narrow
+  private-data guard. A later server edit stalled. Codex finished the
+  free-word server rewrite, client, UI, and tests.
+
+Codex created the original app, UI, and initial content, coordinated source
+review, and reviewed and tested Kiro's work. Cite specific spec tasks and
+corrections rather than implying every file was produced by Kiro. Judges assess
+whether the actual Kiro use is sufficient; this outline does not guarantee
+eligibility.
+
+## Evidence for the five judging criteria
+
+- **Potential Impact, 20%:** a defined learner and problem hypothesis, plus a
+  scene where the learner tests a guess instead of only reading a fact. Show the
+  Earth before/after action. State that learner validation is still needed.
+- **Technological Implementation, 20%:** actual Kiro specs and source, real-action
+  mission gates, checked science calculations, retry behavior, and honest
+  completion storage. Explain one review correction and the reason behind it.
+  For chat, show server-only keys, bounded context, fallback, and cost protection
+  with the recorded checks and accurate Kiro/Codex attribution.
+- **Design, 20%:** welcome and local profile before entry, consistent lesson
+  paths, illustrated world entrances, clear activity controls, visible progress,
+  pause/skip/reduced motion, and keyboard and narrow-screen checks. These checks
+  do not establish a full accessibility audit.
+- **Innovation/Idea, 20%:** the Encarta revival is the starting point. The added
+  learning loop connects prediction, the actual scene, feedback, and discovery;
+  the two-place mystery extends one model to another question. Topic chat adds
+  questions and a contextual follow-up beside that scene.
+- **Presentation, 20%:** show one complete journey in the actual app, one tutor
+  exchange, and one two-place comparison. Provide reproducible setup and final
+  public links. Clearly label prepared coaching, checked-material answers, and
+  model background instead of presenting all three as live AI.
+
+Previous winners suggest useful presentation patterns, not a proven recipe:
+[Faxi](https://devpost.com/software/faxi-16iecy) states a specific audience and
+a concrete reason for its revival;
+[InteractionKit](https://devpost.com/software/kiro-interactionkit) connects Kiro
+tools to actual development tasks;
+[SpookBnB](https://devpost.com/software/spookbnb-when-dark-mode-gets-truly-dark)
+presents a coherent interaction loop. Use those lessons without copying their
+scope or claiming unused tools.
+
+## Verification and honest limits
+
+The current version passed 144 tests in 12 files and a type-checked production
+build. Adult developer live checks covered free phrasing, correction of a
+follow-up misconception, related general science, actual Earth Night context,
+and a short body explanation. Browser checks covered keyboard send and reply
+focus, scene cancellation and retained drafts, selected body organ routing,
+44-pixel chat/reading controls, and a 320-pixel layout without horizontal overflow.
+Repeating the same full request context reused the cache. The build log separates
+these from the earlier canonical implementation's checks.
+
+Recorded scene checks cover the Earth coach and mystery: keyboard access to
+Night, opposite sunrise/sunset readouts, relocking gates, retry behavior,
+320-pixel layout, usable preset buttons, and saved Collection progress. Earlier
+three-mission checks covered their flows, retries, guide links, and local
+progress. These are scoped checks, not a full accessibility audit or a child
+learning study. The build log is the source for exact runs and their limits.
+
+Sending a chat message sends its typed science text and up to six recent
+conversation messages to OpenAI through our server. Questions are kept in page
+memory, not browser storage or application logs; the local profile and saved
+progress are not included. A guard checks obvious private details in every
+message role, but does not guarantee anonymization.
+
+The live chat runs only on a local development server. A static build and
+preview use the checked-material fallback. Its $4 ledger reserves 4 cents per
+uncached request and never resets automatically; it supports one process, not
+a public multi-instance host. `store: false` is not Zero Data Retention.
+Public use for the intended under-13 audience still needs provider and privacy
+review. No legal compliance, guaranteed factual correctness, or measured
+learning claim is made. Nine topics, six activities, and three quizzes are a
+sample, not a full encyclopedia.
+
+Next validation: ask a teacher or science reviewer to check explanations and
+generated examples, observe two or three children with a parent present trying
+the Earth journey, and ask what causes night before and after. Record confusion
+and whether they can explain it in their own words. That small study would
+inform the next design; it would not prove broad learning gains. A screen-reader
+check and a suitable shared-ledger host are also still needed.
+
+## Submission checklist
+
+- [x] Working local application started inside the official build window.
+- [x] Actual Kiro implementation and review history recorded locally.
+- [x] Public GitHub baseline:
+  https://github.com/afiapoks/discovery-island
+- [x] Identifiable MIT license and root `.kiro` directory in the public baseline.
+- [x] Original assets, content attribution, and local setup documented.
+- [x] New chat's combined tests, adult developer live checks, and scoped browser review.
+- [x] Reviewed source, specs, and docs on
+  [draft PR #1](https://github.com/afiapoks/discovery-island/pull/1), branch
+  `feature/connected-discovery-missions`. Main still contains the earlier baseline.
+- [ ] Finalize the reviewed branch for the default branch used by judges.
+- [ ] Provide a working app URL that judges can open and test, with its actual
+  live-service or prepared-fallback behavior stated.
+- [ ] Finalize the feature description and specific Kiro-use explanation.
+- [ ] Upload a public YouTube demo under three minutes showing the actual app.
+- [ ] Check all final links, setup instructions, and Devpost fields.
+- [ ] Complete student bonus fields privately.
+
+Prepared content runs with `npm ci` and `npm run dev` without provider secrets.
+See [AI-GUIDE.md](AI-GUIDE.md) for the local chat setup boundary and recorded
+verification. A localhost address is not the required public app URL.
+
+## Short demo path
+
+Record only after final checks, using a demo nickname and no private details.
+Target about 2 minutes 45 seconds, leaving room below the three-minute limit:
+
+- **0:00 to 0:20:** name the learner problem and Encarta revival while entering
+  Welcome, a demo profile, and the turning-Earth world.
+- **0:20 to 1:15:** choose a prediction, turn Earth through day/night, show useful
+  coaching, answer Check, and show the saved Discovery.
+- **1:15 to 1:55:** ask one free-word science question beside the scene, show the
+  labeled answer and sources, then answer its short check question. Show only
+  actual replies. State whether this live service is local or publicly hosted.
+- **1:55 to 2:20:** open "One Sun, two places" and make one turn that compares
+  opposite places. Briefly show that Animals and Human Body continue the same
+  mission structure.
+- **2:20 to 2:45:** show one Kiro spec-to-feature example, name the actual
+  Kiro/Codex split, and point to the working app and public repository.
+
+The public app must match the final description. If it serves only the prepared
+fallback, disclose that difference from the locally demonstrated live chat.
+
+## Student and bonus targets
+
+Afia is a computer science student at Grambling State University. The student
+bonus asks for student email, LinkedIn profile, year, degree, and institution,
+and may require enrollment evidence. Supply private details through Devpost
+when requested, rather than committing them here. Do not guess academic year.
+
+Resurrection is the main category and Best Student Resurrection is the relevant
+student target for the highest-scoring eligible student project in that category,
+subject to the official rules. Best Demo requires a top-10% overall project and
+the highest Presentation score among qualifying projects; a video alone does not
+guarantee a prize. Optional
+blog and social bonuses need qualifying published posts and submitted URLs.
+No such publication is claimed here; complete the app and required submission
+first.

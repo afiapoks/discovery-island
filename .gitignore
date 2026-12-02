@@ -14,3 +14,7 @@ coverage/
 # Keep .kiro tracked: it is required for the hackathon submission.
 # Account IDs, credit codes, verification documents, and personal screenshots
 # belong outside this public repository.
+
+# Local AI spending ledger: counters only, but local state, not source.
+.guide-budget.json
+.guide-budget.json.*.tmp

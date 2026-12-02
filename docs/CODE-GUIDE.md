@@ -118,11 +118,12 @@ NASA URL. Keeping the text here makes it easier to review or improve an
 explanation without changing the drawing code. See CONTENT.md for the source
 checks and the limits of the simplified diagrams.
 
-## What the guide does today
+## The prepared guide and the topic chat
 
 `src/guide/libraryGuide.ts` is a small question matcher. It picks a related,
 prepared passage from our library. It does not call an AI model or search the web.
-That is why the screen says Library guide and Prepared answers.
+These explanations are labeled as prepared material. They remain available
+when the local live chat service is unavailable.
 
 It now matches whole question patterns instead of isolated words. “Why is it
 dark at night?” is about our library; “Why can't I sleep at night?” is not. A
@@ -139,16 +140,15 @@ when the suggestion they selected disappears from the list. Changing reading
 level leaves focus on that control.
 
 Unknown topics get an honest scope message. Source and activity IDs are checked
-against our known list before they become links. `validateGuideResponse` is a
-prepared boundary for future AI output: it checks the answer's shape and length
-and requires a real passage from the model's supplied context. Our own library
-provides the title, links, and activity. Knowing a citation exists does not prove
-the model's claim is true. The endpoint, timeout, provider, and factual review
-still need work. See AI-GUIDE.md for the planned connection.
+against our known list before they become links. Our own library provides titles,
+links, and activities. The new free-word chat is a separate provider-backed path;
+it is not restricted to this matcher's narrow question patterns.
 
-Questions stay in the current page's memory and disappear when it reloads.
-The local learner profile does not store questions. There is no online account,
-stored question history, API key, or inference charge.
+Questions stay in the current page's memory and disappear when it reloads or
+the chat context changes. The local learner profile does not store questions.
+Sending a live message sends the typed question and bounded recent conversation
+through our server to OpenAI and can incur a provider charge. The prepared
+guide itself still makes no provider call.
 
 ## Why use SVG and ordinary controls?
 
@@ -211,3 +211,71 @@ With nothing tried, `answerWithContext()` says so instead of inventing an event.
 This is prepared text, not a live model.
 
 Frog to Lungs and Lungs to Heart reasons are in `src/content/connections.ts`.
+
+## Adaptive Earth coach and the mystery
+
+The teaching rules are small plain functions, so tests can check them without a
+screen. `src/learning/earthCoach.ts` first decides what the latest real Earth
+state shows, and only then picks a question that is allowed for that state. That
+is why a question about a dark dot can only appear at Night. When a wrong check
+answer shows a mix-up, `nextRetryReason()` keeps that reason before the old
+answer is cleared, because clearing the answer would otherwise lose it. A newer
+wrong answer replaces it and a correct answer clears it. Reset only clears what
+happened in the scene. The reason lives in `Mission.tsx` memory, never in storage.
+
+`science/geometry.ts` has `oppositeAngle()` and `twoPlaces()`. Place B is exactly
+180 degrees from place A, and both Day/Night results come from `daylight()` on real
+angles, so B is Day exactly when A is Night. `Experiments.tsx` draws B only when
+`showTwoPlaces` is on. `learning/mystery.ts` and `Mystery.tsx` run Guess, Try,
+Check, Result with local `useState` only. A real input event that leaves A at Night
+opens the check, and leaving Night locks it again. Nothing is saved or awarded.
+
+## How the free-word topic chat fits together
+
+Status, December 2: the rewrite passed 144 tests, a type-checked build, adult
+developer live checks, and scoped browser checks. The build log distinguishes
+these from the historical canonical-question checks.
+
+The browser asks our own server, which keeps the OpenAI key out of browser code.
+The server includes relevant checked material and a bounded recent conversation
+in a Responses API request. This lets the learner ask a new question or answer
+the guide's optional check question without pretending that a fixed question
+matcher understands all wording.
+
+- `src/guide/chat.ts` defines the shared chat boundary and private-data guard.
+  A request includes the selected topic, reading level, new message, up to six
+  recent messages, and supported scene facts. Obvious private-detail checks run
+  on the new message and every history role. These pattern checks are partial.
+- `src/guide/chatClient.ts` sends bounded JSON and checks bounded replies.
+  `src/components/TopicChat.tsx` owns the in-memory conversation and cancels a
+  waiting request when its context changes. Chat appears in Explore, Activities,
+  Missions, and Mystery, plus the global Ask view's nine-topic selector. The
+  currently displayed body organ supplies the topic, including when opening
+  global Ask from a mission. Mystery supplies no marker observation and offers
+  general Earth chat.
+- `server/openai.ts` builds a bounded model request from chat context and checked
+  library material. `server/service.ts` coordinates caching, in-flight requests,
+  timeout, response checks, and the spending ledger. `server/http.ts` bounds HTTP
+  input; `server/vitePlugin.ts` wires the local development endpoint only.
+- `server/budget.ts` reserves 4 cents before each uncached call from the $4 total.
+  It never resets automatically, refuses a missing, damaged, or lowered ledger,
+  and is designed for one server process. A cache hash includes the full bounded
+  context, not just the latest question. At most 50 entries live for five minutes.
+
+The response can distinguish checked-material answers from related model
+background and can offer one short follow-up question. Source and activity links
+come from the app's catalog. Shape, length, and valid-ID checks cannot prove
+that a sentence is true or that its citation supports it. No new quiz score,
+mastery judgement, or badge comes from a chat reply.
+
+The new message is capped at 500 characters, each history message at 1,800,
+answer at 1,400, and follow-up at 300. The full serialized model input is capped
+at 8 KB with oldest history dropped first. HTTP input is capped at 24 KB,
+provider output at 64 KB, and client output at 8 KB. Timeouts cover body reads.
+See [AI-GUIDE.md](AI-GUIDE.md) for provider retention, public under-13 review,
+fallback, and deployment limits.
+
+Kiro wrote the earlier canonical server, budget protection, specs, and the new
+shared chat contract and narrow guard. Its later server edit stalled. Codex
+finished the free-word server rewrite, client, UI, and tests; verification is
+recorded in [BUILD-LOG.md](BUILD-LOG.md).
