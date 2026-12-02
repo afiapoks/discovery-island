@@ -6,9 +6,9 @@ import {
   type ReadingLevel,
   type SourceId,
   type TopicId,
-} from "../content/library";
+} from "../content/library.ts";
 import type { Observation } from "../learning/missions";
-import { cleanAiText, isPlain, parseObservation, sameKeys } from "./liveGuide";
+import { cleanAiText, isPlain, parseObservation, sameKeys } from "./liveGuide.ts";
 
 /**
  * The tutor chat contract, shared by the browser, the server, and the tests.

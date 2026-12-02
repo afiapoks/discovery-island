@@ -8,7 +8,7 @@ import {
   type ReadingLevel,
   type SourceId,
   type TopicId,
-} from "../content/library";
+} from "../content/library.ts";
 import type { Observation } from "../learning/missions";
 
 export type GuideAnswer = {
