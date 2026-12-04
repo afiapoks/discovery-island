@@ -3,7 +3,7 @@
 An Encarta Kids-inspired learning world where children explore illustrated scenes,
 ask questions, and discover scientific ideas through experiments and games.
 
-**Status, December 2:** the public app works at
+**Status, December 4:** the public app works at
 [discovery-island.vercel.app](https://discovery-island.vercel.app/).
 Runtime implementation was verified at `8c0a620` on `main` after PR #1 merged. All 189 tests in 16
 files and the type-checked production build pass, including an offline native
@@ -11,7 +11,9 @@ Node runtime check. The existing $4 budget was migrated once to free Upstash
 Redis; the local ledger is disabled. **Hosted adult judge chat is verified:**
 the live Earth exchange and own-word clarification returned day/night explanations,
 checked-material labels, NASA links, and an optional understanding question.
-The video and Devpost submission remain unfinished.
+The [public YouTube demo](https://youtu.be/8N_a-ndTvW0) is 2 minutes 28 seconds,
+with English narration and captions. The Devpost draft is saved; it has not been
+submitted to the hackathon.
 Discovery Island is a working name. This is a new, independent project for
 [Kiroween 2026](https://kiroween.devpost.com/) in the **Resurrection** category.
 
@@ -119,7 +121,10 @@ See the [verified rules and prize plan](docs/RULES-CHECKLIST.md).
 
 The [submission checklist](docs/SUBMISSION.md) tracks the public GitHub repo,
 root `.kiro` directory, working app URL, public YouTube demo under three minutes,
-and write-up explaining actual Kiro usage. Target submission: December 2.
+and write-up explaining actual Kiro usage. The
+[public YouTube demo](https://youtu.be/8N_a-ndTvW0) is ready, and the Devpost draft
+includes the student information, private judge access instructions, and Social
+Blitz post link.
 Official deadline: **December 4, 2026, 4 PM Central / 2 PM Pacific**.
 
 ## License and content
